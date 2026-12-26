@@ -124,10 +124,13 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
             <section class="faq prose" aria-labelledby="faq">
               <h2 id="faq">Questions and answers</h2>
               {data.faq.map(({ q, a }) => (
-                <div>
-                  <h3>{q}</h3>
+                <details>
+                  <summary>
+                    <h3>{q}</h3>
+                    <span class="plus" aria-hidden="true" />
+                  </summary>
                   <p>{a}</p>
-                </div>
+                </details>
               ))}
             </section>
           )
@@ -297,13 +300,89 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
   .faq {
     margin-top: 3.25rem;
   }
-  .faq h3 {
-    margin-top: 1.75rem;
-    font-size: 1.25rem;
+  .faq details {
+    margin-top: 0.75rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: border-color var(--ease);
   }
-  .faq p {
-    margin-top: 0.4rem;
+  .faq h2 + details {
+    margin-top: 1.5rem;
+  }
+  .faq details:hover,
+  .faq details[open] {
+    border-color: var(--green);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.1rem 1.4rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary:focus-visible {
+    outline-offset: -2px;
+    border-radius: var(--radius-card);
+  }
+  .faq summary h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+  .faq summary .plus {
+    position: relative;
+    flex: none;
+    margin: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--green-soft);
+    border-radius: 50%;
+    color: var(--green);
+  }
+  .plus::before,
+  .plus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 1.8px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+    transition: transform var(--ease);
+  }
+  .plus::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .faq details[open] .plus::after {
+    transform: translate(-50%, -50%);
+  }
+  .faq details p {
+    margin: 0;
+    padding: 0 1.4rem 1.3rem;
     color: var(--text-2);
+  }
+  /* The answer slides open where the browser can animate to its natural height. */
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .faq details {
+        interpolate-size: allow-keywords;
+      }
+      .faq details::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 0.25s ease, content-visibility 0.25s allow-discrete;
+      }
+      .faq details[open]::details-content {
+        block-size: auto;
+      }
+    }
   }
   .sources {
     margin-top: 3.25rem;

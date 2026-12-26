@@ -150,3 +150,16 @@ test('the blog menu leads to both blogs', () => {
   const links = $('#blog-menu a').map((_, element) => $(element).attr('href')).get();
   assert.deepEqual(links, ['https://www.martes-ai.com/blog/', '/blog/', '/research-projects/', '/automation-projects/']);
 });
+
+test('answers stay closed until the question is opened', () => {
+  const withQuestions = articles.filter(({ $ }) => $('.faq').length > 0);
+  assert.ok(withQuestions.length > 0);
+  for (const { path, $ } of withQuestions) {
+    assert.ok($('.faq details').length > 0, `${path}: questions are not in boxes`);
+    assert.equal($('.faq details[open]').length, 0, `${path}: an answer starts open`);
+    $('.faq details').each((_, item) => {
+      assert.ok($(item).find('summary h3').text().trim(), `${path}: box without a question`);
+      assert.ok($(item).children('p').text().trim(), `${path}: box without an answer`);
+    });
+  }
+});
