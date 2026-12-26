@@ -46,9 +46,6 @@ const textLines = (x: number, y: number, w: number, n: number, gap: number, s: S
     .map((i) => line(x, y + i * gap, x + w * (i === n - 1 ? 0.55 : 1), y + i * gap, s))
     .join('');
 
-const envelope = (x: number, y: number, w: number, h: number, s?: Style) =>
-  box(x, y, w, h, s) + path(`M${x} ${y + 6}L${x + w / 2} ${y + h * 0.58}L${x + w} ${y + 6}`, s);
-
 const bubble = (x: number, y: number, w: number, h: number, side: 'left' | 'right', s?: Style) => {
   const tail =
     side === 'left' ? `L${x + 34} ${y + h}L${x + 14} ${y + h + 20}L${x + 14} ${y + h}` : `L${x + w - 14} ${y + h}L${x + w - 14} ${y + h + 20}L${x + w - 34} ${y + h}`;
@@ -182,25 +179,23 @@ const drawings: Record<string, () => string> = {
     ].join('');
   },
 
-  // One inbox, five destinations.
-  'kerby-email-agent-kerberos-energy': () =>
+  // An overhead crane carries a finished report.
+  'lifting-equipment-inspections-ab-group': () =>
     [
-      envelope(76, 157, 58, 38, { stroke: DIM }),
-      envelope(88, 169, 58, 38, { stroke: DIM, fill: '#0E100F' }),
-      envelope(100, 181, 58, 38, { fill: '#0E100F' }),
-      line(158, 200, 262, 200),
-      ring(296, 200, 34, { stroke: GREEN, width: 2 }),
-      path('M282 200L292 210L311 189', { stroke: GREEN, width: 2.5 }),
-      ...range(5).map((i) => {
-        const y = 72 + i * 64;
-        const main = i === 0;
-        return (
-          path(`M330 200C392 200 384 ${y} 446 ${y}`, { stroke: main ? GREEN : DIM, width: main ? 2.5 : 1.5 }) +
-          box(446, y - 21, 126, 42, { stroke: main ? GREEN : LIGHT, width: main ? 2 : 1.3 }) +
-          line(462, y - 5, 462 + 88 - i * 8, y - 5, { stroke: DIM, width: 2 }) +
-          line(462, y + 7, 506, y + 7, { stroke: DIM, width: 2 })
-        );
-      }),
+      line(80, 350, 560, 350, { stroke: DIM }),
+      ...[112, 512].map((x) => box(x, 92, 16, 258, { stroke: DIM }, 1)),
+      box(88, 62, 464, 30, { width: 2 }, 2),
+      ...range(14).map((i) => line(104 + i * 32, i % 2 ? 66 : 88, 136 + i * 32, i % 2 ? 88 : 66, { stroke: DIM })),
+      box(286, 50, 68, 54, { stroke: GREEN, width: 2, fill: '#0E100F' }),
+      ring(304, 77, 7, { stroke: GREEN }),
+      ring(336, 77, 7, { stroke: GREEN }),
+      line(312, 104, 312, 142),
+      line(328, 104, 328, 142),
+      box(304, 142, 32, 18, { width: 2 }),
+      path('M320 160V170L264 196M320 170L376 196', { width: 1.5 }),
+      box(256, 196, 128, 124, { stroke: GREEN, width: 2 }),
+      line(272, 216, 330, 216, { width: 3 }),
+      ...range(3).map((i) => box(272, 234 + i * 26, 14, 14, { stroke: GREEN }, 2) + path(`M275 ${241 + i * 26}l3 3l5 -6`, { stroke: GREEN }) + line(298, 241 + i * 26, 366 - (i % 2) * 18, 241 + i * 26, { stroke: DIM, width: 2 })),
     ].join(''),
 
   // A voice note becomes a filled-in report.

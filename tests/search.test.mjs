@@ -9,7 +9,7 @@ const first = (query) => search(index, query).hits[0]?.entry.path;
 test('the obvious article comes first', () => {
   assert.equal(first('RAG'), '/research-projects/cost-optimized-rag-agent/');
   assert.equal(first('lung'), '/research-projects/lung-ct-scan-segmentation/');
-  assert.equal(first('kerberos'), '/automation-projects/kerby-email-agent-kerberos-energy/');
+  assert.equal(first('crane'), '/automation-projects/lifting-equipment-inspections-ab-group/');
 });
 
 test('every word must match, small words do not count', () => {

@@ -1,0 +1,93 @@
+---
+title: "From carbon paper to WhatsApp: crane inspections at the A+B group"
+seoTitle: "WhatsApp agent for crane inspections: A+B group"
+description: "Link Sollevamenti has sold over 30,000 lifting machines. Inspection reports were on carbon paper. Now technicians write to an agent on WhatsApp."
+summary: "Link Sollevamenti, part of the Italian A+B group, has hoists and cranes inspected by outside firms. The reports were on carbon paper and could take weeks to reach the office. Now the technician talks to an agent on WhatsApp, signs in the chat, and the report reaches everyone when the visit is closed."
+date: 2026-12-18
+section: automation
+tags: ["WhatsApp agent", "Maintenance", "Voice notes", "Cloudflare Workers"]
+facts:
+  - { label: "Client", value: "Link Sollevamenti, A+B Industrial Tools Company, Italy" }
+  - { label: "Scale", value: "3,000+ customers, 30,000+ machines sold" }
+  - { label: "Before", value: "Paper form in three copies" }
+  - { label: "Now", value: "WhatsApp chat, signed on the spot" }
+  - { label: "Stage", value: "Recently live, one firm at a time" }
+links:
+  - { label: "Case study on martes-ai.com", url: "https://www.martes-ai.com/en/case-studies/impianti-sollevamenti-link-gruppo-a-b/" }
+video: { id: "WRQ_oWExqls", title: "Paolo Bonometti of the A+B group on the project, in Italian" }
+faq:
+  - q: "Does the technician need to install an app?"
+    a: "No. The technician writes to a WhatsApp number. The agent recognises the phone number, shows the visits assigned to that person and asks for the checks that the machine needs."
+  - q: "What does the AI decide on its own?"
+    a: "Nothing that cannot be undone. The model handles the conversation. Machine status, faults, signatures and the visit plan are written by ordinary code with its own checks."
+  - q: "How much time does the system save?"
+    a: "It is too early for a number, because the system went live recently and is being extended one firm at a time. What has changed already is when a report arrives: at the end of the visit, where it used to take days or weeks."
+related: ["whatsapp-reporting-buildup-fm", "whatsapp-agent-travel-agency", "santa-lucia-eye-clinic"]
+---
+import Flow from '@/components/figures/Flow.astro';
+
+## Three copies of every report
+
+Link Sollevamenti designs, builds and installs hoists, jib cranes and overhead cranes, and then has them inspected at regular intervals. It belongs to A+B Industrial Tools Company, an Italian group with 14 subsidiaries that supplies machine shops. It has more than 3,000 customers and has sold over 30,000 machines.
+
+Outside firms carry out almost all the inspections. The technician filled in a carbon-paper form in three copies: one for the customer, one for the inspection firm and one for Link. The third copy went back to the firm's office when the round was over, perhaps two or three days later. Somebody scanned it and emailed it, or posted a pile of them at the end of the month.
+
+A customer can have 10 or 15 machines, so 10 or 15 reports landed in the mailbox together. Paolo Bonometti, who runs the project at A+B, once opened a few unread ones at random. One of them asked for an urgent repair and nobody had seen it yet.
+
+## The report starts from a chat
+
+At Martes AI we built the platform around the way these people already work. The technician keeps using WhatsApp, with no app to install and no password.
+
+<Flow
+  title="From the visit to the report"
+  steps={[
+    { label: 'Which visit?', detail: 'The agent knows the number and lists the visits' },
+    { label: 'Checks', detail: 'The ones due for that type of machine' },
+    { label: 'Details', detail: 'Text, photos or voice notes' },
+    { label: 'Signature', detail: 'The technician confirms in the chat', accent: true },
+  ]}
+  branches={[
+    { when: 'Link office', label: 'Report and faults', detail: 'Visible as soon as the visit is closed', accent: true },
+    { when: 'Outside firm', label: 'Its own visits', detail: 'With reports and technicians' },
+    { when: 'Customer', label: 'Signed PDF', detail: 'Laid out like the old paper form' },
+  ]}
+/>
+
+Voice notes are transcribed and also kept, so the office can listen to them again. Every machine has a serial number and a QR label that the technician scans on site.
+
+The agent only handles the conversation. Machine status, faults, signatures and the visit plan are written by ordinary code with its own checks, and the model takes no decision that cannot be undone.
+
+## Four parties, one set of data
+
+Before the platform, knowing who was working where meant opening a spreadsheet or making a phone call. Now each party comes in from its own side and sees only what concerns it.
+
+| Who | Where | What they do |
+|---|---|---|
+| Link office | Web application | Contracts, calendar, alerts, documents, reports |
+| Outside firm | Its own portal | Schedules visits, manages technicians and documents |
+| Technician | WhatsApp | Reports the visit and signs |
+| Customer | Its own portal | Sees machines and reports, accepts or moves a date |
+
+The system creates the visits from the active contracts, each with the date by which it must happen. A visit that is missed, late or unconfirmed opens an alert, and the office has to give a reason to close it.
+
+## Documents that warn before they expire
+
+A firm can enter a plant only if its paperwork is in order, and its technicians need the right certificates for the job. An expired one could turn up on the day of the visit, with the technician already at the gate.
+
+The firms now upload the documents to their portal. The system reads the expiry dates and sends the first warning two months ahead, then again one month before, and more often as the visit gets closer. The extracted data is encrypted field by field and stays in the European Union.
+
+## Why they did not buy a CRM
+
+The group had almost chosen one. It would have needed a separate app, a tablet for every technician and a mapping between the two systems. Bonometti explains the doubt in the interview (my translation):
+
+> Sometimes a CRM is a great absorber of data and information, and then it gives you no immediate added value you can act on.
+>
+> Paolo Bonometti, A+B Industrial Tools Company
+
+We started from the inspection report and went on in small steps, with a call every week to decide what to add, change or remove. The software belongs to the group.
+
+## Where it stands
+
+The system went live recently, one inspection firm at a time, so I have no percentage to show yet. We are measuring on small numbers first and then adding firms.
+
+What has already changed is the delay. A fault used to wait for somebody to open an email. Now the office sees it when the technician closes the visit.
