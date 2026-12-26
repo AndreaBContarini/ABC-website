@@ -22,6 +22,8 @@ const projects = defineCollection({
         date: day,
         updated: day.optional(),
         section: z.enum(['enterprise', 'research', 'automation']),
+        /** Position in the Enterprise AI series, which reads from the first article to the last. */
+        order: z.number().int().positive().optional(),
         tags: z.array(z.string()).min(1),
         cover: image().optional(),
         coverAlt: z.string().optional(),
@@ -39,6 +41,9 @@ const projects = defineCollection({
       })
       .refine((article) => !article.cover || article.coverAlt, {
         message: 'coverAlt is required when there is a cover',
+      })
+      .refine((article) => article.section !== 'enterprise' || article.order, {
+        message: 'order is required in the enterprise section',
       }),
 });
 

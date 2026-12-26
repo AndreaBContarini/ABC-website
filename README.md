@@ -67,7 +67,7 @@ npm run dev        # http://localhost:4321
 
 1. Create `src/content/projects/<slug>.mdx`. The file name becomes the URL and must not change after publishing.
 2. Fill in the front matter. The fields are described in `src/content.config.ts`, and the build stops if one is missing or too long.
-3. Set `section` to `enterprise`, `research` or `automation`. It decides the section and the URL.
+3. Set `section` to `enterprise`, `research` or `automation`. It decides the section and the URL. `enterprise` articles also need `order`, their position in the series.
 4. Optional: draw a cover in `src/lib/covers.ts`, and use the ready-made figures in `src/components/figures/`.
 5. Run `npm run deploy`.
 

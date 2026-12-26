@@ -63,7 +63,7 @@ const description =
       </div>
       <div class="card-grid">
         {articles.map((article) => (
-          <div class="cell" data-section={article.data.section}><ArticleCard article={article} /></div>
+          <div class="cell" data-section={article.data.section} data-order={article.data.order}><ArticleCard article={article} /></div>
         ))}
       </div>
     </div>
@@ -73,11 +73,15 @@ const description =
 <script>
   const filters = document.querySelector<HTMLElement>('.filters')!;
   const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button')];
-  const cells = document.querySelectorAll<HTMLElement>('[data-section]');
+  const grid = document.querySelector<HTMLElement>('.card-grid')!;
+  const cells = [...grid.querySelectorAll<HTMLElement>('[data-section]')];
+  const series = [...cells].sort((a, b) => Number(a.dataset.order ?? 0) - Number(b.dataset.order ?? 0));
   filters.hidden = false;
   buttons.forEach((button) =>
     button.addEventListener('click', () => {
       buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      // The Enterprise AI series reads from the first article; every other view is newest first.
+      grid.append(...(button.dataset.filter === 'enterprise' ? series : cells));
       cells.forEach((cell) => {
         cell.hidden = Boolean(button.dataset.filter) && cell.dataset.section !== button.dataset.filter;
       });

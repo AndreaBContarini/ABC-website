@@ -3,11 +3,14 @@ import { SECTIONS, type SectionId } from './site';
 
 export type Article = CollectionEntry<'projects'>;
 
+const byOrder = (a: Article, b: Article) => (a.data.order ?? 0) - (b.data.order ?? 0);
+
+/** Newest first. The Enterprise AI section is a series: on its own it runs from the first article to the last. */
 export async function allArticles(section?: SectionId): Promise<Article[]> {
   const entries = await getCollection('projects', ({ data }) => !data.draft || import.meta.env.DEV);
   return entries
     .filter((entry) => !section || entry.data.section === section)
-    .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+    .sort((a, b) => (section === 'enterprise' ? 0 : b.data.date.getTime() - a.data.date.getTime()) || byOrder(a, b));
 }
 
 export const articlePath = (article: Article) => `${SECTIONS[article.data.section].path}${article.id}/`;

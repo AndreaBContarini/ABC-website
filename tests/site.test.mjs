@@ -172,3 +172,13 @@ test('answers stay closed until the question is opened', () => {
     });
   }
 });
+
+test('the Enterprise AI series runs from the first article to the last', () => {
+  const { $ } = pages.find((page) => page.path === '/enterprise-ai/');
+  const paths = $('main .card-grid a').map((_, element) => $(element).attr('href')).get();
+  const shown = [...new Set(paths)];
+  assert.equal(shown.length, articles.filter((page) => page.path.startsWith('/enterprise-ai/')).length);
+  assert.equal(shown[0], '/enterprise-ai/only-6-percent-of-companies-profit-from-ai/');
+  assert.equal(shown[1], '/enterprise-ai/if-ai-does-junior-work-where-will-seniors-come-from/');
+  assert.equal(shown[8], '/enterprise-ai/is-your-ai-project-creating-value/');
+});
