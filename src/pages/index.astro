@@ -15,14 +15,14 @@ const facts = [
 
 const work = [
   {
-    title: 'AI agents for companies',
-    text: 'Agents that read the inbox, look things up in the company systems and prepare the answer. A person approves what matters.',
+    title: 'Agentic engineering',
+    text: 'Agents that work inside company systems: they read the inbox, look things up and prepare the answer. A person approves what matters.',
     link: { label: 'The Kerberos Energy agent', href: '/automation-projects/kerby-email-agent-kerberos-energy/' },
   },
   {
-    title: 'Answers from documents',
-    text: 'Retrieval over company files, with the source next to every answer and each question sent to the cheapest model that can handle it.',
-    link: { label: 'A RAG agent that watches its costs', href: '/research-projects/cost-optimized-rag-agent/' },
+    title: 'Cloud infrastructure',
+    text: 'The same AI platform on Azure, AWS, Google Cloud or Hetzner. Each client gets its own installation, sized with load tests.',
+    link: { label: 'The Martes AI Company Brain', href: `${MARTES.url}en/company-brain/` },
   },
   {
     title: 'Computer vision',
@@ -151,14 +151,18 @@ const results = [
     <div class="container">
       <p class="overline">What I work on</p>
       <span class="rule"></span>
-      <h2 id="work-title">Agents, documents, images, particles</h2>
+      <h2 id="work-title">Agents, cloud, images, particles</h2>
       <ol class="work">
         {work.map((item, index) => (
           <li>
             <span class="number">{String(index + 1).padStart(2, '0')}</span>
             <h3>{item.title}</h3>
             <p>{item.text}</p>
-            <a href={item.link.href}>{item.link.label} <Icon name="arrow" size={16} /></a>
+            {item.link.href.startsWith('/') ? (
+              <a href={item.link.href}>{item.link.label} <Icon name="arrow" size={16} /></a>
+            ) : (
+              <a href={item.link.href} target="_blank" rel="noopener">{item.link.label} <Icon name="out" size={16} /></a>
+            )}
           </li>
         ))}
       </ol>

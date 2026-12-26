@@ -25,6 +25,8 @@ export const person = (): Node => ({
   knowsLanguage: ['it', 'en', 'es', 'fr'],
   knowsAbout: [
     'AI agents',
+    'Agentic engineering',
+    'Cloud infrastructure',
     'Retrieval-augmented generation',
     'Machine learning',
     'Computer vision',
