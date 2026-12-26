@@ -1,0 +1,47 @@
+---
+/** Horizontal bars, to scale from 0 to 50%. */
+const rows = [
+  { label: 'I prefer to keep working the way I do now', value: 46 },
+  { label: 'I am ethically opposed to using AI', value: 43 },
+  { label: 'I worry about privacy, security or compliance', value: 43 },
+  { label: 'I don’t believe AI can help with my work', value: 39 },
+  { label: 'I have used it and it isn’t useful in my role', value: 26 },
+  { label: 'I don’t feel prepared to use it well', value: 17 },
+  { label: 'I worry that AI will replace my role', value: 10, mark: true },
+];
+const label = `Reasons given by people who don't use AI although their organization provides it. ${rows.map((r) => `${r.label}: ${r.value} percent`).join('. ')}.`;
+---
+
+<figure class="fig reasons">
+  <div role="img" aria-label={label}>
+    {rows.map((r) => (
+      <div class:list={['row', { mark: r.mark }]}>
+        <span class="name">{r.label}</span>
+        <span class="track"><span class="bar" style={`width:${r.value * 2}%`}></span></span>
+        <span class="value">{r.value}%</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <span class="title">Fear of being replaced comes last of the seven</span>
+    <span>Employees in the United States who never use AI although their organization provides it, February 2026. More than one answer was possible, and four less common ones are left out. Source: Gallup, survey of 23,717 employees in total.</span>
+  </figcaption>
+</figure>
+
+<style>
+  .reasons { margin: 2rem 0; padding: 1.25rem; color: #fafaf8; border: 1px solid rgb(250 250 248 / 0.1); background: radial-gradient(90% 75% at 35% 108%, rgb(20 83 45 / 0.85), rgb(20 83 45 / 0) 70%), #0e100f; font-family: Inter, 'Inter Variable', system-ui, sans-serif; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 3rem; gap: 0.3rem 0.75rem; align-items: center; margin-top: 0.8rem; font-size: 0.92rem; line-height: 1.35; }
+  .row:first-child { margin-top: 0; }
+  .name { grid-column: 1 / -1; }
+  .track { display: block; height: 0.85rem; background: rgb(250 250 248 / 0.07); }
+  .bar { display: block; height: 100%; background: #8b908a; }
+  .mark .bar { background: #86c79b; }
+  .value { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .mark .value, .mark .name { color: #cbe8d4; }
+  .reasons figcaption { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.25rem 0 0; padding: 1rem 0 0; border-top: 1px solid rgb(250 250 248 / 0.1); text-align: left; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #fafaf8; }
+  @media (min-width: 640px) {
+    .row { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr) 3rem; }
+    .name { grid-column: auto; }
+  }
+</style>

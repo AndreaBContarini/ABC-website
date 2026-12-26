@@ -1,0 +1,50 @@
+---
+/** What the check needs, and whether the Italian electronic invoice carries it. */
+const rows = [
+  { need: 'Unit price charged', state: 'yes', text: 'Always there' },
+  { need: 'Description of the item', state: 'yes', text: 'Always there, as free text' },
+  { need: 'Quantity', state: 'maybe', text: 'Optional field' },
+  { need: 'Number of the order or contract', state: 'maybe', text: 'Optional field' },
+  { need: 'Discount applied', state: 'maybe', text: 'Only if the supplier applied one' },
+  { need: 'Price and discount you agreed', state: 'no', text: 'In the contract' },
+  { need: 'Volume thresholds, year-end bonus', state: 'no', text: 'In the contract' },
+  { need: 'Hours worked, goods received', state: 'no', text: 'In your own records' },
+];
+const sign = { yes: 'Yes', maybe: 'Maybe', no: 'No' } as Record<string, string>;
+---
+
+<figure class="xf">
+  <figcaption>
+    <p class="xf-title">What the invoice file can tell you</p>
+    <p class="xf-sub">Data needed to compare an invoice with a contract, and whether it is in the Italian XML file.</p>
+  </figcaption>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <span class={`xf-sign ${r.state}`}>{sign[r.state]}</span>
+        <span class="xf-need">{r.need}<small>{r.text}</small></span>
+      </li>
+    ))}
+  </ul>
+  <p class="xf-note">Source: Agenzia delle Entrate, technical specifications of the electronic invoice, version 1.10, ordinary invoice.</p>
+</figure>
+
+<style>
+  .xf { margin: 2.25rem 0; padding: 0; overflow: hidden; text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif; color: #fafaf8;
+    border: 1px solid rgb(250 250 248 / 0.1); border-radius: var(--radius-card, 0); background: radial-gradient(90% 70% at 50% 108%, rgb(20 83 45 / 0.75), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .xf p { margin: 0; }
+  .xf figcaption { margin: 0; padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .xf .xf-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.3; color: #fafaf8; }
+  .xf .xf-sub { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .xf ul { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; margin: 0; padding: 0.5rem 1.5rem 0.9rem; }
+  .xf li { display: flex; align-items: center; gap: 0.9rem; margin: 0; padding: 0.6rem 0; border-bottom: 1px solid rgb(250 250 248 / 0.08); }
+  .xf li::before { content: none; }
+  .xf-sign { flex: none; width: 3.9rem; padding: 0.2rem 0; text-align: center; font-size: 0.8rem; font-weight: 600; line-height: 1.4; border: 1px solid transparent; }
+  .xf-sign.yes { background: #86c79b; color: #0e100f; }
+  .xf-sign.maybe { border-color: #86c79b; color: #cbe8d4; }
+  .xf-sign.no { border: 1px dashed rgb(250 250 248 / 0.45); color: #fafaf8; }
+  .xf-need { font-size: 0.92rem; line-height: 1.4; color: #fafaf8; }
+  .xf-need small { display: block; font-size: 0.82rem; line-height: 1.5; color: #aab0aa; }
+  .xf .xf-note { padding: 0.9rem 1.5rem 1.1rem; border-top: 1px solid rgb(250 250 248 / 0.1); font-size: 0.84rem; line-height: 1.6; color: #aab0aa; }
+  @media (min-width: 700px) { .xf ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; } }
+</style>

@@ -1,0 +1,55 @@
+---
+/** The made-up progress meeting of the article, in minutes. All bars share one scale: 20 hours. */
+const cases = [
+  { name: 'Today', prep: 590, read: 80, meet: 480 },
+  { name: 'AI prepares, same meeting', prep: 185, read: 80, meet: 480 },
+  { name: 'AI prepares, meeting cut to 40 minutes', prep: 185, read: 80, meet: 320 },
+  { name: 'AI prepares, report twice as long', prep: 185, read: 160, meet: 480 },
+];
+const parts = [
+  { key: 'prep', name: 'Preparing and following up' },
+  { key: 'read', name: 'Reading the report' },
+  { key: 'meet', name: 'The meeting itself' },
+] as const;
+const time = (m: number) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
+const total = (c: (typeof cases)[number]) => c.prep + c.read + c.meet;
+const label = `Made-up example, hours of work behind one progress meeting. ${cases
+  .map((c) => `${c.name}: ${time(total(c))} in total, of which ${time(c.prep)} preparing and following up, ${time(c.read)} reading, ${time(c.meet)} in the meeting`)
+  .join('. ')}.`;
+---
+
+<figure class="fig">
+  <div role="img" aria-label={label} class="art">
+    <p class="legend">
+      {parts.map((p) => <span><i class={p.key}></i>{p.name}</span>)}
+    </p>
+    {cases.map((c) => (
+      <div class="case">
+        <p class="head"><span>{c.name}</span><b>{time(total(c))}</b></p>
+        <div class="track">
+          {parts.map((p) => <span class={p.key} style={`width:${(c[p.key] / 1200) * 100}%`}></span>)}
+        </div>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <strong>The same meeting, four ways</strong>
+    Hours of work for eight people, all added together. The numbers are made up and come from the table above.
+  </figcaption>
+</figure>
+
+<style>
+  .fig { margin: 2rem 0; padding: 0; color: #fafaf8; border: 1px solid rgb(250 250 248 / 0.1); font-family: Inter, 'Inter Variable', system-ui, sans-serif; background: radial-gradient(90% 75% at 35% 108%, rgb(20 83 45 / 0.85), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .art { display: grid; gap: 1.15rem; padding: 1.4rem 1.25rem; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0; font-size: 0.85rem; color: #d5dbd7; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .legend i { width: 0.8rem; height: 0.8rem; }
+  .head { display: flex; justify-content: space-between; gap: 1rem; margin: 0 0 0.4rem; font-size: 0.95rem; line-height: 1.4; }
+  .head b { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .track { display: flex; height: 1.5rem; background: rgb(250 250 248 / 0.06); }
+  .prep { background: #86c79b; }
+  .read { background: #fafaf8; }
+  .meet { background: #6c726d; }
+  figcaption { margin: 0; padding: 1rem 1.25rem 1.2rem; border-top: 1px solid rgb(250 250 248 / 0.1); text-align: left; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  figcaption strong { display: block; margin-bottom: 0.35rem; font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #fafaf8; }
+</style>

@@ -1,0 +1,217 @@
+---
+title: "How much do you lose between the signed contract and the paid invoice?"
+seoTitle: "How much money is lost between contract and invoice?"
+description: "Claims go from 11% of contract value to almost nothing. What public auditors really found, and how to check one supplier on 20 invoices before buying AI."
+summary: "Nobody has measured how much Italian companies overpay because an invoice doesn't match the contract. The high figures, 4% and 11%, come from a consulting firm and from an association working with a software vendor, while audits of ordinary payments by public bodies in the United States found between about 0.002% and 0.03%, with single suppliers that were much worse. The sensible first step is to recheck twenty invoices from one supplier by hand, and to look at AI only if the errors found would pay for it. AI is useful for reading the contract and matching the lines, the sums belong in a spreadsheet, and a person decides what to dispute."
+date: 2026-12-26
+section: research
+tags: ["AI strategy", "Finance and administration", "Procurement", "Electronic invoicing", "Artificial intelligence"]
+faq:
+  - q: "How much do companies lose between contract and invoice?"
+    a: "There is no reliable average. McKinsey describes one biotech company where it was about 4% of total spend. Auditors at Fairfax County schools, in the United States, checked orders under 27 contracts and found 0.03%. The result depends on the supplier, on how complicated the contract is and on the checks already in place, so the only figure worth using is the one from your own invoices."
+  - q: "Is there an Italian figure on invoices that don't match the contract?"
+    a: "I looked for one and didn't find it. Italy has very good data on how many electronic invoices are sent, more than 2.5 billion files in 2025, but I found no public study that compares them with the contracts behind them."
+  - q: "Does the Italian electronic invoice already check the price?"
+    a: "It checks the multiplication. The exchange system rejects a file when quantity, unit price and discount don't give the line total, with a tolerance of one cent. It has no way of knowing which price you agreed, and the reference to the contract is an optional field."
+  - q: "How do I check whether a supplier is charging the contract price?"
+    a: "Pick one supplier with several conditions in the contract, write those conditions on one sheet, take twenty invoices in a row and work out what each should have cost. Note the differences in both directions, because errors in your favour are common too. Volume discounts have to be checked on the running total, since no single invoice shows them."
+  - q: "What can AI do in this check, and what should a person do?"
+    a: "AI can read contracts and amendments, turn them into a table of conditions and match invoice lines to that table. The sums are better done with ordinary formulas: in a 2026 test on expense claims the best model judged admissibility correctly in 82.8% of cases and got the exact amount in 62.3%. A person approves the table of conditions and decides what to dispute with the supplier."
+  - q: "When does it make sense to buy software for this?"
+    a: "When the errors you have already found by hand, extended only to similar suppliers, are worth clearly more than the yearly cost. With a made-up cost of €15,000 a year you break even at about €1.2 million of similar purchases if the error is 1.3%, and at €15 million if it is 0.1%."
+sources:
+  - title: "Bilancio di esercizio 2025 (in Italian)"
+    url: "https://www.agenziaentrate.gov.it/portale/documents/20143/10044105/All.1+Bilancio_2025+22052026.pdf/90385849-0397-d964-2e4c-69b04601beef?t=1779436427402"
+    publisher: "Agenzia delle Entrate"
+  - title: "Specifiche tecniche della fattura elettronica, version 1.10, November 2026 (in Italian)"
+    url: "https://www.informazionefiscale.it/IMG/pdf/allegato_a_-_specifiche_tecniche_vers_1_10_.pdf"
+    publisher: "Agenzia delle Entrate, copy hosted by Informazione Fiscale"
+  - title: "Imprese e ICT, Anno 2026 (in Italian)"
+    url: "https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/"
+    publisher: "Istat, December 2026"
+  - title: "How finance teams are putting AI to work today"
+    url: "https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-finance-teams-are-putting-ai-to-work-today"
+    publisher: "McKinsey, November 2025"
+  - title: "Closing the procurement value gap"
+    url: "https://info.worldcc.com/closing-the-procurement-value-gap"
+    publisher: "World Commerce & Contracting, with Ironclad"
+  - title: "National Fraud Initiative Report 2022-2024"
+    url: "https://assets.publishing.service.gov.uk/media/67b6f6f89ae06ef4a71cf2ff/2025-01-28_NFI_report_2022-24_v3.pdf"
+    publisher: "UK Public Sector Fraud Authority"
+  - title: "Specific Contracts, Vendor Management Audit, report 26-1004"
+    url: "https://content.govdelivery.com/attachments/VAEDUFCPS/2026/10/13/file_attachments/3814810/2%20-%20FY26%20Specific%20Contracts%20Vendor%20Management%20Audit%20Report.pdf"
+    publisher: "Fairfax County Public Schools, Office of Auditor General, October 2026"
+  - title: "Administering Overpayment Recovery Audits in Texas, December 2010"
+    url: "https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2010/96-1242.pdf"
+    publisher: "Texas Comptroller of Public Accounts"
+  - title: "Administering Overpayment Recovery Audits in the State of Texas, Fiscal 2012 through 2014"
+    url: "https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2014/Recovery_Audit_2014.pdf"
+    publisher: "Texas Comptroller of Public Accounts"
+  - title: "Recovery audit letter to the 88th Legislature, January 2023"
+    url: "https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2023/RecoveryAuditReportLetterto88thLegislature.pdf"
+    publisher: "Texas Comptroller of Public Accounts"
+  - title: "Parts Plus of New Mexico, Citywide Contract Audit, report 18-105"
+    url: "https://www.cabq.gov/audit/documents/18-105-parts-plus-final-city-report-parts-plus-for-the-web-ld-js.pdf/@@download/file/18-105%20Parts%20Plus%20Final%20City%20Report-%20Parts%20Plus%20-%20for%20the%20web%20LD%20JS.pdf"
+    publisher: "City of Albuquerque, Office of Internal Audit, February 2019"
+  - title: "ReimburseBench: Benchmarking LMMs as Full-Workflow Auditors for Financial Internal Control"
+    url: "https://aclanthology.org/2026.findings-emnlp.821.pdf"
+    publisher: "Zhan and others, Findings of EMNLP 2026"
+  - title: "Better Bill GPT: Comparing Large Language Models against Legal Invoice Reviewers"
+    url: "https://arxiv.org/pdf/2504.02881"
+    publisher: "Whitehouse and others, Onit, 2025"
+related: ["only-6-percent-of-companies-profit-from-ai"]
+---
+
+import HowMuch from '../../components/figures/how-much-money-is-lost-between-contract-and-invoice/HowMuch.astro';
+import InvoiceFields from '../../components/figures/how-much-money-is-lost-between-contract-and-invoice/InvoiceFields.astro';
+import TwentyInvoices from '../../components/figures/how-much-money-is-lost-between-contract-and-invoice/TwentyInvoices.astro';
+import Note from '../../components/figures/shared/Note.astro';
+
+In 2025 the Italian exchange system for electronic invoices handled [more than 2.5 billion files](https://www.agenziaentrate.gov.it/portale/documents/20143/10044105/All.1+Bilancio_2025+22052026.pdf/90385849-0397-d964-2e4c-69b04601beef?t=1779436427402), and 55% of them were invoices between businesses.
+In an ordinary invoice between companies the price sits in a field that a computer can read.
+The discount you negotiated is somewhere else, usually in a contract saved as a PDF or in an email that changed it six months later.
+
+So if a supplier forgets the discount, the invoice is formally perfect and it gets paid.
+How often that happens, and how much it costs, is what I tried to find out.
+I'm the CTO of an Italian company that sells AI to businesses, so I have an interest in this problem looking big.
+
+## What the Italian electronic invoice checks, and what it can't
+
+The system already does part of the work.
+According to the [technical specifications](https://www.informazionefiscale.it/IMG/pdf/allegato_a_-_specifiche_tecniche_vers_1_10_.pdf), if quantity, unit price and discount don't give the total of a line, with a tolerance of one cent, the file is rejected.
+What it can't know is whether that unit price is the one you agreed on.
+The file has a place for the number of the contract or of the order, but filling it in is optional, and even the quantity can be left out when a service can't be counted.
+
+<InvoiceFields />
+
+Italian companies therefore start with an advantage, because one of the two documents is already data and nobody has to read it off a scan.
+The other one still has to be read by someone.
+In 2026, according to [Istat](https://www.istat.it/comunicato-stampa/imprese-e-ict-anno-2026/), 29.5% of Italian companies with at least 10 employees use some form of AI, up from 16.4% a year earlier, although the release doesn't say how many use it to check invoices.
+
+I also looked for an Italian study that compares invoices with contracts and says how much gets lost, and I didn't find one.
+The figures that follow come from abroad.
+
+## Where do the 4% and the 11% come from?
+
+They come from a consulting firm and from an association working with a software vendor, and neither is an average you can apply to your company.
+
+The 4% is in a [McKinsey article from November 2025](https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-finance-teams-are-putting-ai-to-work-today).
+A global biotech company used AI agents to compare contracts and invoices, and "identified contract leakage equal to approximately 4 percent of total spend (a level of leakage that is not uncommon in the industry)".
+It's one company, without a name.
+The article doesn't explain how the figure was calculated or how much of the money came back, and it gives no source for the part in brackets.
+
+The 11% is from [World Commerce & Contracting](https://info.worldcc.com/closing-the-procurement-value-gap), an association of contract managers, in a report made with Ironclad, which sells contract software.
+It covers far more than invoices: poor negotiation, late renewals, changes nobody wrote down, even damaged relationships.
+The two items closest to our question, benefits such as volume discounts that are never activated and price adjustments that nobody follows, are put at 1-2% each.
+The page says the numbers are based on "WorldCC research and practitioner interviews", and I couldn't find how many interviews or how the percentages were worked out.
+
+<Note title="Even official reports borrow these numbers">
+The British government's [National Fraud Initiative](https://assets.publishing.service.gov.uk/media/67b6f6f89ae06ef4a71cf2ff/2025-01-28_NFI_report_2022-24_v3.pdf) says that duplicate payments may be around 1.5% of what an organization pays out, which for local councils would mean £1.9 billion.
+The footnote leads to FISCAL Technologies, a company that sells software to find duplicate payments.
+In the same report, the duplicates actually found by matching public bodies' data over two years were 819, worth £11 million, and 93% of the money was recovered.
+</Note>
+
+## What did auditors find when they opened the invoices?
+
+Much less, in most of the cases I could read, but with single suppliers where almost nothing matched.
+
+The check closest to ours was published in October 2026 by the auditors of the [public schools in Fairfax County](https://content.govdelivery.com/attachments/VAEDUFCPS/2026/10/13/file_attachments/3814810/2%20-%20FY26%20Specific%20Contracts%20Vendor%20Management%20Audit%20Report.pdf), Virginia.
+They took 27 contracts, compared 9.3 million dollars of orders with the agreed prices and found $3,256.51 paid by mistake, or 0.03%.
+There were prices above the contract, hours billed twice and a service paid for two times.
+
+Texas has tried on a much larger scale, paying outside firms a share of whatever they recovered.
+In [the first round](https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2010/96-1242.pdf) they analyzed 57.6 billion dollars of ordinary payments to suppliers and got back 1.08 million, which is about two dollars in every hundred thousand.
+On 1.8 billion of Medicaid claims, the public health programme, they got back much more, 12.55 million or 0.7%, but medical claims follow rules of their own.
+The same report quotes the state's budget board, according to which recovery audits in private companies usually bring in about 0.1%.
+In [the latest round](https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2023/RecoveryAuditReportLetterto88thLegislature.pdf) valid claims came to $840,613 on 54 billion, only $205,475 had been recovered when the contract ended, and the firm chose not to renew because the job wasn't profitable.
+
+<HowMuch />
+
+These numbers have a weakness too, and it pulls the other way.
+In the latest Texas round the firm looked for duplicate payments and unused credits, and its review of contracts covered only a sample of construction jobs, so what they didn't look for isn't in the total.
+When contract terms were reviewed, in [an earlier round](https://fmx.cpa.texas.gov/fm/audit/recovery/rpt2014/Recovery_Audit_2014.pdf), one of the few errors found was a price that should have gone down once a volume threshold was passed, worth $30,802.
+Public bodies also have controls that a company with forty people may not have.
+
+### One supplier with 80% of the discounts wrong
+
+In 2019 the internal auditors of the [City of Albuquerque](https://www.cabq.gov/audit/documents/18-105-parts-plus-final-city-report-parts-plus-for-the-web-ld-js.pdf/@@download/file/18-105%20Parts%20Plus%20Final%20City%20Report-%20Parts%20Plus%20-%20for%20the%20web%20LD%20JS.pdf) drew 40 parts at random from the invoices of a car parts supplier, and in 32 of them the discount was different from the one in the contract.
+The departments that ordered the parts said they didn't look at the contract before ordering.
+
+The auditors then checked the discounts on everything bought under that contract, and the list prices for 18 of the parts, and counted $17,631 of overcharges on $547,930, about 3.2%.
+Most of it came from the list price, because the contract said to start from the manufacturer's and the supplier started from its own.
+They also counted $17,607 of undercharges, which the supplier put down to discounts entered wrongly in its system, and another 13,000 dollars or so of extra discounts it said it had given on purpose to stay competitive.
+A report that listed only the overcharges would have described a loss of 3%, when the errors in the two directions were almost the same size.
+
+## How to check one supplier on twenty invoices
+
+I'd do it by hand, before talking to anyone who sells software, because a day or two of work tells you whether you have the problem.
+
+1. Pick a supplier with several conditions in the contract, such as discounts, volume thresholds, a year-end bonus or hourly rates. With a flat price there is little to find.
+2. Write the conditions on one sheet, with the date each one starts, and ask whoever buys from them about changes agreed by phone or email.
+3. Take twenty invoices in a row, so you can follow the running total. If there is a threshold, the period has to go past it.
+4. For each invoice work out what you should have paid, and write down the difference, with a plus or a minus.
+5. Look for the reason behind each difference before calling it an error.
+
+Here is a made-up case.
+You buy cardboard boxes with a list price of €1.00.
+The contract gives you 12% off, 15% on every box after the first 100,000 in the year, and free transport.
+The twenty invoices are for 7,000 boxes each, 140,000 in all.
+
+| What you find | Calculation | Difference |
+| --- | --- | --- |
+| Three invoices with 10% off where 12% was due | 21,000 boxes × €0.02 | +€420 |
+| The 15% discount never applied after the threshold | 40,000 boxes × €0.03 | +€1,200 |
+| Transport charged on two invoices | 2 × €90 | +€180 |
+| One invoice with 15% off too early | 7,000 boxes × €0.03 | −€210 |
+| **Net difference** | on €123,590 paid | **+€1,590, or 1.3%** |
+
+<TwentyInvoices />
+
+Three quarters of the net amount comes from the threshold, and you can't see it on any single invoice.
+Whoever approves invoice 15 sees the usual 12% and signs it, because the information that the 100,000 boxes have been passed isn't written there.
+This is also why checking a few invoices at random isn't enough for this kind of condition.
+
+Please don't multiply that 1.3% by everything you buy, since you chose the supplier precisely because it was a likely one.
+Do the same with a second supplier and then with one where you expect nothing.
+
+### Would software pay for itself?
+
+Divide its yearly cost by the error you found, and you get the amount of similar purchases it has to cover just to break even.
+Suppose it costs €15,000 a year, licenses and your people's time included (I made this number up as well, so put in the quote you receive).
+
+| Net error on your invoices | Purchases needed to break even |
+| --- | --- |
+| 4%, as in the McKinsey case | €375,000 |
+| 1.3%, as in the example | about €1.2 million |
+| 0.1%, the usual recovery audit in private companies | €15 million |
+| 0.03%, as in Fairfax | €50 million |
+
+This assumes you recover every euro, which didn't happen in Texas.
+For many small companies the answer will be to correct the errors, put the thresholds in the calendar and stop there, and I think that's a good result for two days of work.
+
+## What I would give to AI, and what I wouldn't
+
+I would give it the reading.
+A contract with three amendments and a price list attached takes a person a long time, and AI can turn it into a table with one row per condition and the page it comes from.
+It can also match "box 40x30 brown" on the invoice to "carton type B" in the price list, which is tedious when there are thousands of lines, and it can do it for all the invoices instead of a sample.
+
+I'd keep the sums in ordinary formulas.
+In [a test published in 2026](https://aclanthology.org/2026.findings-emnlp.821.pdf) led by researchers at Zhejiang University, nine AI models had to check 151 invented but realistic expense claims against company rules.
+The best one judged whether a claim was admissible correctly in 82.8% of cases (always giving the same answer would have scored 75.5%) and got the exact amount in 62.3%, while the smaller models tended to approve too much.
+Expense claims aren't supplier contracts, although reading rules and applying them to amounts is similar work.
+[An earlier study](https://arxiv.org/pdf/2504.02881) is more optimistic, with AI at 92% on approving or disputing legal invoices against 72% for experienced lawyers, but it used 50 invoices, some of them synthetic, and its authors work for Onit, which sells software to legal departments.
+
+Two decisions I would leave to a person.
+The first is approving the table of conditions before it's used, because an error there repeats on every invoice.
+The second is what to do with each difference, since the buyer may have accepted a higher price in exchange for a faster delivery, and a supplier you've worked with for twenty years deserves a phone call before a letter.
+
+The other job is keeping contracts, amendments and those email agreements in one place, linked to the supplier, or neither a person nor an AI will know which price is the right one.
+It's one of the uses of what we call a company brain, and we explain how it works in [this guide](https://www.martes-ai.com/blog/company-brain-aziendale-guida/) (in Italian).
+
+## What I still don't know
+
+I don't know how much Italian companies lose here, and as far as I can tell nobody does.
+The invoices are all in the same format and in the same system, so a study with a few hundred companies willing to share their contracts would be possible, and I'd be happy to read it.
+I also found no independent test of AI on real supplier contracts and invoices together, with the money recovered at the end and not just the money flagged.
+
+If you try the twenty invoices, write to me and tell me what came out, including when the answer is zero.

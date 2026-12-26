@@ -1,0 +1,11 @@
+---
+/** The research request to copy. The text goes in the slot. */
+---
+
+<div class="request"><slot /></div>
+
+<style>
+  .request { margin: 2rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); border-left: 3px solid var(--green, #14532d); font-family: Inter, 'Inter Variable', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.65; }
+  .request :global(p) { margin: 0.8rem 0 0; }
+  .request :global(p:first-child) { margin-top: 0; }
+</style>

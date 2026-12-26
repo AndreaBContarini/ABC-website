@@ -1,0 +1,36 @@
+---
+import Frame from '../shared/Frame.astro';
+
+/** Hours a week before the trial, and the same figure plus the measured effect of having access to Copilot. */
+const groups = [
+  { name: 'Email', before: 11.65, after: 10.28, note: '−1.4 hours', on: true },
+  { name: 'Video meetings', before: 5.22, after: 5.32, note: 'no clear change' },
+  { name: 'Writing in Word', before: 1.63, after: 1.77, note: 'no clear change' },
+];
+const font = "font-family=\"Inter, 'Inter Variable', system-ui, sans-serif\"";
+const scale = 36; // units per hour
+const body = groups
+  .map((g, i) => {
+    const y = 44 + i * 148;
+    const value = (v: number) => v.toFixed(1);
+    return (
+      `<text x="30" y="${y}" font-size="25" font-weight="600" fill="#FAFAF8">${g.name}</text>` +
+      `<text x="610" y="${y}" font-size="22" text-anchor="end" fill="${g.on ? '#CBE8D4' : '#AAB0AA'}">${g.note}</text>` +
+      `<rect x="30" y="${y + 16}" width="${(g.before * scale).toFixed(1)}" height="32" fill="#8B908A"/>` +
+      `<text x="${(42 + g.before * scale).toFixed(1)}" y="${y + 40}" font-size="22" fill="#FAFAF8">${value(g.before)} h</text>` +
+      `<rect x="30" y="${y + 54}" width="${(g.after * scale).toFixed(1)}" height="32" fill="#86C79B"/>` +
+      `<text x="${(42 + g.after * scale).toFixed(1)}" y="${y + 78}" font-size="22" fill="#CBE8D4">${value(g.after)} h</text>`
+    );
+  })
+  .join('');
+const legend =
+  `<rect x="30" y="468" width="20" height="20" fill="#8B908A"/><text x="60" y="486" font-size="22" fill="#FAFAF8">before</text>` +
+  `<rect x="170" y="468" width="20" height="20" fill="#86C79B"/><text x="200" y="486" font-size="22" fill="#FAFAF8">with access to the assistant</text>`;
+const svg = `<svg viewBox="0 -16 640 532" role="img" aria-label="Hours per week per worker. Email: 11.7 before, 10.3 with access to the assistant, a drop of 1.4 hours. Video meetings: 5.2 before and 5.3 with the assistant, no clear change. Writing in Word: 1.6 before and 1.8 with the assistant, no clear change." ${font}>${body}${legend}</svg>`;
+---
+
+<Frame
+  svg={svg}
+  title="The assistant cut email time and left meeting time where it was"
+  text="Average hours a week. The green bar is the starting level plus the effect the trial measured in months four to six. Source: Dillon, Jaffe, Immorlica and Stanton, November 2025, Table 2."
+/>

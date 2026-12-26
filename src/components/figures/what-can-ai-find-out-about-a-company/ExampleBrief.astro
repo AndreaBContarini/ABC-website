@@ -1,0 +1,47 @@
+---
+/** A made-up research note: every line carries its source and what to do with it. */
+const rows = [
+  { claim: 'Revenue was €8.4 million in 2025, up 5% from €8.0 million.', source: 'Accounts for 2025, income statement', next: 'Checked', ok: true },
+  { claim: 'It received a €120,000 grant for a new machine in 2024.', source: 'State aid register', next: 'Checked', ok: true },
+  { claim: 'It has won two public supply contracts since 2023.', source: 'ANAC contract data', next: 'Checked', ok: true },
+  { claim: 'It is looking for a second production manager.', source: 'Its own careers page, read on 10 December', next: 'Growing, or replacing someone? Ask', ok: false },
+  { claim: 'Its biggest customer is a carmaker.', source: 'One trade article from 2022', next: 'Old, and only one source. Ask', ok: false },
+  { claim: 'How much of the revenue comes from that customer.', source: 'Not found', next: 'Ask', ok: false },
+];
+---
+
+<figure class="brief" role="group" aria-label="Example of a research note on a made-up company, with a source and a next step for each line">
+  <table>
+    <thead><tr><th scope="col">Valvole Esempio Srl (made up)</th><th scope="col">Source</th><th scope="col">Next step</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td>{r.claim}</td>
+          <td data-label="Source">{r.source}</td>
+          <td data-label="Next step" class:list={{ ok: r.ok }}>{r.next}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>The company, its figures and its documents are invented to show the format.</figcaption>
+</figure>
+
+<style>
+  .brief { margin: 2rem 0; font-family: Inter, 'Inter Variable', system-ui, sans-serif; }
+  .brief table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 0.9rem; line-height: 1.5; }
+  .brief th, .brief td { padding: 0.7rem 0.9rem 0.7rem 0; border: 0; border-bottom: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); text-align: left; vertical-align: top; }
+  .brief th { font-weight: 600; border-bottom: 2px solid var(--green, #14532d); }
+  .brief td:nth-child(1) { width: 44%; font-weight: 500; }
+  .brief td.ok { color: var(--green, #14532d); font-weight: 600; }
+  .brief figcaption { margin-top: 0.7rem; font-size: 0.85rem; text-align: left; }
+  @media (max-width: 639px) {
+    .brief table, .brief tbody, .brief tr, .brief td, .brief thead { display: block; }
+    .brief th:not(:first-child) { display: none; }
+    .brief th { display: block; }
+    .brief tr { padding: 0.8rem 0; border-bottom: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); }
+    .brief thead tr { padding: 0; border: 0; }
+    .brief td { padding: 0.15rem 0; border: 0; }
+    .brief td:nth-child(1) { width: auto; }
+    .brief td[data-label]::before { content: attr(data-label) ': '; font-weight: 400; opacity: 0.7; }
+  }
+</style>

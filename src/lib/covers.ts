@@ -276,6 +276,138 @@ const drawings: Record<string, () => string> = {
       ...range(3).map((i) => ring(170 + i * 26, 338, 9, { stroke: LIGHT, width: 1.8 })),
     ].join(''),
 
+  // Many tasks reach a gate: most pass straight through, a few are stopped and looked at one by one.
+  'how-much-can-you-trust-ai-at-work': () =>
+    [
+      ...range(7).map((i) => box(62, 74 + i * 38, 44, 24, { stroke: DIM })),
+      ...range(7).map((i) => line(72, 86 + i * 38, 96, 86 + i * 38, { stroke: DIM, width: 2 })),
+      ...[0, 1, 3, 4, 6].map((i) => line(114, 86 + i * 38, 566, 86 + i * 38, { stroke: DIM, dash: '3 7' })),
+      ...[0, 1, 3, 4, 6].map((i) => dot(572, 86 + i * 38, 4, LIGHT)),
+      line(300, 52, 300, 348, { width: 1.5 }),
+      ...[2, 5].flatMap((i) => {
+        const y = 86 + i * 38;
+        return [
+          line(114, y, 262, y, { stroke: GREEN, width: 2 }),
+          ring(300, y, 34, { stroke: GREEN, width: 2.5, fill: '#0E100F' }),
+          path(`M324 ${y + 24}L350 ${y + 50}`, { stroke: GREEN, width: 2.5 }),
+          i === 2
+            ? path(`M286 ${y}L297 ${y + 11}L316 ${y - 11}`, { stroke: GREEN, width: 2.5 })
+            : path(`M289 ${y - 11}L311 ${y + 11}M311 ${y - 11}L289 ${y + 11}`, { width: 2.5 }),
+        ];
+      }),
+      line(342, 162, 566, 162, { stroke: GREEN, width: 2 }),
+      dot(572, 162, 6),
+    ].join(''),
+
+  // A contract and an invoice, compared line by line: one line comes back shorter than agreed.
+  'how-much-money-is-lost-between-contract-and-invoice': () =>
+    [
+      box(92, 56, 184, 288, { width: 2 }),
+      box(364, 56, 184, 288, { width: 2 }),
+      line(114, 86, 186, 86, { width: 4 }),
+      line(386, 86, 442, 86, { width: 4 }),
+      ...range(6).map((i) => {
+        const y = 124 + i * 32;
+        const wrong = i === 3;
+        const s = wrong ? { stroke: GREEN, width: 3 } : { stroke: DIM, width: 2 };
+        return (
+          line(114, y, 254, y, s) +
+          line(386, y, wrong ? 468 : 526, y, s) +
+          (wrong ? line(478, y, 526, y, { stroke: GREEN, width: 2, dash: '2 7' }) : '') +
+          line(286, y, 354, y, wrong ? { stroke: GREEN, width: 2 } : { stroke: DIM, dash: '3 7' })
+        );
+      }),
+      ring(320, 220, 17, { stroke: GREEN, width: 2, fill: '#0E100F' }),
+      path('M311 216H329M311 224H329M326 210L314 230', { stroke: GREEN, width: 2 }),
+      path('M114 322C128 304 136 336 150 318S170 326 182 316', { width: 1.8 }),
+    ].join(''),
+
+  // Twelve laptops handed out: most are closed, three are open and in use.
+  'why-employees-dont-use-the-ai-you-bought': () =>
+    range(12)
+      .map((i) => {
+        const x = 86 + (i % 4) * 126;
+        const y = 62 + Math.floor(i / 4) * 104;
+        const used = [2, 5, 11].includes(i);
+        return used
+          ? box(x + 10, y, 70, 50, { stroke: GREEN, width: 2.5 }) +
+              line(x, y + 60, x + 90, y + 60, { stroke: GREEN, width: 2.5 }) +
+              textLines(x + 23, y + 15, 44, 3, 11, { stroke: GREEN, width: 2 })
+          : box(x + 10, y + 50, 70, 6, { stroke: DIM }, 2) + line(x, y + 60, x + 90, y + 60, { stroke: DIM, width: 2 });
+      })
+      .join(''),
+
+  // Scattered notes on the left; one green thread links the ones that matter and ends in a short, ordered list.
+  'can-ai-keep-track-of-company-projects': () =>
+    [
+      ...[[70, 70], [176, 48], [62, 180], [190, 158], [82, 290], [204, 272]].map(([x, y], i) =>
+        box(x, y, 78, 62, { stroke: i % 2 ? LIGHT : DIM }) + textLines(x + 13, y + 18, 50, 3, 13),
+      ),
+      path('M148 101C164 101 160 79 176 79M254 79C300 84 268 150 190 189C150 208 150 211 140 211M140 211C190 236 150 300 204 303M282 303C350 303 318 200 398 200', { stroke: GREEN, width: 2.5 }),
+      ...[[148, 101], [176, 79], [254, 79], [190, 189], [140, 211], [204, 303], [282, 303]].map(([x, y]) => dot(x, y, 4.5)),
+      box(398, 92, 172, 216, { stroke: GREEN, width: 2 }),
+      ...range(4).map((i) => ring(426, 130 + i * 47, 8, { stroke: i === 3 ? LIGHT : GREEN, width: 2 }) + line(448, 130 + i * 47, 542 - (i % 2) * 22, 130 + i * 47, { stroke: i === 3 ? LIGHT : GREEN, width: 2 })),
+    ].join(''),
+
+  // Many analyses arrive at one point: a single road goes on, the others stop there.
+  'decisions-a-ceo-cannot-delegate-to-ai': () =>
+    [
+      ...range(5).flatMap((i) => {
+        const y = 48 + i * 64;
+        return [
+          box(64, y, 76, 48, { stroke: LIGHT }),
+          textLines(76, y + 14, 50, 3, 10),
+          path(`M140 ${y + 24}C216 ${y + 24} 228 200 288 200`, { stroke: DIM }),
+        ];
+      }),
+      ...[84, 142, 258, 316].flatMap((y) => [
+        path(`M344 200C392 200 396 ${y} 444 ${y}`, { dash: '4 7', opacity: 0.6 }),
+        line(452, y - 9, 452, y + 9, { width: 2 }),
+      ]),
+      line(344, 200, 556, 200, { stroke: GREEN, width: 3 }),
+      path('M542 188L556 200L542 212', { stroke: GREEN, width: 3 }),
+      ring(316, 200, 28, { stroke: GREEN, width: 2, fill: '#0E100F' }),
+      dot(316, 200, 7),
+    ].join(''),
+
+  // A company seen from outside: the lit windows are what is public, the dark ones are not.
+  'what-can-ai-find-out-about-a-company': () =>
+    [
+      line(70, 344, 570, 344, { stroke: DIM }),
+      box(110, 84, 210, 260, { width: 2 }, 2),
+      ...range(20).map((i) => {
+        const lit = [1, 4, 6, 11, 14].includes(i);
+        return box(130 + (i % 4) * 45, 106 + Math.floor(i / 4) * 38, 30, 22, { stroke: lit ? GREEN : DIM, fill: lit ? '#1F3B29' : 'none', width: lit ? 2 : 1.3 }, 1);
+      }),
+      box(198, 304, 34, 40, { stroke: DIM }, 1),
+      ...[117, 155, 193, 231].map((y, i) => line([205, 250, 295, 250][i], y, 444, 176 + i * 12, { stroke: DIM, dash: '3 7' })),
+      ring(480, 194, 56, { stroke: GREEN, width: 2.5 }),
+      ring(480, 194, 46, { stroke: DIM }),
+      line(521, 235, 560, 274, { stroke: GREEN, width: 6 }),
+      line(456, 182, 504, 182, { width: 3 }),
+      line(456, 196, 496, 196, { stroke: DIM, width: 2 }),
+      line(456, 208, 502, 208, { stroke: DIM, width: 2 }),
+    ].join(''),
+
+  // Money spent on a project goes down until a gate: from there one path climbs back above zero, the other keeps sinking and gets cut.
+  'is-your-ai-project-creating-value': () =>
+    [
+      line(70, 190, 574, 190, { stroke: DIM, dash: '3 7' }),
+      ...range(9).map((i) => line(96 + i * 56, 186, 96 + i * 56, 194, { stroke: DIM })),
+      path('M84 190C120 200 128 262 236 286', { width: 2.5 }),
+      line(236, 70, 236, 268, { stroke: DIM }),
+      line(236, 304, 236, 346, { stroke: DIM }),
+      path('M222 70H250M222 346H250', { stroke: DIM, width: 2 }),
+      ring(236, 286, 18, { stroke: GREEN, opacity: 0.5 }),
+      dot(236, 286, 7),
+      path('M254 280C340 256 420 190 556 78', { stroke: GREEN, width: 3 }),
+      dot(556, 78, 6),
+      ring(416, 190, 7, { stroke: GREEN, width: 2, fill: '#0E100F' }),
+      path('M254 292C310 304 350 312 396 320', { dash: '5 7', width: 2 }),
+      path('M408 308V336M396 320H408', { width: 2 }),
+      path('M424 326C470 332 520 338 566 344', { stroke: DIM, dash: '3 9' }),
+    ].join(''),
+
   // Routes across the globe, started from a chat.
   'whatsapp-agent-travel-agency': () =>
     [

@@ -1,0 +1,36 @@
+---
+/** A one-page decision record, filled in with a made-up company. */
+const rows = [
+  { k: 'Decision', v: 'From 1 March we stop taking one-off custom orders. The two technicians who work on them move to the standard range.' },
+  { k: 'Why', v: 'Last year 40 custom orders brought in €720,000, with €129,600 left after direct costs. The two technicians cost €110,000, so €19,600 remained.' },
+  { k: 'What we believe', v: 'On the standard range the two of them will bring in more than €19,600 of margin a year.' },
+  { k: 'What we give up', v: 'Nine custom customers also buy standard products, and those orders are worth €180,000 of margin a year. Some may leave.' },
+  { k: 'What AI prepared', v: 'The list of orders with their margins, checked by the finance office, and the strongest case for keeping custom work.' },
+  { k: 'Who disagreed', v: 'The sales manager, who thinks at least three of the nine customers will leave.' },
+  { k: 'What would change my mind', v: 'If the nine customers cut their standard orders by more than a fifth (€36,000 of margin), we reopen the decision.' },
+  { k: 'Who decided, and review date', v: 'The managing director, on 12 January. We look at it again on 30 September.' },
+];
+---
+
+<figure class="record" aria-label="Example of a one-page decision record for a made-up company">
+  <p class="record-title">Decision record <span>made-up example, 80 people, industrial valves</span></p>
+  <dl>
+    {rows.map((r) => (
+      <div>
+        <dt>{r.k}</dt>
+        <dd>{r.v}</dd>
+      </div>
+    ))}
+  </dl>
+</figure>
+
+<style>
+  .record { margin: 2rem 0; padding: 1.1rem 1.25rem 0.5rem; border: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); border-top: 3px solid var(--green, #14532d); font-family: Inter, 'Inter Variable', system-ui, sans-serif; }
+  .record .record-title { margin: 0 0 0.6rem; font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.3rem; font-weight: 500; line-height: 1.3; }
+  .record .record-title span { display: block; font-family: Inter, 'Inter Variable', system-ui, sans-serif; font-size: 0.85rem; font-weight: 400; opacity: 0.75; }
+  .record dl { margin: 0; padding: 0; }
+  .record dl > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.15rem; margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); }
+  .record dt { margin: 0; font-size: 0.88rem; font-weight: 600; line-height: 1.5; color: var(--green, #14532d); }
+  .record dd { margin: 0; font-size: 0.93rem; line-height: 1.55; }
+  @media (min-width: 640px) { .record dl > div { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; } }
+</style>

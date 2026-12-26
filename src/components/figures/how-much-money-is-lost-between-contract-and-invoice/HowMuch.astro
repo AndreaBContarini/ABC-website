@@ -1,0 +1,49 @@
+---
+/** Six published figures on the same linear scale, from 0 to 11%. The small ones are meant to be almost invisible. */
+const rows = [
+  { value: 11, label: '11%', who: 'WorldCC and Ironclad', what: 'Contract value lost for any reason, weak negotiation included', seller: true },
+  { value: 4, label: 'about 4%', who: 'McKinsey', what: 'One biotech company, share of total spend', seller: true },
+  { value: 3.2, label: '3.2%', who: 'City of Albuquerque auditors', what: 'One supplier with many errors, before counting undercharges of the same size' },
+  { value: 0.1, label: '0.1%', who: 'Texas budget board', what: 'Typical result of a recovery audit in private companies' },
+  { value: 0.03, label: '0.03%', who: 'Fairfax County schools auditors', what: 'Orders checked under 27 contracts' },
+  { value: 0.002, label: '0.002%', who: 'State of Texas', what: 'Recovered out of 57.6 billion dollars of ordinary supplier payments' },
+];
+---
+
+<figure class="hm">
+  <figcaption>
+    <p class="hm-title">Six answers to the same question</p>
+    <p class="hm-sub">Money overpaid or lost, as a share of what was checked. All bars use the same scale.</p>
+  </figcaption>
+  <ul>
+    {rows.map((r) => (
+      <li>
+        <p class="hm-who"><strong>{r.who}</strong><b class:list={{ grey: r.seller }}>{r.label}</b></p>
+        <div class="hm-track" aria-hidden="true"><span class:list={{ grey: r.seller }} style={`width:${(r.value / 11) * 100}%`} /></div>
+        <p class="hm-what">{r.what}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="hm-note">In grey, the figures published by firms that sell advice or software on this, or together with them. In green, public auditors and public bodies. They measure different things, so the order of magnitude matters more than the ranking. The 3.2% and the 0.002% are my calculations from the published amounts. Sources: the reports linked in the text.</p>
+</figure>
+
+<style>
+  .hm { margin: 2.25rem 0; padding: 0; overflow: hidden; text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif; color: #fafaf8;
+    border: 1px solid rgb(250 250 248 / 0.1); border-radius: var(--radius-card, 0); background: radial-gradient(90% 70% at 50% 108%, rgb(20 83 45 / 0.75), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .hm p { margin: 0; }
+  .hm figcaption { margin: 0; padding: 1rem 1.5rem; text-align: left; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .hm .hm-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.3; color: #fafaf8; }
+  .hm .hm-sub { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .hm ul { list-style: none; margin: 0; padding: 1.25rem 1.5rem 0.4rem; }
+  .hm li { margin: 0 0 1.15rem; padding: 0; }
+  .hm li::before { content: none; }
+  .hm .hm-who { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.92rem; line-height: 1.4; }
+  .hm .hm-who strong { font-weight: 600; color: #fafaf8; }
+  .hm .hm-who b { flex: none; font-size: 1.05rem; font-weight: 600; color: #cbe8d4; font-variant-numeric: tabular-nums; }
+  .hm .hm-who b.grey { color: #fafaf8; }
+  .hm-track { height: 0.7rem; margin: 0.35rem 0 0.3rem; background: rgb(250 250 248 / 0.07); }
+  .hm-track span { display: block; height: 100%; min-width: 1px; background: #86c79b; }
+  .hm-track span.grey { background: #a9ada8; }
+  .hm .hm-what { font-size: 0.84rem; line-height: 1.5; color: #aab0aa; }
+  .hm .hm-note { padding: 0.9rem 1.5rem 1.1rem; border-top: 1px solid rgb(250 250 248 / 0.1); font-size: 0.84rem; line-height: 1.6; color: #aab0aa; }
+</style>
