@@ -1,23 +1,33 @@
 ---
 /** The two isometric renders: AI added to each department, and the whole job redesigned. */
 import { Image } from 'astro:assets';
+import { langOf } from '@/lib/i18n';
 
 interface Props { lanes: ImageMetadata; flow: ImageMetadata }
 const { lanes, flow } = Astro.props;
 
+const t = {
+  en: {
+    lanesAlt: 'Five parallel bars that never touch, each department working in its own lane',
+    lanesTitle: 'AI on every step',
+    lanesText: 'Each department goes faster on its own, but the wait between one department and the next is the same as before.',
+    flowAlt: 'Five bars laid end to end, each with a green ball, showing work that crosses departments without stopping',
+    flowTitle: 'The work redesigned',
+    flowText: 'You look at the whole path, from request to delivery, and remove the points where the work stops.',
+  },
+  it: {
+    lanesAlt: 'Cinque barre parallele che non si toccano: ogni ufficio lavora nel suo binario',
+    lanesTitle: 'L’AI su ogni pezzo',
+    lanesText: 'Ogni ufficio va più veloce per conto suo, ma tra un ufficio e l’altro si aspetta come prima.',
+    flowAlt: 'Cinque barre in fila, ognuna con una sfera verde: il lavoro attraversa gli uffici senza fermarsi',
+    flowTitle: 'Il lavoro rifatto',
+    flowText: 'Si guarda tutto il percorso, dalla richiesta alla consegna, e si tolgono i punti in cui il lavoro si ferma.',
+  },
+}[langOf(Astro.url)];
+
 const panels = [
-  {
-    src: lanes,
-    alt: 'Five parallel bars that never touch, each department working in its own lane',
-    title: 'AI on every step',
-    text: 'Each department goes faster on its own, but the wait between one department and the next is the same as before.',
-  },
-  {
-    src: flow,
-    alt: 'Five bars laid end to end, each with a green ball, showing work that crosses departments without stopping',
-    title: 'The work redesigned',
-    text: 'You look at the whole path, from request to delivery, and remove the points where the work stops.',
-  },
+  { src: lanes, alt: t.lanesAlt, title: t.lanesTitle, text: t.lanesText },
+  { src: flow, alt: t.flowAlt, title: t.flowTitle, text: t.flowText },
 ];
 ---
 

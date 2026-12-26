@@ -1,6 +1,7 @@
 ---
 import Cover from './Cover.astro';
 import Icon from './Icon.astro';
+import { UI } from '@/lib/i18n';
 import { articlePath, isoDay, monthYear, type Article } from '@/lib/articles';
 
 interface Props {
@@ -15,11 +16,11 @@ const { title, description, date, tags } = article.data;
   <div class="body">
     <p class="meta">
       <span class="tag">{tags[0]}</span>
-      <time datetime={isoDay(date)}>{monthYear(date)}</time>
+      <time datetime={isoDay(date)}>{monthYear(date, article.lang)}</time>
     </p>
     <Heading class="title"><a href={articlePath(article)}>{title}</a></Heading>
     <p class="excerpt">{description}</p>
-    <span class="more" aria-hidden="true">Read <Icon name="arrow" size={16} /></span>
+    <span class="more" aria-hidden="true">{UI[article.lang ?? 'en'].read} <Icon name="arrow" size={16} /></span>
   </div>
 </article>
 

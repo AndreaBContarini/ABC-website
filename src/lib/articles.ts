@@ -1,20 +1,36 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Lang } from './i18n';
 import { SECTIONS, type SectionId } from './site';
 
-export type Article = CollectionEntry<'projects'>;
+export type Article = CollectionEntry<'projects'> & { lang?: Lang; canonical?: string };
 
 const byOrder = (a: Article, b: Article) => (a.data.order ?? 0) - (b.data.order ?? 0);
 
+/** The articles that have an Italian version, with its text in place of the English one. */
+async function inItalian(english: Article[]): Promise<Article[]> {
+  const translations = await getCollection('it');
+  return english.flatMap((article) => {
+    const translation = translations.find(({ id }) => id === article.id);
+    if (!translation) return [];
+    const { canonical, ...data } = translation.data;
+    return [{ ...article, body: translation.body, data: { ...article.data, ...data }, lang: 'it' as const, canonical }];
+  });
+}
+
 /** Newest first. The Enterprise AI section is a series: on its own it runs from the first article to the last. */
-export async function allArticles(section?: SectionId): Promise<Article[]> {
-  const entries = await getCollection('projects', ({ data }) => !data.draft || import.meta.env.DEV);
+export async function allArticles(section?: SectionId, lang: Lang = 'en'): Promise<Article[]> {
+  const english = await getCollection('projects', ({ data }) => !data.draft || import.meta.env.DEV);
+  const entries = lang === 'en' ? english : await inItalian(english);
   return entries
     .filter((entry) => !section || entry.data.section === section)
     .sort((a, b) => (section === 'enterprise' ? 0 : b.data.date.getTime() - a.data.date.getTime()) || byOrder(a, b));
 }
 
-export const articlePath = (article: Article) => `${SECTIONS[article.data.section].path}${article.id}/`;
-export const ogPath = (article: Article) => `/og/${article.id}.png`;
+export const langPath = (path: string, lang: Lang = 'en') => (lang === 'it' ? `/it${path}` : path);
+export const articlePath = (article: Article, lang = article.lang) =>
+  langPath(`${SECTIONS[article.data.section].path}${article.id}/`, lang);
+export const ogSlug = (article: Article) => (article.lang === 'it' ? `${article.id}-it` : article.id);
+export const ogPath = (article: Article) => `/og/${ogSlug(article)}.png`;
 export const lastChange = (article: Article) => article.data.updated ?? article.data.date;
 
 /** The articles named in the front matter, then the most recent of the same section. */
@@ -25,10 +41,11 @@ export function relatedTo(article: Article, all: Article[], count = 3): Article[
   return [...named, ...rest].slice(0, count);
 }
 
-const DATE = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const FULL_DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-export const monthYear = (date: Date) => DATE.format(date);
-export const fullDate = (date: Date) => FULL_DATE.format(date);
+const LOCALES: Record<Lang, string> = { en: 'en-GB', it: 'it-IT' };
+export const monthYear = (date: Date, lang: Lang = 'en') =>
+  date.toLocaleDateString(LOCALES[lang], { month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const fullDate = (date: Date, lang: Lang = 'en') =>
+  date.toLocaleDateString(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const isoDay = (date: Date) => date.toISOString().slice(0, 10);
 
 /**

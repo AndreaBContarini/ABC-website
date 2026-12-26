@@ -1,0 +1,45 @@
+---
+/** English | Italiano, for the pages that exist in both languages. */
+import { LANGUAGE_NAMES, UI, type Lang } from '@/lib/i18n';
+
+interface Props {
+  lang: Lang;
+  paths: Record<Lang, string>;
+}
+const { lang, paths } = Astro.props;
+---
+<nav class="languages" aria-label={UI[lang].language}>
+  {
+    (['en', 'it'] as const).map((code) => (
+      <a href={paths[code]} lang={code} hreflang={code} aria-current={code === lang ? 'page' : undefined}>
+        {LANGUAGE_NAMES[code]}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .languages {
+    display: inline-flex;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.3rem 0.95rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--panel-text-2);
+    transition: color var(--ease), background var(--ease);
+  }
+  a:hover {
+    color: var(--mint);
+  }
+  a[aria-current] {
+    color: #0e100f;
+    background: var(--mint);
+  }
+</style>

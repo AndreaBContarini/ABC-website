@@ -1,22 +1,30 @@
 ---
 import Base from '@/layouts/Base.astro';
 import ArticleCard from './ArticleCard.astro';
-import { allArticles } from '@/lib/articles';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { allArticles, langPath } from '@/lib/articles';
+import { UI, type Lang } from '@/lib/i18n';
 import { breadcrumbs, collectionPage, graph } from '@/lib/schema';
-import { SECTIONS, SITE, type SectionId } from '@/lib/site';
+import { ENTERPRISE_IT, SECTIONS, SITE, type SectionId } from '@/lib/site';
 
 interface Props {
   section: SectionId;
+  lang?: Lang;
 }
-const section = SECTIONS[Astro.props.section];
-const others = Object.values(SECTIONS).filter((candidate) => candidate.id !== section.id);
-const articles = await allArticles(section.id);
+const { lang = 'en' } = Astro.props;
+const english = SECTIONS[Astro.props.section];
+const section = lang === 'it' ? { ...english, ...ENTERPRISE_IT, path: langPath(english.path, 'it') } : english;
+const paths = section.id === 'enterprise' ? { en: english.path, it: langPath(english.path, 'it') } : undefined;
+const others = lang === 'en' ? Object.values(SECTIONS).filter((candidate) => candidate.id !== section.id) : [];
+const articles = await allArticles(section.id, lang);
 ---
 <Base
   title={`${section.seoTitle} | ${SITE.name}`}
   description={section.description}
+  lang={lang}
+  alternates={paths}
   schema={graph(
-    collectionPage(section.title, section.description, section.path, articles),
+    collectionPage(section.title, section.description, section.path, articles, lang),
     breadcrumbs([
       { name: 'Home', path: '/' },
       { name: 'Blog', path: '/blog/' },
@@ -26,21 +34,33 @@ const articles = await allArticles(section.id);
 >
   <header class="panel page-head">
     <div class="container">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/blog/">Blog</a></nav>
+      <div class="top">
+        <nav class="crumbs" aria-label={UI[lang].breadcrumb}><a href="/blog/">Blog</a></nav>
+        {paths && <LanguageSwitch lang={lang} paths={paths} />}
+      </div>
       <h1>{section.title}</h1>
       <p>{section.blurb}</p>
     </div>
   </header>
-  <section class="section section--tint" aria-label="Articles">
+  <section class="section section--tint" aria-label={UI[lang].articles}>
     <div class="container">
       <div class="card-grid">{articles.map((article) => <ArticleCard article={article} heading="h2" />)}</div>
-      <p class="others">{others.map((other) => <a class="btn btn--line" href={other.path}>See also: {other.title}</a>)}</p>
+      {
+        others.length > 0 && (
+          <p class="others">{others.map((other) => <a class="btn btn--line" href={other.path}>See also: {other.title}</a>)}</p>
+        )
+      }
     </div>
   </section>
 </Base>
 
 <style>
-  .crumbs {
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.5rem;
     margin-bottom: 1rem;
     font-size: 0.86rem;
     color: var(--panel-text-2);

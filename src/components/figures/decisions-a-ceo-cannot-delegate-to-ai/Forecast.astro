@@ -1,10 +1,30 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 278" role="img" aria-label="How close each forecast came to the real ranking of 30 projects, from 0, chance, to 1, perfect. Best AI model 0.74. Best of three investors 0.45. 346 managers combined 0.19. Worst of three investors 0.04." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><text x="24" y="34" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">Best AI model</text><rect x="24" y="43" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="43" width="229.4" height="16" fill="#86C79B"/><text x="262.4" y="56.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">0.74</text><text x="24" y="92" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">Best of three investors</text><rect x="24" y="101" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="101" width="139.5" height="16" fill="#A9ADA8"/><text x="172.5" y="114.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">0.45</text><text x="24" y="150" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">346 managers, combined</text><rect x="24" y="159" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="159" width="58.9" height="16" fill="#A9ADA8"/><text x="91.9" y="172.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">0.19</text><text x="24" y="208" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">Worst of three investors</text><rect x="24" y="217" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="217" width="12.4" height="16" fill="#A9ADA8"/><text x="45.4" y="230.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">0.04</text><text x="24" y="264" font-size="12.5" fill="#AAB0AA" text-anchor="start" font-weight="400">0 = by chance</text><text x="334" y="264" font-size="12.5" fill="#AAB0AA" text-anchor="end" font-weight="400">1 = perfect order</text></svg>`;
+import { langOf } from '@/lib/i18n';
+
+const t = {
+  en: {
+    aria: 'How close each forecast came to the real ranking of 30 projects, from 0, chance, to 1, perfect. Best AI model 0.74. Best of three investors 0.45. 346 managers combined 0.19. Worst of three investors 0.04.',
+    model: 'Best AI model', best: 'Best of three investors', managers: '346 managers, combined', worst: 'Worst of three investors',
+    values: ['0.74', '0.45', '0.19', '0.04'],
+    zero: '0 = by chance', one: '1 = perfect order',
+    title: 'The best AI model ranked the projects better than people did',
+    text: 'Correlation between the predicted and the real ranking of 30 technology projects raising money on Kickstarter. With so few projects the margins of error are wide. Source: Csaszar, Peterson and Wilde, 2026.',
+  },
+  it: {
+    aria: 'Quanto ogni previsione si è avvicinata alla classifica vera di 30 progetti, da 0, il caso, a 1, l\'ordine perfetto. Modello di AI migliore 0,74. Migliore di tre investitori 0,45. 346 manager insieme 0,19. Peggiore di tre investitori 0,04.',
+    model: 'Modello di AI migliore', best: 'Migliore di tre investitori', managers: '346 manager, insieme', worst: 'Peggiore di tre investitori',
+    values: ['0,74', '0,45', '0,19', '0,04'],
+    zero: '0 = a caso', one: '1 = ordine perfetto',
+    title: 'Il modello di AI migliore ha ordinato i progetti meglio delle persone',
+    text: 'Correlazione tra la classifica prevista e quella vera di 30 progetti tecnologici che raccoglievano soldi su Kickstarter. Con così pochi progetti i margini di errore sono ampi. Fonte: Csaszar, Peterson e Wilde, 2026.',
+  },
+}[langOf(Astro.url)];
+const svg = `<svg viewBox="0 0 407 278" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><text x="24" y="34" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.model}</text><rect x="24" y="43" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="43" width="229.4" height="16" fill="#86C79B"/><text x="262.4" y="56.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.values[0]}</text><text x="24" y="92" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.best}</text><rect x="24" y="101" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="101" width="139.5" height="16" fill="#A9ADA8"/><text x="172.5" y="114.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">${t.values[1]}</text><text x="24" y="150" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.managers}</text><rect x="24" y="159" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="159" width="58.9" height="16" fill="#A9ADA8"/><text x="91.9" y="172.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">${t.values[2]}</text><text x="24" y="208" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.worst}</text><rect x="24" y="217" width="310" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="217" width="12.4" height="16" fill="#A9ADA8"/><text x="45.4" y="230.5" font-size="15" fill="#FAFAF8" text-anchor="start" font-weight="600">${t.values[3]}</text><text x="24" y="264" font-size="12.5" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.zero}</text><text x="334" y="264" font-size="12.5" fill="#AAB0AA" text-anchor="end" font-weight="400">${t.one}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="The best AI model ranked the projects better than people did"
-  text="Correlation between the predicted and the real ranking of 30 technology projects raising money on Kickstarter. With so few projects the margins of error are wide. Source: Csaszar, Peterson and Wilde, 2026."
+  title={t.title}
+  text={t.text}
 />

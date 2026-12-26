@@ -1,17 +1,44 @@
 ---
+import { langOf } from '@/lib/i18n';
+
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    labels: [
+      'Updates about projects or tasks',
+      'Working together, solving problems',
+      'Planning and strategy',
+      'Presentations, sharing information',
+      'Administrative topics',
+      'Feedback and appraisals',
+      'Informal conversations',
+    ],
+    intro: 'Type of meeting, share of 5,486 Norwegian workers who had attended one, several answers allowed.',
+    percent: ' percent',
+    title: 'More than half had been in a meeting to give or hear updates',
+    text: 'Type of meeting, as a share of the 5,486 people who reported attending one. They could pick more than one answer, and the rarer ones are left out. Source: Deming, Løken, Willén and Xu, October 2026, Table A.3.',
+  },
+  it: {
+    labels: [
+      'Aggiornamenti su progetti o attività',
+      'Lavorare insieme, risolvere problemi',
+      'Pianificazione e strategia',
+      'Presentazioni, informazioni da dare',
+      'Temi amministrativi',
+      'Riscontri e valutazioni',
+      'Conversazioni informali',
+    ],
+    intro: 'Tipo di riunione, quota di 5.486 lavoratori norvegesi che ne avevano fatta almeno una, con più risposte possibili.',
+    percent: ' per cento',
+    title: 'Più della metà era stata in una riunione per dare o sentire aggiornamenti',
+    text: 'Tipo di riunione, in percentuale delle 5.486 persone che hanno detto di averne fatta una. Si poteva scegliere più di una risposta, e quelle più rare sono escluse. Fonte: Deming, Løken, Willén e Xu, ottobre 2026, tabella A.3.',
+  },
+}[lang];
+const number = (v: number) => v.toLocaleString(lang === 'it' ? 'it-IT' : 'en-US');
+
 /** What people were doing in their last meetings, Norway 2025. Bars share one 0-100% scale. */
-const rows = [
-  { label: 'Updates about projects or tasks', value: 56.5, on: true },
-  { label: 'Working together, solving problems', value: 54.2 },
-  { label: 'Planning and strategy', value: 51.7 },
-  { label: 'Presentations, sharing information', value: 28.8 },
-  { label: 'Administrative topics', value: 20.1 },
-  { label: 'Feedback and appraisals', value: 14.6 },
-  { label: 'Informal conversations', value: 13.3 },
-];
-const label = `Type of meeting, share of 5,486 Norwegian workers who had attended one, several answers allowed. ${rows
-  .map((r) => `${r.label}: ${r.value} percent`)
-  .join('. ')}.`;
+const rows = [56.5, 54.2, 51.7, 28.8, 20.1, 14.6, 13.3].map((value, i) => ({ label: t.labels[i], value, on: i === 0 }));
+const label = `${t.intro} ${rows.map((r) => `${r.label}: ${number(r.value)}${t.percent}`).join('. ')}.`;
 ---
 
 <figure class="fig">
@@ -20,13 +47,13 @@ const label = `Type of meeting, share of 5,486 Norwegian workers who had attende
       <div class:list={['row', { on: r.on }]}>
         <span class="name">{r.label}</span>
         <span class="track"><span class="bar" style={`width:${r.value}%`}></span></span>
-        <span class="val">{r.value}%</span>
+        <span class="val">{number(r.value)}%</span>
       </div>
     ))}
   </div>
   <figcaption>
-    <strong>More than half had been in a meeting to give or hear updates</strong>
-    Type of meeting, as a share of the 5,486 people who reported attending one. They could pick more than one answer, and the rarer ones are left out. Source: Deming, Løken, Willén and Xu, October 2026, Table A.3.
+    <strong>{t.title}</strong>
+    {t.text}
   </figcaption>
 </figure>
 

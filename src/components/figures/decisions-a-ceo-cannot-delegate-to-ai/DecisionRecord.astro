@@ -1,21 +1,45 @@
 ---
 /** A one-page decision record, filled in with a made-up company. */
-const rows = [
-  { k: 'Decision', v: 'From 1 March we stop taking one-off custom orders. The two technicians who work on them move to the standard range.' },
-  { k: 'Why', v: 'Last year 40 custom orders brought in €720,000, with €129,600 left after direct costs. The two technicians cost €110,000, so €19,600 remained.' },
-  { k: 'What we believe', v: 'On the standard range the two of them will bring in more than €19,600 of margin a year.' },
-  { k: 'What we give up', v: 'Nine custom customers also buy standard products, and those orders are worth €180,000 of margin a year. Some may leave.' },
-  { k: 'What AI prepared', v: 'The list of orders with their margins, checked by the finance office, and the strongest case for keeping custom work.' },
-  { k: 'Who disagreed', v: 'The sales manager, who thinks at least three of the nine customers will leave.' },
-  { k: 'What would change my mind', v: 'If the nine customers cut their standard orders by more than a fifth (€36,000 of margin), we reopen the decision.' },
-  { k: 'Who decided, and review date', v: 'The managing director, on 12 January. We look at it again on 30 September.' },
-];
+import { langOf } from '@/lib/i18n';
+
+const t = {
+  en: {
+    aria: 'Example of a one-page decision record for a made-up company',
+    title: 'Decision record',
+    example: 'made-up example, 80 people, industrial valves',
+    rows: [
+      { k: 'Decision', v: 'From 1 March we stop taking one-off custom orders. The two technicians who work on them move to the standard range.' },
+      { k: 'Why', v: 'Last year 40 custom orders brought in €720,000, with €129,600 left after direct costs. The two technicians cost €110,000, so €19,600 remained.' },
+      { k: 'What we believe', v: 'On the standard range the two of them will bring in more than €19,600 a year, after their own cost.' },
+      { k: 'What we give up', v: 'Nine custom customers also buy standard products, and those orders are worth €180,000 of margin a year. Some may leave.' },
+      { k: 'What AI prepared', v: 'The list of orders with their margins, checked by the finance office, and the strongest case for keeping custom work.' },
+      { k: 'Who disagreed', v: 'The sales manager, who thinks at least three of the nine customers will leave.' },
+      { k: 'What would change my mind', v: 'If the nine customers cut their standard orders by more than a fifth (€36,000 of margin), we reopen the decision.' },
+      { k: 'Who decided, and review date', v: 'The managing director, on 12 January. We look at it again on 30 September.' },
+    ],
+  },
+  it: {
+    aria: 'Esempio di una decisione scritta in una pagina, per un’azienda inventata',
+    title: 'Scheda della decisione',
+    example: 'esempio inventato, 80 persone, valvole industriali',
+    rows: [
+      { k: 'Decisione', v: 'Dal 1° marzo non accettiamo più ordini singoli su misura. I due tecnici che se ne occupano passano alla gamma standard.' },
+      { k: 'Perché', v: 'L’anno scorso 40 ordini su misura hanno portato 720.000 €, e tolti i costi diretti ne restavano 129.600 €. I due tecnici costano 110.000 €, quindi rimanevano 19.600 €.' },
+      { k: 'Cosa ci aspettiamo', v: 'Sulla gamma standard quei due porteranno più di 19.600 € l’anno, tolto il loro costo.' },
+      { k: 'A cosa rinunciamo', v: 'Nove clienti del su misura comprano anche prodotti standard, e quegli ordini valgono 180.000 € di margine l’anno. Qualcuno potrebbe andarsene.' },
+      { k: 'Cosa ha preparato l’AI', v: 'L’elenco degli ordini con i loro margini, controllato dall’amministrazione, e gli argomenti più forti per tenere il su misura.' },
+      { k: 'Chi non era d’accordo', v: 'Il responsabile commerciale, secondo cui almeno tre dei nove clienti se ne andranno.' },
+      { k: 'Cosa mi farebbe cambiare idea', v: 'Se i nove clienti riducono gli ordini standard di oltre un quinto (36.000 € di margine), riapriamo la decisione.' },
+      { k: 'Chi ha deciso, e quando si rivede', v: 'L’amministratore delegato, il 12 gennaio. La riguardiamo il 30 settembre.' },
+    ],
+  },
+}[langOf(Astro.url)];
 ---
 
-<figure class="record" aria-label="Example of a one-page decision record for a made-up company">
-  <p class="record-title">Decision record <span>made-up example, 80 people, industrial valves</span></p>
+<figure class="record" aria-label={t.aria}>
+  <p class="record-title">{t.title} <span>{t.example}</span></p>
   <dl>
-    {rows.map((r) => (
+    {t.rows.map((r) => (
       <div>
         <dt>{r.k}</dt>
         <dd>{r.v}</dd>

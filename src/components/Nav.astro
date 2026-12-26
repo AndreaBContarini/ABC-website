@@ -3,10 +3,10 @@ import Icon from './Icon.astro';
 import { AUTHOR, MARTES, SECTIONS } from '@/lib/site';
 
 const path = Astro.url.pathname;
-const inBlog = ['/blog/', ...Object.values(SECTIONS).map((s) => s.path)].some((p) => path.startsWith(p));
+const inBlog = ['/blog/', ...Object.values(SECTIONS).map((s) => s.path)].some((p) => path.replace(/^\/it\//, '/').startsWith(p));
 const current = (href: string) => (path === href ? 'page' : undefined);
 ---
-<header id="nav">
+<header id="nav" lang="en">
   <div class="container inner">
     <a class="logo" href="/" aria-label={`${AUTHOR.name}, home`}>ABC.</a>
 

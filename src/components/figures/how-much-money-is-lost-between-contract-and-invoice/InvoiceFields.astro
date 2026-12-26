@@ -1,32 +1,58 @@
 ---
 /** What the check needs, and whether the Italian electronic invoice carries it. */
-const rows = [
-  { need: 'Unit price charged', state: 'yes', text: 'Always there' },
-  { need: 'Description of the item', state: 'yes', text: 'Always there, as free text' },
-  { need: 'Quantity', state: 'maybe', text: 'Optional field' },
-  { need: 'Number of the order or contract', state: 'maybe', text: 'Optional field' },
-  { need: 'Discount applied', state: 'maybe', text: 'Only if the supplier applied one' },
-  { need: 'Price and discount you agreed', state: 'no', text: 'In the contract' },
-  { need: 'Volume thresholds, year-end bonus', state: 'no', text: 'In the contract' },
-  { need: 'Hours worked, goods received', state: 'no', text: 'In your own records' },
-];
-const sign = { yes: 'Yes', maybe: 'Maybe', no: 'No' } as Record<string, string>;
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    title: 'What the invoice file can tell you',
+    sub: 'Data needed to compare an invoice with a contract, and whether it is in the Italian XML file.',
+    note: 'Source: Agenzia delle Entrate, technical specifications of the electronic invoice, version 1.10, ordinary invoice.',
+    sign: { yes: 'Yes', maybe: 'Maybe', no: 'No' },
+    rows: [
+      { need: 'Unit price charged', text: 'Always there' },
+      { need: 'Description of the item', text: 'Always there, as free text' },
+      { need: 'Quantity', text: 'Optional field' },
+      { need: 'Number of the order or contract', text: 'Optional field' },
+      { need: 'Discount applied', text: 'Only if the supplier applied one' },
+      { need: 'Price and discount you agreed', text: 'In the contract' },
+      { need: 'Volume thresholds, year-end bonus', text: 'In the contract' },
+      { need: 'Hours worked, goods received', text: 'In your own records' },
+    ],
+  },
+  it: {
+    title: 'Che cosa ti dice il file della fattura',
+    sub: 'I dati che servono per confrontare una fattura con un contratto, e se ci sono nel file XML.',
+    note: 'Fonte: Agenzia delle Entrate, specifiche tecniche della fattura elettronica, versione 1.10, fattura ordinaria.',
+    sign: { yes: 'Sì', maybe: 'Forse', no: 'No' },
+    rows: [
+      { need: 'Prezzo unitario addebitato', text: 'C’è sempre' },
+      { need: 'Descrizione di beni o servizi', text: 'C’è sempre, a testo libero' },
+      { need: 'Quantità', text: 'Campo facoltativo' },
+      { need: 'Numero dell’ordine o del contratto', text: 'Campo facoltativo' },
+      { need: 'Sconto applicato', text: 'Solo se il fornitore ne ha applicato uno' },
+      { need: 'Prezzo e sconto concordati', text: 'Nel contratto' },
+      { need: 'Soglie di volume, premio di fine anno', text: 'Nel contratto' },
+      { need: 'Ore lavorate, merce ricevuta', text: 'Nelle tue registrazioni' },
+    ],
+  },
+}[lang];
+const rows = (['yes', 'yes', 'maybe', 'maybe', 'maybe', 'no', 'no', 'no'] as const).map((state, i) => ({ state, ...t.rows[i] }));
 ---
 
 <figure class="xf">
   <figcaption>
-    <p class="xf-title">What the invoice file can tell you</p>
-    <p class="xf-sub">Data needed to compare an invoice with a contract, and whether it is in the Italian XML file.</p>
+    <p class="xf-title">{t.title}</p>
+    <p class="xf-sub">{t.sub}</p>
   </figcaption>
   <ul>
     {rows.map((r) => (
       <li>
-        <span class={`xf-sign ${r.state}`}>{sign[r.state]}</span>
+        <span class={`xf-sign ${r.state}`}>{t.sign[r.state]}</span>
         <span class="xf-need">{r.need}<small>{r.text}</small></span>
       </li>
     ))}
   </ul>
-  <p class="xf-note">Source: Agenzia delle Entrate, technical specifications of the electronic invoice, version 1.10, ordinary invoice.</p>
+  <p class="xf-note">{t.note}</p>
 </figure>
 
 <style>

@@ -21,6 +21,7 @@ It is a static site made with [Astro](https://astro.build), served by a Cloudfla
 | Home | `/` | Who I am, what I work on, case studies, contacts |
 | Personal blog | `/blog/` | All the articles, with a filter by section |
 | Enterprise AI | `/enterprise-ai/` | What AI changes in a company: money, people, decisions |
+| Enterprise AI in Italian | `/it/enterprise-ai/` | The same articles, in Italian |
 | Research & AI Projects | `/research-projects/` | AI agents, RAG, computer vision, physics |
 | AI Automation Solutions | `/automation-projects/` | Automations built for companies |
 | CV | `/cv/` | Experience and education, with the PDF |
@@ -32,7 +33,7 @@ The "Blog" menu also links to the [Martes AI blog](https://www.martes-ai.com/blo
 
 ```mermaid
 flowchart LR
-    M["Articles<br/>src/content/projects/*.mdx"] --> B["astro build"]
+    M["Articles<br/>src/content/projects/*.mdx<br/>src/content/it/*.mdx"] --> B["astro build"]
     B --> D["dist/<br/>HTML, sitemaps, RSS, llms.txt, preview images"]
     V["Visitor"] --> W["Cloudflare Worker<br/>src/worker.ts"]
     W --> D
@@ -68,8 +69,9 @@ npm run dev        # http://localhost:4321
 1. Create `src/content/projects/<slug>.mdx`. The file name becomes the URL and must not change after publishing.
 2. Fill in the front matter. The fields are described in `src/content.config.ts`, and the build stops if one is missing or too long.
 3. Set `section` to `enterprise`, `research` or `automation`. It decides the section and the URL. `enterprise` articles also need `order`, their position in the series.
-4. Optional: draw a cover in `src/lib/covers.ts`, and use the ready-made figures in `src/components/figures/`.
-5. Run `npm run deploy`.
+4. `enterprise` articles are written in Italian too: add `src/content/it/<slug>.mdx`, same file name. English is the default, and the rules are in `CLAUDE.md`.
+5. Optional: draw a cover in `src/lib/covers.ts`, and use the ready-made figures in `src/components/figures/`.
+6. Run `npm run deploy`.
 
 Lists, sitemaps, RSS, the search index and `llms.txt` update by themselves.
 
@@ -79,6 +81,7 @@ Lists, sitemaps, RSS, the search index and `llms.txt` update by themselves.
 ├── public/               fonts, CV, redirects, headers
 ├── src/
 │   ├── content/projects/ the articles
+│   ├── content/it/       the Enterprise AI articles in Italian
 │   ├── components/       navigation, cards, figures
 │   ├── layouts/          base page and article page
 │   ├── lib/              site data, structured data, covers, search

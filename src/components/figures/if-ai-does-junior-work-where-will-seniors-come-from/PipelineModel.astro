@@ -3,7 +3,33 @@
  * A small arithmetic model with three sliders: what cutting junior hiring does to the number of
  * seniors, years later. The starting case is drawn on the server, so it also works without JavaScript.
  */
-import { HORIZON, path, run, sentence } from './pipeline';
+import { HORIZON, path, run, sentence, years } from './pipeline';
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    title: 'What happens to seniors when a company cuts junior hiring',
+    sub: 'Arithmetic with made-up numbers. 100 is the number of seniors before the cut, and one in twenty leaves every year.',
+    aria: 'Line chart of the number of seniors over 26 years. The sentence below the chart describes it.',
+    band: '← hiring cut',
+    today: 'today',
+    last: 'year 25',
+    cut: 'Cut in junior hiring',
+    length: 'Length of the cut',
+    growth: 'Time to senior',
+  },
+  it: {
+    title: "Cosa succede ai senior quando un'azienda assume meno junior",
+    sub: 'Conti con numeri inventati. 100 è il numero di senior prima del taglio, e ogni anno ne va via uno su venti.',
+    aria: 'Grafico a linea del numero di senior nell\'arco di 26 anni. La frase sotto il grafico lo descrive.',
+    band: '← taglio',
+    today: 'oggi',
+    last: 'anno 25',
+    cut: 'Taglio dei junior assunti',
+    length: 'Durata del taglio',
+    growth: 'Anni per diventare senior',
+  },
+}[lang];
 const start = { cut: 0.5, growth: 8, years: 8 };
 const first = run(start.cut, start.growth, start.years);
 const at = (year: number) => `${(year / HORIZON) * 100}%`;
@@ -11,16 +37,16 @@ const at = (year: number) => `${(year / HORIZON) * 100}%`;
 
 <figure class="pm" data-pipeline>
   <figcaption class="pm-head">
-    <p class="pm-title">What happens to seniors when a company cuts junior hiring</p>
-    <p class="pm-sub">Arithmetic with made-up numbers. 100 is the number of seniors before the cut, and one in twenty leaves every year.</p>
+    <p class="pm-title">{t.title}</p>
+    <p class="pm-sub">{t.sub}</p>
   </figcaption>
   <div class="pm-body">
-    <div class="pm-chart" role="img" aria-label="Line chart of the number of seniors over 26 years. The sentence below the chart describes it.">
+    <div class="pm-chart" role="img" aria-label={t.aria}>
       <div class="pm-plot">
         <span class="pm-y" style="top:9.1%">100</span>
         <span class="pm-y" style="top:54.5%">50</span>
         <span class="pm-y" style="top:100%">0</span>
-        <div class="pm-band" data-band style={`width:${at(start.years)}`}><span>← hiring cut</span></div>
+        <div class="pm-band" data-band style={`width:${at(start.years)}`}><span>{t.band}</span></div>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 9.09H100M0 54.55H100M0 100H100" class="pm-grid" />
           <path d={path(first.points)} class="pm-line" data-line />
@@ -28,17 +54,17 @@ const at = (year: number) => `${(year / HORIZON) * 100}%`;
         <span class="pm-dot" data-dot style={`left:${at(first.lowYear)};top:${100 - (first.low / 110) * 100}%`}><b data-low>{first.low}</b></span>
       </div>
       <div class="pm-x" aria-hidden="true">
-        {[0, 5, 10, 15, 20, 25].map((y) => <span style={`left:${at(y)}`}>{y === 0 ? 'today' : y === 25 ? 'year 25' : y}</span>)}
+        {[0, 5, 10, 15, 20, 25].map((y) => <span style={`left:${at(y)}`}>{y === 0 ? t.today : y === 25 ? t.last : y}</span>)}
       </div>
     </div>
-    <p class="pm-out" aria-live="polite" data-out>{sentence(start.cut, start.growth, start.years)}</p>
+    <p class="pm-out" aria-live="polite" data-out>{sentence(start.cut, start.growth, start.years, lang)}</p>
   </div>
   <div class="pm-controls" data-controls hidden>
-    <label for="pm-cut"><span>Cut in junior hiring</span><output for="pm-cut" data-o-cut>50%</output>
+    <label for="pm-cut"><span>{t.cut}</span><output for="pm-cut" data-o-cut>50%</output>
       <input id="pm-cut" type="range" min="0" max="100" step="10" value="50" data-cut /></label>
-    <label for="pm-years"><span>Length of the cut</span><output for="pm-years" data-o-years>8 years</output>
+    <label for="pm-years"><span>{t.length}</span><output for="pm-years" data-o-years>{years(start.years, lang)}</output>
       <input id="pm-years" type="range" min="1" max="15" step="1" value="8" data-years /></label>
-    <label for="pm-growth"><span>Time to senior</span><output for="pm-growth" data-o-growth>8 years</output>
+    <label for="pm-growth"><span>{t.growth}</span><output for="pm-growth" data-o-growth>{years(start.growth, lang)}</output>
       <input id="pm-growth" type="range" min="2" max="10" step="1" value="8" data-growth /></label>
   </div>
 </figure>
@@ -80,19 +106,19 @@ const at = (year: number) => `${(year / HORIZON) * 100}%`;
 </style>
 
 <script>
-  import { HORIZON, path, run, sentence } from './pipeline';
+  import { HORIZON, path, run, sentence, years as span } from './pipeline';
+  const lang = document.documentElement.lang === 'it' ? 'it' : 'en';
   document.querySelectorAll<HTMLElement>('[data-pipeline]').forEach((root) => {
     const el = <T extends Element>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
     const cut = el<HTMLInputElement>('cut');
     const years = el<HTMLInputElement>('years');
     const growth = el<HTMLInputElement>('growth');
-    const plural = (n: number) => (n === 1 ? '1 year' : `${n} years`);
     const draw = () => {
       const c = +cut.value / 100, y = +years.value, g = +growth.value;
       const r = run(c, g, y);
       el('o-cut').textContent = `${cut.value}%`;
-      el('o-years').textContent = plural(y);
-      el('o-growth').textContent = plural(g);
+      el('o-years').textContent = span(y, lang);
+      el('o-growth').textContent = span(g, lang);
       el('line').setAttribute('d', path(r.points));
       el<HTMLElement>('band').style.width = `${(y / HORIZON) * 100}%`;
       const dot = el<HTMLElement>('dot');
@@ -100,7 +126,7 @@ const at = (year: number) => `${(year / HORIZON) * 100}%`;
       dot.style.left = `${(r.lowYear / HORIZON) * 100}%`;
       dot.style.top = `${100 - (Math.min(...r.points) / 110) * 100}%`;
       el('low').textContent = String(r.low);
-      el('out').textContent = sentence(c, g, y);
+      el('out').textContent = sentence(c, g, y, lang);
     };
     [cut, years, growth].forEach((input) => input.addEventListener('input', draw));
     el<HTMLElement>('controls').hidden = false;

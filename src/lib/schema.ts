@@ -1,5 +1,6 @@
-import { AUTHOR, MARTES, SECTIONS, SITE, absolute, type SectionId } from './site';
-import { articlePath, lastChange, ogPath, plainText, type Article } from './articles';
+import type { Lang } from './i18n';
+import { AUTHOR, ENTERPRISE_IT, MARTES, SECTIONS, SITE, absolute, type SectionId } from './site';
+import { articlePath, langPath, lastChange, ogPath, plainText, type Article } from './articles';
 
 type Node = Record<string, unknown>;
 
@@ -57,13 +58,13 @@ export const breadcrumbs = (trail: { name: string; path: string }[]): Node => ({
   })),
 });
 
-export const collectionPage = (name: string, description: string, path: string, articles: Article[]): Node => ({
+export const collectionPage = (name: string, description: string, path: string, articles: Article[], lang: Lang = 'en'): Node => ({
   '@type': 'CollectionPage',
   '@id': absolute(path),
   url: absolute(path),
   name,
   description,
-  inLanguage: 'en',
+  inLanguage: lang,
   isPartOf: { '@id': WEBSITE_ID },
   author: personRef,
   mainEntity: {
@@ -80,7 +81,9 @@ export const collectionPage = (name: string, description: string, path: string, 
 export function articleNodes(article: Article): Node[] {
   const { data } = article;
   const url = absolute(articlePath(article));
-  const section = SECTIONS[data.section as SectionId];
+  const lang = article.lang ?? 'en';
+  const english = SECTIONS[data.section as SectionId];
+  const section = { title: lang === 'it' ? ENTERPRISE_IT.title : english.title, path: langPath(english.path, lang) };
   const nodes: Node[] = [
     {
       '@type': 'BlogPosting',
@@ -93,7 +96,8 @@ export function articleNodes(article: Article): Node[] {
       image: absolute(ogPath(article)),
       datePublished: data.date.toISOString(),
       dateModified: lastChange(article).toISOString(),
-      inLanguage: 'en',
+      inLanguage: lang,
+      ...(lang === 'it' && { translationOfWork: { '@id': `${absolute(articlePath(article, 'en'))}#article` } }),
       articleSection: section.title,
       keywords: data.tags.join(', '),
       wordCount: plainText(article).split(' ').length,

@@ -47,4 +47,26 @@ const projects = defineCollection({
       }),
 });
 
-export const collections = { projects };
+/**
+ * The Italian version of an Enterprise AI article: same file name as the
+ * English one, which keeps date, order and section for both.
+ */
+const it = defineCollection({
+  loader: glob({ pattern: '*.mdx', base: './src/content/it' }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().max(60).optional(),
+    description: z.string().min(70).max(160),
+    summary: z.string(),
+    tags: z.array(z.string()).min(1),
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    sources: z
+      .array(z.object({ title: z.string(), url: z.string().url(), publisher: z.string() }))
+      .default([]),
+    /** Only when the same Italian text was published elsewhere first. */
+    canonical: z.string().url().optional(),
+  }),
+});
+
+export const collections = { projects, it };

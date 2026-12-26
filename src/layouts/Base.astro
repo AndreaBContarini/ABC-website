@@ -2,6 +2,7 @@
 import '@/styles/global.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
+import { UI, type Lang } from '@/lib/i18n';
 import { AUTHOR, SITE, absolute } from '@/lib/site';
 
 interface Props {
@@ -13,12 +14,27 @@ interface Props {
   schema?: Record<string, unknown>;
   article?: { published: Date; modified: Date; section: string; tags: string[] };
   noindex?: boolean;
+  lang?: Lang;
+  /** Set when the same text lives at another address, which search engines should prefer. */
+  canonical?: string;
+  /** The same page in both languages. */
+  alternates?: Record<Lang, string>;
 }
-const { title, description, image = '/og/home.png', imageAlt = title, schema, article, noindex = false } = Astro.props;
-const canonical = absolute(Astro.url.pathname);
+const {
+  title,
+  description,
+  image = '/og/home.png',
+  imageAlt = title,
+  schema,
+  article,
+  noindex = false,
+  lang = 'en',
+  canonical = absolute(Astro.url.pathname),
+  alternates,
+} = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,11 +46,20 @@ const canonical = absolute(Astro.url.pathname);
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={absolute(alternates.en)} />
+          <link rel="alternate" hreflang="it" href={absolute(alternates.it)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(alternates.en)} />
+        </>
+      )
+    }
     <meta name="author" content={AUTHOR.name} />
     <meta name="theme-color" content="#0e100f" />
 
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : SITE.locale} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -63,7 +88,7 @@ const canonical = absolute(Astro.url.pathname);
     {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{UI[lang].skip}</a>
     <Nav />
     <main id="main"><slot /></main>
     <Footer />

@@ -1,29 +1,56 @@
 ---
+import { langOf } from '@/lib/i18n';
 /** A made-up research note: every line carries its source and what to do with it. */
-const rows = [
-  { claim: 'Revenue was €8.4 million in 2025, up 5% from €8.0 million.', source: 'Accounts for 2025, income statement', next: 'Checked', ok: true },
-  { claim: 'It received a €120,000 grant for a new machine in 2024.', source: 'State aid register', next: 'Checked', ok: true },
-  { claim: 'It has won two public supply contracts since 2023.', source: 'ANAC contract data', next: 'Checked', ok: true },
-  { claim: 'It is looking for a second production manager.', source: 'Its own careers page, read on 10 December', next: 'Growing, or replacing someone? Ask', ok: false },
-  { claim: 'Its biggest customer is a carmaker.', source: 'One trade article from 2022', next: 'Old, and only one source. Ask', ok: false },
-  { claim: 'How much of the revenue comes from that customer.', source: 'Not found', next: 'Ask', ok: false },
-];
+const t = {
+  en: {
+    aria: 'Example of a research note on a made-up company, with a source and a next step for each line',
+    company: 'Valvole Esempio Srl (made up)',
+    source: 'Source',
+    next: 'Next step',
+    caption: 'The company, its figures and its documents are invented to show the format.',
+    rows: [
+      ['Revenue was €8.4 million in 2025, up 5% from €8.0 million.', 'Accounts for 2025, income statement', 'Checked'],
+      ['It received a €120,000 grant for a new machine in 2024.', 'State aid register', 'Checked'],
+      ['It has won two public supply contracts since 2023.', 'ANAC contract data', 'Checked'],
+      ['It is looking for a second production manager.', 'Its own careers page, read on 10 December', 'Growing, or replacing someone? Ask'],
+      ['Its biggest customer is a carmaker.', 'One trade article from 2022', 'Old, and only one source. Ask'],
+      ['How much of the revenue comes from that customer.', 'Not found', 'Ask'],
+    ],
+  },
+  it: {
+    aria: "Esempio di dossier su un'azienda inventata, con la fonte e il passo successivo per ogni riga",
+    company: 'Valvole Esempio Srl (inventata)',
+    source: 'Fonte',
+    next: 'Cosa fare',
+    caption: "L'azienda, i suoi numeri e i suoi documenti sono inventati per mostrare il formato.",
+    rows: [
+      ["Nel 2025 i ricavi sono stati di 8,4 milioni di euro, il 5% in più rispetto agli 8,0 milioni dell'anno prima.", 'Bilancio 2025, conto economico', 'Controllato'],
+      ['Nel 2024 ha ricevuto un contributo di 120.000 euro per un macchinario nuovo.', 'Registro aiuti di Stato', 'Controllato'],
+      ['Dal 2023 ha vinto due contratti pubblici di fornitura.', 'Dati ANAC sui contratti', 'Controllato'],
+      ['Sta cercando un secondo responsabile di produzione.', "La pagina «Lavora con noi» dell'azienda, letta il 10 dicembre", 'Cresce o sostituisce qualcuno? Da chiedere'],
+      ['Il suo cliente più grande è una casa automobilistica.', 'Un solo articolo di settore del 2022', 'Vecchio, e con una fonte sola. Da chiedere'],
+      ['Quanta parte dei ricavi viene da quel cliente.', 'Non trovato', 'Da chiedere'],
+    ],
+  },
+}[langOf(Astro.url)];
+/** The first three lines of the note are the checked ones. */
+const rows = t.rows.map(([claim, source, next], i) => ({ claim, source, next, ok: i < 3 }));
 ---
 
-<figure class="brief" role="group" aria-label="Example of a research note on a made-up company, with a source and a next step for each line">
+<figure class="brief" role="group" aria-label={t.aria}>
   <table>
-    <thead><tr><th scope="col">Valvole Esempio Srl (made up)</th><th scope="col">Source</th><th scope="col">Next step</th></tr></thead>
+    <thead><tr><th scope="col">{t.company}</th><th scope="col">{t.source}</th><th scope="col">{t.next}</th></tr></thead>
     <tbody>
       {rows.map((r) => (
         <tr>
           <td>{r.claim}</td>
-          <td data-label="Source">{r.source}</td>
-          <td data-label="Next step" class:list={{ ok: r.ok }}>{r.next}</td>
+          <td data-label={t.source}>{r.source}</td>
+          <td data-label={t.next} class:list={{ ok: r.ok }}>{r.next}</td>
         </tr>
       ))}
     </tbody>
   </table>
-  <figcaption>The company, its figures and its documents are invented to show the format.</figcaption>
+  <figcaption>{t.caption}</figcaption>
 </figure>
 
 <style>

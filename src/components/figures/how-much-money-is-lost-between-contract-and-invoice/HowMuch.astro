@@ -1,19 +1,49 @@
 ---
 /** Six published figures on the same linear scale, from 0 to 11%. The small ones are meant to be almost invisible. */
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    title: 'Six answers to the same question',
+    sub: 'Money overpaid, lost or recovered, as a share of what was checked. All bars use the same scale.',
+    note: 'In grey, the figures published by firms that sell advice or software on this, or together with them. In green, public auditors and public bodies. They measure different things, so the order of magnitude matters more than the ranking. The 3.2% and the 0.002% are my calculations from the published amounts. Sources: the reports linked in the text.',
+    rows: [
+      { label: '11%', who: 'WorldCC and Ironclad', what: 'Contract value lost for any reason, weak negotiation included' },
+      { label: 'about 4%', who: 'McKinsey', what: 'One biotech company, share of total spend' },
+      { label: '3.2%', who: 'City of Albuquerque auditors', what: 'One supplier with many errors, before counting undercharges of the same size' },
+      { label: '0.1%', who: 'Texas budget board', what: 'Typical result of a recovery audit in private companies' },
+      { label: '0.03%', who: 'Fairfax County schools auditors', what: 'Orders checked under 27 contracts' },
+      { label: '0.002%', who: 'State of Texas', what: 'Recovered out of 57.6 billion dollars of ordinary supplier payments' },
+    ],
+  },
+  it: {
+    title: 'Sei risposte alla stessa domanda',
+    sub: 'Soldi pagati in più, persi o recuperati, in percentuale su quanto è stato controllato. Tutte le barre hanno la stessa scala.',
+    note: 'In grigio i numeri pubblicati da chi vende consulenza o software su questo, o insieme a loro. In verde revisori ed enti pubblici. Misurano cose diverse, quindi conta più l’ordine di grandezza che la classifica. Il 3,2% e lo 0,002% sono calcoli miei sugli importi pubblicati. Fonti: i rapporti collegati nel testo.',
+    rows: [
+      { label: '11%', who: 'WorldCC e Ironclad', what: 'Valore del contratto perso per qualsiasi motivo, trattative deboli comprese' },
+      { label: 'circa 4%', who: 'McKinsey', what: 'Una sola azienda biotecnologica, quota della spesa totale' },
+      { label: '3,2%', who: 'Revisori del Comune di Albuquerque', what: 'Un fornitore con molti errori, senza contare gli addebiti in meno, di pari entità' },
+      { label: '0,1%', who: 'Ufficio del bilancio del Texas', what: 'Risultato tipico di una revisione di recupero nelle aziende private' },
+      { label: '0,03%', who: 'Revisori delle scuole di Fairfax', what: 'Ordini controllati su 27 contratti' },
+      { label: '0,002%', who: 'Stato del Texas', what: 'Recuperato su 57,6 miliardi di dollari di normali pagamenti ai fornitori' },
+    ],
+  },
+}[lang];
 const rows = [
-  { value: 11, label: '11%', who: 'WorldCC and Ironclad', what: 'Contract value lost for any reason, weak negotiation included', seller: true },
-  { value: 4, label: 'about 4%', who: 'McKinsey', what: 'One biotech company, share of total spend', seller: true },
-  { value: 3.2, label: '3.2%', who: 'City of Albuquerque auditors', what: 'One supplier with many errors, before counting undercharges of the same size' },
-  { value: 0.1, label: '0.1%', who: 'Texas budget board', what: 'Typical result of a recovery audit in private companies' },
-  { value: 0.03, label: '0.03%', who: 'Fairfax County schools auditors', what: 'Orders checked under 27 contracts' },
-  { value: 0.002, label: '0.002%', who: 'State of Texas', what: 'Recovered out of 57.6 billion dollars of ordinary supplier payments' },
-];
+  { value: 11, seller: true },
+  { value: 4, seller: true },
+  { value: 3.2 },
+  { value: 0.1 },
+  { value: 0.03 },
+  { value: 0.002 },
+].map((r, i) => ({ ...r, ...t.rows[i] }));
 ---
 
 <figure class="hm">
   <figcaption>
-    <p class="hm-title">Six answers to the same question</p>
-    <p class="hm-sub">Money overpaid or lost, as a share of what was checked. All bars use the same scale.</p>
+    <p class="hm-title">{t.title}</p>
+    <p class="hm-sub">{t.sub}</p>
   </figcaption>
   <ul>
     {rows.map((r) => (
@@ -24,7 +54,7 @@ const rows = [
       </li>
     ))}
   </ul>
-  <p class="hm-note">In grey, the figures published by firms that sell advice or software on this, or together with them. In green, public auditors and public bodies. They measure different things, so the order of magnitude matters more than the ranking. The 3.2% and the 0.002% are my calculations from the published amounts. Sources: the reports linked in the text.</p>
+  <p class="hm-note">{t.note}</p>
 </figure>
 
 <style>

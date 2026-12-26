@@ -3,7 +3,31 @@
  * Three sliders on the made-up order desk: when the money comes back, depending on how many of the
  * freed hours the company stops paying for. The starting case is drawn on the server.
  */
-import { MONTHS, line, payback, sentence, zero } from './payback';
+import { langOf } from '@/lib/i18n';
+import { MONTHS, euros, line, payback, sentence, zero } from './payback';
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    title: 'When the money comes back',
+    sub: 'Running total for the made-up order desk, in the months after the tool goes live. An hour is worth €30 and running the tool costs €900 a month.',
+    chart: 'Line chart of the money earned minus the money spent over 60 months. The sentence below the chart describes it.',
+    zero: '€0',
+    month: 'month',
+    share: 'Freed hours you stop paying for',
+    hours: 'Hours freed per month',
+    build: 'Cost to build it',
+  },
+  it: {
+    title: 'Quando rientrano i soldi',
+    sub: "Saldo dell'ufficio ordini inventato, mese per mese da quando lo strumento entra in funzione. Un'ora vale 30 euro e far girare lo strumento costa 900 euro al mese.",
+    chart: 'Grafico a linea dei soldi guadagnati meno quelli spesi in 60 mesi. La frase sotto il grafico lo descrive.',
+    zero: '0 €',
+    month: 'mese',
+    share: 'Ore liberate che smetti di pagare',
+    hours: 'Ore liberate al mese',
+    build: 'Costo per costruirlo',
+  },
+}[lang];
 const start = { hours: 100, share: 0.8, build: 36000 };
 const first = payback(start.hours, start.share, start.build);
 const at = (month: number) => `${(month / MONTHS) * 100}%`;
@@ -11,34 +35,34 @@ const at = (month: number) => `${(month / MONTHS) * 100}%`;
 
 <figure class="pb" data-payback>
   <figcaption class="pb-head">
-    <p class="pb-title">When the money comes back</p>
-    <p class="pb-sub">Running total for the made-up order desk, in the months after the tool goes live. An hour is worth €30 and running the tool costs €900 a month.</p>
+    <p class="pb-title">{t.title}</p>
+    <p class="pb-sub">{t.sub}</p>
   </figcaption>
   <div class="pb-body">
-    <div class="pb-chart" role="img" aria-label="Line chart of the money earned minus the money spent over 60 months. The sentence below the chart describes it.">
+    <div class="pb-chart" role="img" aria-label={t.chart}>
       <div class="pb-plot">
         <span class="pb-y" style="top:0%">+80k</span>
-        <span class="pb-y" style={`top:${zero}%`}>€0</span>
+        <span class="pb-y" style={`top:${zero}%`}>{t.zero}</span>
         <span class="pb-y" style="top:100%">−80k</span>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 0H100M0 100H100" class="pb-grid" />
           <path d={`M0 ${zero}H100`} class="pb-zero" />
           <path d={line(start.hours, start.share, start.build)} class="pb-line" data-line />
         </svg>
-        <span class="pb-dot" data-dot style={`left:${at(first.month!)};top:${zero}%`}><b data-month>{`month ${first.month}`}</b></span>
+        <span class="pb-dot" data-dot style={`left:${at(first.month!)};top:${zero}%`}><b data-month>{`${t.month} ${first.month}`}</b></span>
       </div>
       <div class="pb-x" aria-hidden="true">
         {[0, 12, 24, 36, 48, 60].map((m) => <span style={`left:${at(m)}`}>{m}</span>)}
       </div>
     </div>
-    <p class="pb-out" aria-live="polite" data-out>{sentence(start.hours, start.share, start.build)}</p>
+    <p class="pb-out" aria-live="polite" data-out>{sentence(start.hours, start.share, start.build, lang)}</p>
   </div>
   <div class="pb-controls" data-controls hidden>
-    <label for="pb-share"><span>Freed hours you stop paying for</span><output for="pb-share" data-o-share>80%</output>
+    <label for="pb-share"><span>{t.share}</span><output for="pb-share" data-o-share>80%</output>
       <input id="pb-share" type="range" min="0" max="100" step="10" value="80" data-share /></label>
-    <label for="pb-hours"><span>Hours freed per month</span><output for="pb-hours" data-o-hours>100</output>
+    <label for="pb-hours"><span>{t.hours}</span><output for="pb-hours" data-o-hours>100</output>
       <input id="pb-hours" type="range" min="20" max="200" step="10" value="100" data-hours /></label>
-    <label for="pb-build"><span>Cost to build it</span><output for="pb-build" data-o-build>€36,000</output>
+    <label for="pb-build"><span>{t.build}</span><output for="pb-build" data-o-build>{euros(start.build, lang)}</output>
       <input id="pb-build" type="range" min="6000" max="78000" step="6000" value="36000" data-build /></label>
   </div>
 </figure>
@@ -82,6 +106,8 @@ const at = (month: number) => `${(month / MONTHS) * 100}%`;
 
 <script>
   import { MONTHS, euros, line, payback, sentence } from './payback';
+  const lang = document.documentElement.lang === 'it' ? 'it' : 'en';
+  const monthWord = lang === 'it' ? 'mese' : 'month';
   document.querySelectorAll<HTMLElement>('[data-payback]').forEach((root) => {
     const el = <T extends Element>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
     const share = el<HTMLInputElement>('share');
@@ -92,16 +118,16 @@ const at = (month: number) => `${(month / MONTHS) * 100}%`;
       const { month } = payback(h, s, b);
       el('o-share').textContent = `${share.value}%`;
       el('o-hours').textContent = hours.value;
-      el('o-build').textContent = euros(b);
+      el('o-build').textContent = euros(b, lang);
       el('line').setAttribute('d', line(h, s, b));
       const dot = el<HTMLElement>('dot');
       dot.hidden = month === null || month > MONTHS;
       if (month !== null) {
         dot.style.left = `${(month / MONTHS) * 100}%`;
         dot.toggleAttribute('data-late', month > MONTHS * 0.7);
-        el('month').textContent = `month ${month}`;
+        el('month').textContent = `${monthWord} ${month}`;
       }
-      el('out').textContent = sentence(h, s, b);
+      el('out').textContent = sentence(h, s, b, lang);
     };
     [share, hours, build].forEach((input) => input.addEventListener('input', draw));
     el<HTMLElement>('controls').hidden = false;

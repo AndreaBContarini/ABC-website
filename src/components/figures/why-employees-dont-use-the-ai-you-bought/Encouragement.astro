@@ -1,10 +1,31 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 270" role="img" aria-label="Danish workers in eleven exposed occupations. Have used a chatbot for work: 47 percent without employer encouragement, 83 percent with it. Use it every day: 8 percent without, 21 percent with." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><path d="M22 196H188" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="44" y="111.4" width="50" height="84.6" fill="#8B908A"/><text x="69" y="103.4" font-size="18" fill="#FAFAF8" text-anchor="middle" font-weight="600">47%</text><rect x="114" y="46.6" width="50" height="149.4" fill="#86C79B"/><text x="139" y="38.6" font-size="18" fill="#CBE8D4" text-anchor="middle" font-weight="600">83%</text><text x="104" y="220" font-size="15" fill="#FAFAF8" text-anchor="middle" font-weight="600">have used it for work</text><path d="M218 196H384" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="240" y="181.6" width="50" height="14.4" fill="#8B908A"/><text x="265" y="173.6" font-size="18" fill="#FAFAF8" text-anchor="middle" font-weight="600">8%</text><rect x="310" y="158.2" width="50" height="37.8" fill="#86C79B"/><text x="335" y="150.2" font-size="18" fill="#CBE8D4" text-anchor="middle" font-weight="600">21%</text><text x="300" y="220" font-size="15" fill="#FAFAF8" text-anchor="middle" font-weight="600">use it every day</text><rect x="30" y="243" width="12" height="12" fill="#8B908A"/><text x="49" y="254" font-size="13.5" fill="#FAFAF8" text-anchor="start" font-weight="400">not encouraged</text><rect x="205" y="243" width="12" height="12" fill="#86C79B"/><text x="224" y="254" font-size="13.5" fill="#FAFAF8" text-anchor="start" font-weight="400">employer encourages it</text></svg>`;
+import { langOf } from '@/lib/i18n';
+const t = {
+  en: {
+    aria: 'Danish workers in eleven exposed occupations. Have used a chatbot for work: 47 percent without employer encouragement, 83 percent with it. Use it every day: 8 percent without, 21 percent with.',
+    used: 'have used it for work',
+    daily: 'use it every day',
+    without: 'not encouraged',
+    with: 'employer encourages it',
+    title: 'Being asked to use it goes with using it',
+    text: 'Estimates for a typical Danish worker in 11 occupations where chatbots can help, late 2024. It compares similar workers and is not an experiment. Source: Humlum and Vestergaard, 2025.',
+  },
+  it: {
+    aria: 'Lavoratori danesi in undici professioni esposte all’AI. Hanno usato un chatbot per lavoro: il 47 per cento senza incoraggiamento del datore di lavoro, l’83 per cento con. Lo usano ogni giorno: l’8 per cento senza, il 21 per cento con.',
+    used: 'l’hanno usato per lavoro',
+    daily: 'lo usano ogni giorno',
+    without: 'non incoraggiati',
+    with: 'l’azienda lo incoraggia',
+    title: 'Dove l’azienda lo incoraggia, si usa di più',
+    text: 'Stime per un lavoratore danese tipo in 11 professioni in cui i chatbot possono aiutare, fine 2024. Lo studio confronta lavoratori simili e non è un esperimento. Fonte: Humlum e Vestergaard, 2025.',
+  },
+}[langOf(Astro.url)];
+const svg = `<svg viewBox="0 0 407 270" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><path d="M22 196H188" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="44" y="111.4" width="50" height="84.6" fill="#8B908A"/><text x="69" y="103.4" font-size="18" fill="#FAFAF8" text-anchor="middle" font-weight="600">47%</text><rect x="114" y="46.6" width="50" height="149.4" fill="#86C79B"/><text x="139" y="38.6" font-size="18" fill="#CBE8D4" text-anchor="middle" font-weight="600">83%</text><text x="104" y="220" font-size="15" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.used}</text><path d="M218 196H384" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="240" y="181.6" width="50" height="14.4" fill="#8B908A"/><text x="265" y="173.6" font-size="18" fill="#FAFAF8" text-anchor="middle" font-weight="600">8%</text><rect x="310" y="158.2" width="50" height="37.8" fill="#86C79B"/><text x="335" y="150.2" font-size="18" fill="#CBE8D4" text-anchor="middle" font-weight="600">21%</text><text x="300" y="220" font-size="15" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.daily}</text><rect x="30" y="243" width="12" height="12" fill="#8B908A"/><text x="49" y="254" font-size="13.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.without}</text><rect x="205" y="243" width="12" height="12" fill="#86C79B"/><text x="224" y="254" font-size="13.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.with}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="Being asked to use it goes with using it"
-  text="Estimates for a typical Danish worker in 11 occupations where chatbots can help, late 2024. It compares similar workers and is not an experiment. Source: Humlum and Vestergaard, 2025."
+  title={t.title}
+  text={t.text}
 />

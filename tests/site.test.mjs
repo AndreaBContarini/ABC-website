@@ -15,7 +15,11 @@ const pages = files
   .map((file) => ({ file, path: `/${file.replace(/index\.html$/, '')}`, $: load(read(file)) }));
 const indexed = pages.filter((page) => page.file !== '404.html');
 const articles = indexed.filter((page) => /^\/(research-projects|automation-projects|enterprise-ai)\/.+\/$/.test(page.path));
+const italian = indexed.filter((page) => /^\/it\/enterprise-ai\/.+\/$/.test(page.path));
 const redirects = read('_redirects').trim().split('\n').map((line) => line.split(' '));
+
+/** This Italian text came out first on the Martes AI blog, which search engines should prefer. */
+const FIRST_ON_MARTES = '/it/enterprise-ai/only-6-percent-of-companies-profit-from-ai/';
 
 /** Addresses that were online before the redesign. */
 const PUBLISHED = [
@@ -61,9 +65,10 @@ test('every page has its own title, description, canonical and one h1', () => {
     assert.ok(!titles.has(title) && !descriptions.has(description), `${path}: repeated title or description`);
     titles.add(title);
     descriptions.add(description);
-    assert.equal($('link[rel=canonical]').attr('href'), ORIGIN + path);
+    const canonical = $('link[rel=canonical]').attr('href');
+    assert.equal(canonical, path === FIRST_ON_MARTES ? 'https://www.martes-ai.com/blog/perche-ai-non-si-vede-nei-conti/' : ORIGIN + path);
     assert.equal($('h1').length, 1, `${path}: h1`);
-    assert.equal($('html').attr('lang'), 'en');
+    assert.equal($('html').attr('lang'), path.startsWith('/it/') ? 'it' : 'en');
   }
 });
 
@@ -133,7 +138,7 @@ test('articles carry structured data that matches the page', () => {
 test('sitemaps, feed and files for language models list every article', () => {
   for (const file of ['sitemap.xml', 'sitemap-ai.xml']) {
     const urls = [...read(file).matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-    const expected = indexed.map((page) => ORIGIN + page.path).filter((url) => !url.endsWith('/search/'));
+    const expected = indexed.map((page) => ORIGIN + page.path).filter((url) => !url.endsWith('/search/') && !url.endsWith(FIRST_ON_MARTES));
     assert.deepEqual([...urls].sort(), expected.sort(), file);
   }
   for (const file of ['rss.xml', 'llms.txt', 'llms-full.txt']) {
@@ -181,4 +186,31 @@ test('the Enterprise AI series runs from the first article to the last', () => {
   assert.equal(shown[0], '/enterprise-ai/only-6-percent-of-companies-profit-from-ai/');
   assert.equal(shown[1], '/enterprise-ai/if-ai-does-junior-work-where-will-seniors-come-from/');
   assert.equal(shown[8], '/enterprise-ai/is-your-ai-project-creating-value/');
+});
+
+test('every Enterprise AI article can be read in Italian, with the same facts', () => {
+  const links = ($) => $('.main a[href^=http]').map((_, element) => $(element).attr('href')).get().sort();
+  // 16,000.5 and 16.000,5 are the same number: only the digits count.
+  const numbers = ($) => {
+    const article = $('main > article').clone();
+    article.find('style, script, .languages, .byline').remove(); // .byline has the reading time
+    // Cells and labels next to each other must not become one number.
+    const text = article.html().replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#xa0;/g, ' ');
+    const found = text.replace(/(\d)[.,\u00a0\u202f](?=\d)/g, '$1').match(/\d+/g);
+    return [...new Set(found)].sort();
+  };
+  for (const english of articles.filter((page) => page.path.startsWith('/enterprise-ai/'))) {
+    const translated = italian.find((page) => page.path === `/it${english.path}`);
+    assert.ok(translated, `${english.path}: write src/content/it/${english.path.split('/')[2]}.mdx`);
+    for (const { path, $ } of [english, translated]) {
+      const offered = $('.languages a').map((_, element) => $(element).attr('href')).get();
+      assert.deepEqual(offered, [english.path, translated.path], `${path}: language switch`);
+      const alternates = $('link[hreflang]').map((_, element) => $(element).attr('hreflang')).get();
+      assert.deepEqual(alternates, translated.path === FIRST_ON_MARTES ? [] : ['en', 'it', 'x-default'], path);
+    }
+    assert.equal(translated.$('.main h2').length, english.$('.main h2').length, `${translated.path}: sections`);
+    assert.equal(translated.$('.main figure').length, english.$('.main figure').length, `${translated.path}: figures`);
+    assert.deepEqual(links(translated.$), links(english.$), `${translated.path}: links`);
+    assert.deepEqual(numbers(translated.$), numbers(english.$), `${translated.path}: numbers`);
+  }
 });

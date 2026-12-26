@@ -1,20 +1,40 @@
 ---
+import { langOf } from '@/lib/i18n';
+
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    cases: ['Today', 'AI prepares, same meeting', 'AI prepares, meeting cut to 40 minutes', 'AI prepares, report twice as long'],
+    parts: ['Preparing and following up', 'Reading the report', 'The meeting itself'],
+    intro: 'Made-up example, hours of work behind one progress meeting.',
+    total: (name: string, all: string, prep: string, read: string, meet: string) =>
+      `${name}: ${all} in total, of which ${prep} preparing and following up, ${read} reading, ${meet} in the meeting`,
+    title: 'The same meeting, four ways',
+    text: 'Hours of work for eight people, all added together. The numbers are made up and come from the table above.',
+  },
+  it: {
+    cases: ['Oggi', 'Prepara l\'AI, stessa riunione', 'Prepara l\'AI, riunione ridotta a 40 minuti', 'Prepara l\'AI, relazione lunga il doppio'],
+    parts: ['Preparare e chiudere', 'Leggere la relazione', 'La riunione'],
+    intro: 'Esempio inventato, ore di lavoro dietro una riunione di avanzamento.',
+    total: (name: string, all: string, prep: string, read: string, meet: string) =>
+      `${name}: ${all} in totale, di cui ${prep} per preparare e chiudere, ${read} di lettura, ${meet} in riunione`,
+    title: 'La stessa riunione, in quattro modi',
+    text: 'Ore di lavoro di otto persone, sommate. I numeri sono inventati e vengono dalla tabella qui sopra.',
+  },
+}[lang];
+
 /** The made-up progress meeting of the article, in minutes. All bars share one scale: 20 hours. */
 const cases = [
-  { name: 'Today', prep: 590, read: 80, meet: 480 },
-  { name: 'AI prepares, same meeting', prep: 185, read: 80, meet: 480 },
-  { name: 'AI prepares, meeting cut to 40 minutes', prep: 185, read: 80, meet: 320 },
-  { name: 'AI prepares, report twice as long', prep: 185, read: 160, meet: 480 },
-];
-const parts = [
-  { key: 'prep', name: 'Preparing and following up' },
-  { key: 'read', name: 'Reading the report' },
-  { key: 'meet', name: 'The meeting itself' },
-] as const;
+  { prep: 590, read: 80, meet: 480 },
+  { prep: 185, read: 80, meet: 480 },
+  { prep: 185, read: 80, meet: 320 },
+  { prep: 185, read: 160, meet: 480 },
+].map((c, i) => ({ ...c, name: t.cases[i] }));
+const parts = (['prep', 'read', 'meet'] as const).map((key, i) => ({ key, name: t.parts[i] }));
 const time = (m: number) => `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`;
 const total = (c: (typeof cases)[number]) => c.prep + c.read + c.meet;
-const label = `Made-up example, hours of work behind one progress meeting. ${cases
-  .map((c) => `${c.name}: ${time(total(c))} in total, of which ${time(c.prep)} preparing and following up, ${time(c.read)} reading, ${time(c.meet)} in the meeting`)
+const label = `${t.intro} ${cases
+  .map((c) => t.total(c.name, time(total(c)), time(c.prep), time(c.read), time(c.meet)))
   .join('. ')}.`;
 ---
 
@@ -33,8 +53,8 @@ const label = `Made-up example, hours of work behind one progress meeting. ${cas
     ))}
   </div>
   <figcaption>
-    <strong>The same meeting, four ways</strong>
-    Hours of work for eight people, all added together. The numbers are made up and come from the table above.
+    <strong>{t.title}</strong>
+    {t.text}
   </figcaption>
 </figure>
 

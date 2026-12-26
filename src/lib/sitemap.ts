@@ -1,9 +1,11 @@
-import { allArticles, articlePath, isoDay, lastChange } from './articles';
+import { allArticles, articlePath, isoDay, langPath, lastChange } from './articles';
 import { SECTIONS, absolute } from './site';
 
 /** Pages with the day of their last change. A list changes when its newest article does. */
 export async function sitemapPages(): Promise<{ url: string; lastmod: string }[]> {
   const articles = await allArticles();
+  // An Italian text that search engines should read elsewhere stays out.
+  const italian = (await allArticles('enterprise', 'it')).filter((article) => !article.canonical);
   const newest = (list: typeof articles) => isoDay(new Date(Math.max(...list.map((a) => lastChange(a).getTime()))));
   return [
     { url: absolute('/'), lastmod: newest(articles) },
@@ -13,7 +15,8 @@ export async function sitemapPages(): Promise<{ url: string; lastmod: string }[]
       lastmod: newest(articles.filter((article) => article.data.section === section.id)),
     })),
     { url: absolute('/cv/'), lastmod: '2026-12-26' },
-    ...articles.map((article) => ({ url: absolute(articlePath(article)), lastmod: isoDay(lastChange(article)) })),
+    ...(italian.length > 0 ? [{ url: absolute(langPath(SECTIONS.enterprise.path, 'it')), lastmod: newest(italian) }] : []),
+    ...[...articles, ...italian].map((article) => ({ url: absolute(articlePath(article)), lastmod: isoDay(lastChange(article)) })),
   ];
 }
 

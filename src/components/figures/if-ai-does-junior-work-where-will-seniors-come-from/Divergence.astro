@@ -1,10 +1,32 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 280" role="img" aria-label="Change in employment between November 2022 and June 2026. Ages 22 to 25 in less exposed jobs plus 10 percent, ages 22 to 25 in the most exposed jobs minus 11 percent, ages 35 to 49 in the most exposed jobs plus 10 percent." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><polygon points="70.0,79.0 127.2,112.0 70.0,145.0 12.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="1"><polygon points="31.9,112.0 70.0,134.0 70.0,84.0 31.9,62.0" fill="#2B6B45" /><polygon points="108.1,112.0 70.0,134.0 70.0,84.0 108.1,62.0" fill="#1B4A2F" /><polygon points="70.0,40.0 108.1,62.0 70.0,84.0 31.9,62.0" fill="#86C79B" /></g><text x="70" y="222" font-size="25" fill="#CBE8D4" text-anchor="middle" font-weight="600">+10%</text><text x="70" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">aged 22-25,</text><text x="70" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">less exposed</text><polygon points="203.0,79.0 260.2,112.0 203.0,145.0 145.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="0.95"><polygon points="164.9,167.0 203.0,189.0 203.0,134.0 164.9,112.0" fill="#5F635E" /><polygon points="241.1,167.0 203.0,189.0 203.0,134.0 241.1,112.0" fill="#454944" /><polygon points="203.0,90.0 241.1,112.0 203.0,134.0 164.9,112.0" fill="#A9ADA8" /></g><text x="203" y="222" font-size="25" fill="#FAFAF8" text-anchor="middle" font-weight="600">−11%</text><text x="203" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">aged 22-25,</text><text x="203" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">most exposed</text><polygon points="336.0,79.0 393.2,112.0 336.0,145.0 278.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="1"><polygon points="297.9,112.0 336.0,134.0 336.0,84.0 297.9,62.0" fill="#2B6B45" /><polygon points="374.1,112.0 336.0,134.0 336.0,84.0 374.1,62.0" fill="#1B4A2F" /><polygon points="336.0,40.0 374.1,62.0 336.0,84.0 297.9,62.0" fill="#86C79B" /></g><text x="336" y="222" font-size="25" fill="#CBE8D4" text-anchor="middle" font-weight="600">+10%</text><text x="336" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">aged 35-49,</text><text x="336" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">most exposed</text></svg>`;
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    title: 'Young people lose ground where AI is most present',
+    text: 'Change in employment between November 2022 and June 2026 in American companies that use ADP for payroll. The flat outline is the 2022 level. Source: Brynjolfsson, Chandar and Chen, Stanford, August 2026.',
+    aria: 'Change in employment between November 2022 and June 2026. Ages 22 to 25 in less exposed jobs plus 10 percent, ages 22 to 25 in the most exposed jobs minus 11 percent, ages 35 to 49 in the most exposed jobs plus 10 percent.',
+    young: 'aged 22-25,',
+    mid: 'aged 35-49,',
+    less: 'less exposed',
+    most: 'most exposed',
+  },
+  it: {
+    title: "I giovani perdono terreno dove l'AI è più presente",
+    text: "Variazione dell'occupazione tra novembre 2022 e giugno 2026 nelle aziende americane che usano ADP per le buste paga. Il contorno piatto è il livello del 2022. Fonte: Brynjolfsson, Chandar e Chen, Stanford, agosto 2026.",
+    aria: "Variazione dell'occupazione tra novembre 2022 e giugno 2026. Tra 22 e 25 anni nei mestieri meno esposti più 10 per cento, tra 22 e 25 anni nei mestieri più esposti meno 11 per cento, tra 35 e 49 anni nei mestieri più esposti più 10 per cento.",
+    young: '22-25 anni,',
+    mid: '35-49 anni,',
+    less: 'meno esposti',
+    most: 'più esposti',
+  },
+}[lang];
+const svg = `<svg viewBox="0 0 407 280" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><polygon points="70.0,79.0 127.2,112.0 70.0,145.0 12.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="1"><polygon points="31.9,112.0 70.0,134.0 70.0,84.0 31.9,62.0" fill="#2B6B45" /><polygon points="108.1,112.0 70.0,134.0 70.0,84.0 108.1,62.0" fill="#1B4A2F" /><polygon points="70.0,40.0 108.1,62.0 70.0,84.0 31.9,62.0" fill="#86C79B" /></g><text x="70" y="222" font-size="25" fill="#CBE8D4" text-anchor="middle" font-weight="600">+10%</text><text x="70" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.young}</text><text x="70" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.less}</text><polygon points="203.0,79.0 260.2,112.0 203.0,145.0 145.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="0.95"><polygon points="164.9,167.0 203.0,189.0 203.0,134.0 164.9,112.0" fill="#5F635E" /><polygon points="241.1,167.0 203.0,189.0 203.0,134.0 241.1,112.0" fill="#454944" /><polygon points="203.0,90.0 241.1,112.0 203.0,134.0 164.9,112.0" fill="#A9ADA8" /></g><text x="203" y="222" font-size="25" fill="#FAFAF8" text-anchor="middle" font-weight="600">−11%</text><text x="203" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.young}</text><text x="203" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.most}</text><polygon points="336.0,79.0 393.2,112.0 336.0,145.0 278.8,112.0" fill="none" stroke="#FAFAF8" stroke-opacity=".22"/><g opacity="1"><polygon points="297.9,112.0 336.0,134.0 336.0,84.0 297.9,62.0" fill="#2B6B45" /><polygon points="374.1,112.0 336.0,134.0 336.0,84.0 374.1,62.0" fill="#1B4A2F" /><polygon points="336.0,40.0 374.1,62.0 336.0,84.0 297.9,62.0" fill="#86C79B" /></g><text x="336" y="222" font-size="25" fill="#CBE8D4" text-anchor="middle" font-weight="600">+10%</text><text x="336" y="244" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.mid}</text><text x="336" y="261" font-size="13" fill="#AAB0AA" text-anchor="middle" font-weight="400">${t.most}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="Young people lose ground where AI is most present"
-  text="Change in employment between November 2022 and June 2026 in American companies that use ADP for payroll. The flat outline is the 2022 level. Source: Brynjolfsson, Chandar and Chen, Stanford, August 2026."
+  title={t.title}
+  text={t.text}
 />

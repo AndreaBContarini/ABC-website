@@ -1,30 +1,46 @@
 ---
 /** Horizontal bars, to scale from 0 to 50%. */
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
 const rows = [
-  { label: 'I prefer to keep working the way I do now', value: 46 },
-  { label: 'I am ethically opposed to using AI', value: 43 },
-  { label: 'I worry about privacy, security or compliance', value: 43 },
-  { label: 'I don’t believe AI can help with my work', value: 39 },
-  { label: 'I have used it and it isn’t useful in my role', value: 26 },
-  { label: 'I don’t feel prepared to use it well', value: 17 },
-  { label: 'I worry that AI will replace my role', value: 10, mark: true },
+  { en: 'I prefer to keep working the way I do now', it: 'Preferisco continuare a lavorare come faccio adesso', value: 46 },
+  { en: 'I am ethically opposed to using AI', it: 'Sono contrario all’uso dell’AI per motivi etici', value: 43 },
+  { en: 'I worry about privacy, security or compliance', it: 'Mi preoccupano privacy, sicurezza o rispetto delle norme', value: 43 },
+  { en: 'I don’t believe AI can help with my work', it: 'Non credo che l’AI possa aiutarmi nel mio lavoro', value: 39 },
+  { en: 'I have used it and it isn’t useful in my role', it: 'L’ho usata e nel mio ruolo non è utile', value: 26 },
+  { en: 'I don’t feel prepared to use it well', it: 'Non mi sento preparato a usarla bene', value: 17 },
+  { en: 'I worry that AI will replace my role', it: 'Temo che l’AI prenda il mio posto', value: 10, mark: true },
 ];
-const label = `Reasons given by people who don't use AI although their organization provides it. ${rows.map((r) => `${r.label}: ${r.value} percent`).join('. ')}.`;
+const t = {
+  en: {
+    intro: 'Reasons given by people who don\'t use AI although their organization provides it.',
+    percent: 'percent',
+    title: 'Fear of being replaced comes last of the seven',
+    text: 'Employees in the United States who never use AI although their organization provides it, February 2026. More than one answer was possible, and four less common ones are left out. Source: Gallup, survey of 23,717 employees in total.',
+  },
+  it: {
+    intro: 'Motivi dati da chi non usa l’AI anche se la sua organizzazione la mette a disposizione.',
+    percent: 'per cento',
+    title: 'La paura di essere sostituiti è l’ultima delle sette',
+    text: 'Dipendenti degli Stati Uniti che non usano mai l’AI anche se la loro organizzazione la mette a disposizione, febbraio 2026. Si potevano dare più risposte, e le quattro meno frequenti non sono riportate. Fonte: Gallup, sondaggio su 23.717 dipendenti in tutto.',
+  },
+}[lang];
+const label = `${t.intro} ${rows.map((r) => `${r[lang]}: ${r.value} ${t.percent}`).join('. ')}.`;
 ---
 
 <figure class="fig reasons">
   <div role="img" aria-label={label}>
     {rows.map((r) => (
       <div class:list={['row', { mark: r.mark }]}>
-        <span class="name">{r.label}</span>
+        <span class="name">{r[lang]}</span>
         <span class="track"><span class="bar" style={`width:${r.value * 2}%`}></span></span>
         <span class="value">{r.value}%</span>
       </div>
     ))}
   </div>
   <figcaption>
-    <span class="title">Fear of being replaced comes last of the seven</span>
-    <span>Employees in the United States who never use AI although their organization provides it, February 2026. More than one answer was possible, and four less common ones are left out. Source: Gallup, survey of 23,717 employees in total.</span>
+    <span class="title">{t.title}</span>
+    <span>{t.text}</span>
   </figcaption>
 </figure>
 

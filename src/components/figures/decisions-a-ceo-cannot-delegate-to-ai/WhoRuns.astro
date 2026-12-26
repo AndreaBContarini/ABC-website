@@ -1,10 +1,28 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 256" role="img" aria-label="Share of Italian family-controlled firms run by managers, by size. 3 to 9 people: 0.9 percent. 10 to 49: 3.0 percent. 50 to 249: 10.1 percent. 250 or more: 23.1 percent." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><text x="24" y="34" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">3 to 9 people</text><rect x="24" y="43" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="43" width="9.7" height="16" fill="#86C79B"/><text x="42.72" y="56.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">0.9%</text><text x="24" y="92" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">10 to 49</text><rect x="24" y="101" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="101" width="32.4" height="16" fill="#86C79B"/><text x="65.4" y="114.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">3.0%</text><text x="24" y="150" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">50 to 249</text><rect x="24" y="159" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="159" width="109.1" height="16" fill="#86C79B"/><text x="142.08" y="172.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">10.1%</text><text x="24" y="208" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">250 or more</text><rect x="24" y="217" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="217" width="249.5" height="16" fill="#86C79B"/><text x="282.48" y="230.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">23.1%</text></svg>`;
+import { langOf } from '@/lib/i18n';
+
+const t = {
+  en: {
+    aria: 'Share of Italian family-controlled firms run by managers, by size. 3 to 9 people: 0.9 percent. 10 to 49: 3.0 percent. 50 to 249: 10.1 percent. 250 or more: 23.1 percent.',
+    small: '3 to 9 people', mid: '10 to 49', large: '50 to 249', largest: '250 or more',
+    values: ['0.9%', '3.0%', '10.1%', '23.1%'],
+    title: 'Few Italian family firms are run by managers',
+    text: 'Family-controlled firms that leave the running of the company and its main decisions to one or more managers, by number of people. The grey track ends at 25%. All sizes together: 1.6%. Source: Istat, permanent census of enterprises 2025.',
+  },
+  it: {
+    aria: 'Quota di imprese italiane a controllo familiare gestite da manager, per dimensione. Da 3 a 9 addetti: 0,9 per cento. Da 10 a 49: 3,0 per cento. Da 50 a 249: 10,1 per cento. 250 e oltre: 23,1 per cento.',
+    small: 'da 3 a 9 addetti', mid: 'da 10 a 49', large: 'da 50 a 249', largest: '250 e oltre',
+    values: ['0,9%', '3,0%', '10,1%', '23,1%'],
+    title: 'Poche imprese familiari italiane sono gestite da manager',
+    text: 'Imprese a controllo familiare che affidano la direzione e le principali decisioni gestionali a uno o più manager, per numero di addetti. La barra grigia arriva al 25%. Tutte le classi insieme: 1,6%. Fonte: Istat, censimento permanente delle imprese 2025.',
+  },
+}[langOf(Astro.url)];
+const svg = `<svg viewBox="0 0 407 256" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><text x="24" y="34" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.small}</text><rect x="24" y="43" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="43" width="9.7" height="16" fill="#86C79B"/><text x="42.72" y="56.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.values[0]}</text><text x="24" y="92" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.mid}</text><rect x="24" y="101" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="101" width="32.4" height="16" fill="#86C79B"/><text x="65.4" y="114.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.values[1]}</text><text x="24" y="150" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.large}</text><rect x="24" y="159" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="159" width="109.1" height="16" fill="#86C79B"/><text x="142.08" y="172.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.values[2]}</text><text x="24" y="208" font-size="14.5" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.largest}</text><rect x="24" y="217" width="270" height="16" fill="#FAFAF8" fill-opacity=".08"/><rect x="24" y="217" width="249.5" height="16" fill="#86C79B"/><text x="282.48" y="230.5" font-size="15" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.values[3]}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="Few Italian family firms are run by managers"
-  text="Family-controlled firms that leave the running of the company and its main decisions to one or more managers, by number of people. The grey track ends at 25%. All sizes together: 1.6%. Source: Istat, permanent census of enterprises 2025."
+  title={t.title}
+  text={t.text}
 />

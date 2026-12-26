@@ -5,11 +5,14 @@ import Base from './Base.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import Cover from '@/components/Cover.astro';
 import Icon from '@/components/Icon.astro';
+import LanguageSwitch from '@/components/LanguageSwitch.astro';
 import Video from '@/components/figures/Video.astro';
 import {
   allArticles,
+  articlePath,
   fullDate,
   isoDay,
+  langPath,
   lastChange,
   ogPath,
   readingMinutes,
@@ -17,7 +20,8 @@ import {
   type Article,
 } from '@/lib/articles';
 import { articleNodes, graph, person } from '@/lib/schema';
-import { AUTHOR, SECTIONS, SITE } from '@/lib/site';
+import { UI } from '@/lib/i18n';
+import { AUTHOR, ENTERPRISE_IT, SECTIONS, SITE } from '@/lib/site';
 
 interface Props {
   article: Article;
@@ -25,9 +29,16 @@ interface Props {
 }
 const { article, headings } = Astro.props;
 const { data } = article;
-const section = SECTIONS[data.section];
+const lang = article.lang ?? 'en';
+const ui = UI[lang];
+const section = {
+  title: lang === 'it' ? ENTERPRISE_IT.title : SECTIONS[data.section].title,
+  path: langPath(SECTIONS[data.section].path, lang),
+};
+const inBothLanguages = (await allArticles(data.section, 'it')).find(({ id }) => id === article.id);
+const paths = inBothLanguages && { en: articlePath(article, 'en'), it: articlePath(article, 'it') };
 const toc = headings.filter((heading) => heading.depth === 2);
-const related = relatedTo(article, await allArticles());
+const related = relatedTo(article, await allArticles(undefined, lang));
 const seoTitle = data.seoTitle ?? data.title;
 const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
 ---
@@ -36,6 +47,9 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
   description={data.description}
   image={ogPath(article)}
   imageAlt={data.title}
+  lang={lang}
+  canonical={article.canonical}
+  alternates={inBothLanguages?.canonical ? undefined : paths}
   schema={graph(...articleNodes(article), person())}
   article={{ published: data.date, modified: lastChange(article), section: section.title, tags: data.tags }}
 >
@@ -43,17 +57,20 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
     <header class="panel head">
       <div class="container head-grid">
         <div>
-          <nav class="crumbs" aria-label="Breadcrumb">
-            <a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href={section.path}>{section.title}</a>
-          </nav>
+          <div class="top">
+            <nav class="crumbs" aria-label={ui.breadcrumb}>
+              <a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href={section.path}>{section.title}</a>
+            </nav>
+            {paths && <LanguageSwitch lang={lang} paths={paths} />}
+          </div>
           <h1>{data.title}</h1>
           <p class="byline">
             <span>
               <a href="/#about" rel="author">{AUTHOR.name}</a>
               <small>
-                <time datetime={isoDay(data.date)}>{fullDate(data.date)}</time>
-                {data.updated && <> · updated <time datetime={isoDay(data.updated)}>{fullDate(data.updated)}</time></>}
-                · {readingMinutes(article)} min read
+                <time datetime={isoDay(data.date)}>{fullDate(data.date, lang)}</time>
+                {data.updated && <> · {ui.updated} <time datetime={isoDay(data.updated)}>{fullDate(data.updated, lang)}</time></>}
+                · {readingMinutes(article)} {ui.minutes}
               </small>
             </span>
           </p>
@@ -64,7 +81,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
 
     <div class="container layout">
       <section class="short" aria-labelledby="in-short">
-        <h2 id="in-short">In short</h2>
+        <h2 id="in-short">{ui.short}</h2>
         <p>{data.summary}</p>
       </section>
 
@@ -72,7 +89,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
         {
           data.facts.length > 0 && (
             <section class="facts">
-              <h2>At a glance</h2>
+              <h2>{ui.glance}</h2>
               <dl>
                 {data.facts.map((fact) => (
                   <div>
@@ -99,8 +116,8 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
         }
         {
           toc.length > 2 && (
-            <nav class="toc" aria-label="On this page">
-              <h2>On this page</h2>
+            <nav class="toc" aria-label={ui.contents}>
+              <h2>{ui.contents}</h2>
               <ol>
                 {toc.map((heading) => (
                   <li>
@@ -122,7 +139,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
         {
           data.faq.length > 0 && (
             <section class="faq prose" aria-labelledby="faq">
-              <h2 id="faq">Questions and answers</h2>
+              <h2 id="faq">{ui.faq}</h2>
               {data.faq.map(({ q, a }) => (
                 <details>
                   <summary>
@@ -138,7 +155,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
         {
           data.sources.length > 0 && (
             <section class="sources" aria-labelledby="sources">
-              <h2 id="sources">Sources</h2>
+              <h2 id="sources">{ui.sources}</h2>
               <ol>
                 {data.sources.map((source) => (
                   <li>
@@ -149,7 +166,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
             </section>
           )
         }
-        <ul class="tags" aria-label="Topics">{data.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+        <ul class="tags" aria-label={ui.topics}>{data.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
       </div>
     </div>
   </article>
@@ -157,8 +174,8 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
   <section class="section section--tint" aria-labelledby="related">
     <div class="container">
       <div class="related-head">
-        <h2 id="related">Keep reading</h2>
-        <a href="/blog/">All articles <Icon name="arrow" size={16} /></a>
+        <h2 id="related">{ui.related}</h2>
+        <a href={lang === 'it' ? section.path : '/blog/'}>{ui.all} <Icon name="arrow" size={16} /></a>
       </div>
       <div class="card-grid">{related.map((other) => <ArticleCard article={other} />)}</div>
     </div>
@@ -175,11 +192,18 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
   }
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem 1.5rem;
+    margin-bottom: 1.4rem;
+  }
   .crumbs {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin-bottom: 1.4rem;
     font-size: 0.86rem;
     color: var(--panel-text-2);
   }

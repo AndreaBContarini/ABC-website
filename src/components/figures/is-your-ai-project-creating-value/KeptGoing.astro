@@ -1,10 +1,35 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 260" role="img" aria-label="Software projects as judged by auditors. Finished and successful: 23 percent of those that kept going despite trouble, 84 percent of the others. Average spending beyond budget: 156 percent against 18 percent." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><path d="M25 168H185" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="47" y="142.2" width="46" height="25.8" fill="#A9ADA8"/><text x="70" y="134.2" font-size="17" fill="#FAFAF8" text-anchor="middle" font-weight="600">23%</text><rect x="117" y="73.9" width="46" height="94.1" fill="#86C79B"/><text x="140" y="65.9" font-size="17" fill="#CBE8D4" text-anchor="middle" font-weight="600">84%</text><text x="105" y="192" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">finished and</text><text x="105" y="210" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">successful</text><path d="M222 168H382" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="244" y="56.0" width="46" height="112.0" fill="#A9ADA8"/><text x="267" y="48" font-size="17" fill="#FAFAF8" text-anchor="middle" font-weight="600">+156%</text><rect x="314" y="155.1" width="46" height="12.9" fill="#86C79B"/><text x="337" y="147.1" font-size="17" fill="#CBE8D4" text-anchor="middle" font-weight="600">+18%</text><text x="302" y="192" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">spending beyond</text><text x="302" y="210" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">the budget</text><rect x="25" y="232" width="13" height="13" fill="#A9ADA8"/><text x="45" y="244" font-size="14" fill="#AAB0AA" text-anchor="start" font-weight="400">kept going in trouble</text><rect x="222" y="232" width="13" height="13" fill="#86C79B"/><text x="242" y="244" font-size="14" fill="#AAB0AA" text-anchor="start" font-weight="400">all the others</text></svg>`;
+import { langOf } from '@/lib/i18n';
+const t = {
+  en: {
+    alt: 'Software projects as judged by auditors. Finished and successful: 23 percent of those that kept going despite trouble, 84 percent of the others. Average spending beyond budget: 156 percent against 18 percent.',
+    done1: 'finished and',
+    done2: 'successful',
+    over1: 'spending beyond',
+    over2: 'the budget',
+    kept: 'kept going in trouble',
+    others: 'all the others',
+    title: 'Projects that nobody stopped',
+    text: '243 software projects that kept receiving money while they were going badly, compared with 91 that did not, as judged by the auditors who had followed them. Source: Keil, Mann and Rai, MIS Quarterly, 2000.',
+  },
+  it: {
+    alt: "Progetti software secondo il giudizio dei revisori. Finiti con successo: il 23 per cento di quelli andati avanti nonostante i problemi, l'84 per cento degli altri. Spesa media oltre il budget: 156 per cento contro 18 per cento.",
+    done1: 'finiti',
+    done2: 'con successo',
+    over1: 'spesa oltre',
+    over2: 'il budget',
+    kept: 'avanti in difficoltà',
+    others: 'tutti gli altri',
+    title: 'Progetti che nessuno ha fermato',
+    text: "243 progetti software che hanno continuato a ricevere soldi mentre andavano male, confrontati con 91 in cui non è successo, secondo i revisori che li avevano seguiti. Fonte: Keil, Mann e Rai, MIS Quarterly, 2000.",
+  },
+}[langOf(Astro.url)];
+const svg = `<svg viewBox="0 0 407 260" role="img" aria-label="${t.alt}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><path d="M25 168H185" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="47" y="142.2" width="46" height="25.8" fill="#A9ADA8"/><text x="70" y="134.2" font-size="17" fill="#FAFAF8" text-anchor="middle" font-weight="600">23%</text><rect x="117" y="73.9" width="46" height="94.1" fill="#86C79B"/><text x="140" y="65.9" font-size="17" fill="#CBE8D4" text-anchor="middle" font-weight="600">84%</text><text x="105" y="192" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.done1}</text><text x="105" y="210" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.done2}</text><path d="M222 168H382" stroke="#FAFAF8" stroke-opacity=".35"/><rect x="244" y="56.0" width="46" height="112.0" fill="#A9ADA8"/><text x="267" y="48" font-size="17" fill="#FAFAF8" text-anchor="middle" font-weight="600">+156%</text><rect x="314" y="155.1" width="46" height="12.9" fill="#86C79B"/><text x="337" y="147.1" font-size="17" fill="#CBE8D4" text-anchor="middle" font-weight="600">+18%</text><text x="302" y="192" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.over1}</text><text x="302" y="210" font-size="14" fill="#FAFAF8" text-anchor="middle" font-weight="600">${t.over2}</text><rect x="25" y="232" width="13" height="13" fill="#A9ADA8"/><text x="45" y="244" font-size="14" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.kept}</text><rect x="222" y="232" width="13" height="13" fill="#86C79B"/><text x="242" y="244" font-size="14" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.others}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="Projects that nobody stopped"
-  text="243 software projects that kept receiving money while they were going badly, compared with 91 that did not, as judged by the auditors who had followed them. Source: Keil, Mann and Rai, MIS Quarterly, 2000."
+  title={t.title}
+  text={t.text}
 />

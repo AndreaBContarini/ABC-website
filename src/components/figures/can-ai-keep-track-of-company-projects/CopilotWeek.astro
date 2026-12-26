@@ -1,18 +1,41 @@
 ---
 import Frame from '../shared/Frame.astro';
+import { langOf } from '@/lib/i18n';
+
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    names: ['Email', 'Video meetings', 'Writing in Word'],
+    notes: ['−1.4 hours', 'no clear change', 'no clear change'],
+    before: 'before',
+    after: 'with access to the assistant',
+    aria: 'Hours per week per worker. Email: 11.7 before, 10.3 with access to the assistant, a drop of 1.4 hours. Video meetings: 5.2 before and 5.3 with the assistant, no clear change. Writing in Word: 1.6 before and 1.8 with the assistant, no clear change.',
+    title: 'The assistant cut email time and left meeting time where it was',
+    text: 'Average hours a week. The green bar is the starting level plus the effect the trial measured in months four to six. Source: Dillon, Jaffe, Immorlica and Stanton, November 2025, Table 2.',
+  },
+  it: {
+    names: ['Mail', 'Riunioni video', 'Scrittura su Word'],
+    notes: ['−1,4 ore', 'nessun cambio netto', 'nessun cambio netto'],
+    before: 'prima',
+    after: 'con accesso all\'assistente',
+    aria: 'Ore a settimana per lavoratore. Mail: 11,7 prima, 10,3 con accesso all\'assistente, un calo di 1,4 ore. Riunioni video: 5,2 prima e 5,3 con l\'assistente, nessun cambio netto. Scrittura su Word: 1,6 prima e 1,8 con l\'assistente, nessun cambio netto.',
+    title: 'L\'assistente ha ridotto il tempo sulle mail e lasciato le riunioni com\'erano',
+    text: 'Ore medie a settimana. La barra verde è il livello di partenza più l\'effetto misurato dall\'esperimento tra il quarto e il sesto mese. Fonte: Dillon, Jaffe, Immorlica e Stanton, novembre 2025, tabella 2.',
+  },
+}[lang];
 
 /** Hours a week before the trial, and the same figure plus the measured effect of having access to Copilot. */
 const groups = [
-  { name: 'Email', before: 11.65, after: 10.28, note: '−1.4 hours', on: true },
-  { name: 'Video meetings', before: 5.22, after: 5.32, note: 'no clear change' },
-  { name: 'Writing in Word', before: 1.63, after: 1.77, note: 'no clear change' },
-];
+  { before: 11.65, after: 10.28, on: true },
+  { before: 5.22, after: 5.32 },
+  { before: 1.63, after: 1.77 },
+].map((g, i) => ({ ...g, name: t.names[i], note: t.notes[i] }));
 const font = "font-family=\"Inter, 'Inter Variable', system-ui, sans-serif\"";
 const scale = 36; // units per hour
 const body = groups
   .map((g, i) => {
     const y = 44 + i * 148;
-    const value = (v: number) => v.toFixed(1);
+    const value = (v: number) => (lang === 'it' ? v.toFixed(1).replace('.', ',') : v.toFixed(1));
     return (
       `<text x="30" y="${y}" font-size="25" font-weight="600" fill="#FAFAF8">${g.name}</text>` +
       `<text x="610" y="${y}" font-size="22" text-anchor="end" fill="${g.on ? '#CBE8D4' : '#AAB0AA'}">${g.note}</text>` +
@@ -24,13 +47,13 @@ const body = groups
   })
   .join('');
 const legend =
-  `<rect x="30" y="468" width="20" height="20" fill="#8B908A"/><text x="60" y="486" font-size="22" fill="#FAFAF8">before</text>` +
-  `<rect x="170" y="468" width="20" height="20" fill="#86C79B"/><text x="200" y="486" font-size="22" fill="#FAFAF8">with access to the assistant</text>`;
-const svg = `<svg viewBox="0 -16 640 532" role="img" aria-label="Hours per week per worker. Email: 11.7 before, 10.3 with access to the assistant, a drop of 1.4 hours. Video meetings: 5.2 before and 5.3 with the assistant, no clear change. Writing in Word: 1.6 before and 1.8 with the assistant, no clear change." ${font}>${body}${legend}</svg>`;
+  `<rect x="30" y="468" width="20" height="20" fill="#8B908A"/><text x="60" y="486" font-size="22" fill="#FAFAF8">${t.before}</text>` +
+  `<rect x="170" y="468" width="20" height="20" fill="#86C79B"/><text x="200" y="486" font-size="22" fill="#FAFAF8">${t.after}</text>`;
+const svg = `<svg viewBox="0 -16 640 532" role="img" aria-label="${t.aria}" ${font}>${body}${legend}</svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="The assistant cut email time and left meeting time where it was"
-  text="Average hours a week. The green bar is the starting level plus the effect the trial measured in months four to six. Source: Dillon, Jaffe, Immorlica and Stanton, November 2025, Table 2."
+  title={t.title}
+  text={t.text}
 />

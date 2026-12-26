@@ -1,10 +1,32 @@
 ---
 import Frame from '../shared/Frame.astro';
-const svg = `<svg viewBox="0 0 407 290" role="img" aria-label="Businesses in the Italian Business Register at the end of 2025 by legal form. Limited companies, which file their accounts: 33.7 percent. Sole proprietorships, 49.7 percent, and partnerships, 13.7 percent, generally do not. Other forms: 2.9 percent." font-family="Inter, 'Inter Variable', system-ui, sans-serif"><rect x="20.0" y="30" width="122.2" height="50" fill="#86C79B"/><rect x="143.7" y="30" width="180.9" height="50" fill="#7C827D"/><rect x="326.1" y="30" width="48.8" height="50" fill="#59605B"/><rect x="376.4" y="30" width="9.1" height="50" fill="#363D38"/><text x="81.9" y="61.0" font-size="17" fill="#0E100F" text-anchor="middle" font-weight="600">33.7%</text><rect x="20" y="107" width="13" height="13" fill="#86C79B" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="118.0" font-size="14" fill="#CBE8D4" text-anchor="start" font-weight="600">Limited companies</text><text x="387.0" y="118.0" font-size="14" fill="#CBE8D4" text-anchor="end" font-weight="600">33.7%</text><text x="42.0" y="136.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">file accounts</text><rect x="20" y="153" width="13" height="13" fill="#7C827D" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="164.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">Sole proprietorships</text><text x="387.0" y="164.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">49.7%</text><text x="42.0" y="182.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">no deposited accounts</text><rect x="20" y="199" width="13" height="13" fill="#59605B" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="210.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">Partnerships</text><text x="387.0" y="210.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">13.7%</text><text x="42.0" y="228.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">only in special cases</text><rect x="20" y="245" width="13" height="13" fill="#363D38" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="256.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">Other forms</text><text x="387.0" y="256.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">2.9%</text><text x="42.0" y="274.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">cooperatives file, others vary</text></svg>`;
+import { langOf } from '@/lib/i18n';
+const t = {
+  en: {
+    aria: 'Businesses in the Italian Business Register at the end of 2025 by legal form. Limited companies, which file their accounts: 33.7 percent. Sole proprietorships, 49.7 percent, and partnerships, 13.7 percent, generally do not. Other forms: 2.9 percent.',
+    limited: 'Limited companies', limitedNote: 'file accounts',
+    sole: 'Sole proprietorships', soleNote: 'no deposited accounts',
+    partners: 'Partnerships', partnersNote: 'only in special cases',
+    other: 'Other forms', otherNote: 'cooperatives file, others vary',
+    title: 'One Italian business in three has to publish its accounts',
+    text: 'The 5.8 million businesses in the Business Register at the end of 2025, by legal form. Source: Unioncamere-InfoCamere, Movimprese 2025, my percentages; Florence Chamber of Commerce for who has to file.',
+  },
+  it: {
+    aria: 'Imprese del Registro Imprese italiano a fine 2025 per forma giuridica. Società di capitali, che depositano il bilancio: 33,7 per cento. Ditte individuali, 49,7 per cento, e società di persone, 13,7 per cento, in genere non lo depositano. Altre forme: 2,9 per cento.',
+    limited: 'Società di capitali', limitedNote: 'depositano il bilancio',
+    sole: 'Ditte individuali', soleNote: 'nessun bilancio depositato',
+    partners: 'Società di persone', partnersNote: 'solo in casi particolari',
+    other: 'Altre forme', otherNote: 'le cooperative sì, per le altre dipende',
+    title: "Un'impresa italiana su tre deve pubblicare il bilancio",
+    text: 'I 5,8 milioni di imprese del Registro Imprese a fine 2025, per forma giuridica. Fonte: Unioncamere-InfoCamere, Movimprese 2025, percentuali calcolate da me; Camera di commercio di Firenze per chi deve depositare.',
+  },
+}[langOf(Astro.url)];
+const pct = (n: string) => `${langOf(Astro.url) === 'it' ? n.replace('.', ',') : n}%`;
+const svg = `<svg viewBox="0 0 407 290" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><rect x="20.0" y="30" width="122.2" height="50" fill="#86C79B"/><rect x="143.7" y="30" width="180.9" height="50" fill="#7C827D"/><rect x="326.1" y="30" width="48.8" height="50" fill="#59605B"/><rect x="376.4" y="30" width="9.1" height="50" fill="#363D38"/><text x="81.9" y="61.0" font-size="17" fill="#0E100F" text-anchor="middle" font-weight="600">${pct('33.7')}</text><rect x="20" y="107" width="13" height="13" fill="#86C79B" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="118.0" font-size="14" fill="#CBE8D4" text-anchor="start" font-weight="600">${t.limited}</text><text x="387.0" y="118.0" font-size="14" fill="#CBE8D4" text-anchor="end" font-weight="600">${pct('33.7')}</text><text x="42.0" y="136.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.limitedNote}</text><rect x="20" y="153" width="13" height="13" fill="#7C827D" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="164.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.sole}</text><text x="387.0" y="164.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">${pct('49.7')}</text><text x="42.0" y="182.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.soleNote}</text><rect x="20" y="199" width="13" height="13" fill="#59605B" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="210.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.partners}</text><text x="387.0" y="210.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">${pct('13.7')}</text><text x="42.0" y="228.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.partnersNote}</text><rect x="20" y="245" width="13" height="13" fill="#363D38" stroke="#AAB0AA" stroke-opacity=".4"/><text x="42.0" y="256.0" font-size="14" fill="#FAFAF8" text-anchor="start" font-weight="400">${t.other}</text><text x="387.0" y="256.0" font-size="14" fill="#FAFAF8" text-anchor="end" font-weight="600">${pct('2.9')}</text><text x="42.0" y="274.0" font-size="13" fill="#AAB0AA" text-anchor="start" font-weight="400">${t.otherNote}</text></svg>`;
 ---
 
 <Frame
   svg={svg}
-  title="One Italian business in three has to publish its accounts"
-  text="The 5.8 million businesses in the Business Register at the end of 2025, by legal form. Source: Unioncamere-InfoCamere, Movimprese 2025, my percentages; Florence Chamber of Commerce for who has to file."
+  title={t.title}
+  text={t.text}
 />

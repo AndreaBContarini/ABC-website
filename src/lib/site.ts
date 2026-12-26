@@ -58,4 +58,13 @@ export const SECTIONS: Record<
   },
 };
 
+/** The section that also exists in Italian. */
+export const ENTERPRISE_IT = {
+  title: 'AI in azienda',
+  seoTitle: 'AI in azienda: articoli per chi la guida',
+  blurb: 'Articoli per chi guida un’azienda: cosa cambia con l’AI nei conti, nelle persone e nelle decisioni, con le fonti.',
+  description:
+    'Gli articoli di Andrea Belli Contarini sull’AI in azienda: ritorni, fiducia, uso, soldi persi e decisioni che restano a chi guida, ciascuno con le fonti.',
+} as const;
+
 export const absolute = (path: string) => new URL(path, SITE.url).href;

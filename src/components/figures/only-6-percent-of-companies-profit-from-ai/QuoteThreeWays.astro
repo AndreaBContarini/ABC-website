@@ -7,47 +7,123 @@
  * The minutes are a made-up example and the page says so. Without JavaScript all three cases
  * are shown, one under the other.
  */
+import { langOf } from '@/lib/i18n';
+
 type Passo = { nome: string; minuti: number; attesa?: boolean; nota?: string };
 type Caso = { id: string; etichetta: string; frase: string; passi: Passo[] };
+
+const lang = langOf(Astro.url);
+const t = {
+  en: {
+    today: 'Today',
+    oneStep: 'AI on one step',
+    redesigned: 'Redesigned',
+    todayLine: 'The actual work takes two and a half hours, but the quote goes out after more than three days.',
+    oneStepLine: 'Writing is nine times faster, yet the customer gets the quote only 40 minutes earlier.',
+    redesignedLine: 'The quote goes out in half a day. Of the 23 hours saved, 21 come from the two waits the company decided to shorten.',
+    find: 'Find the last quote sent to this customer',
+    price: 'Find the right price list and the agreed discounts',
+    delivery: 'Production replies with a delivery date',
+    write: 'Write the quote',
+    sign: "Manager's signature",
+    send: 'Check and send',
+    drafted: 'AI drafts it',
+    found: 'AI finds it, a person checks',
+    collected: 'AI collects them and notes where they come from',
+    asked: 'asked only if the shared schedule is not enough',
+    threshold: 'needed only above a threshold set in advance',
+    person: 'stays with a person',
+    heading: 'The same customer quote, three ways',
+    sub: 'A made-up example to show how it works. Office hours, eight to a working day.',
+    choose: 'Choose a case',
+    total: 'from request to sending',
+    ofWork: 'of work',
+    ofWaiting: 'of waiting',
+    work: 'work',
+    waiting: 'waiting',
+    tryIt: 'Try it with one of your own jobs',
+    totalLabel: 'How long the whole job takes, waiting included',
+    totalValue: '26.5 hours',
+    stepLabel: 'How long the step where you put AI takes',
+    resultBefore: 'If AI did that step in zero seconds, the whole job would get ',
+    resultValue: '2.8%',
+    resultAfter: ' shorter, and that is the most you can gain.',
+  },
+  it: {
+    today: 'Oggi',
+    oneStep: 'AI su un pezzo',
+    redesigned: 'Lavoro rifatto',
+    todayLine: 'Il lavoro vero dura due ore e mezza, ma l’offerta parte dopo più di tre giornate.',
+    oneStepLine: 'Scrivere è nove volte più veloce, però il cliente riceve l’offerta solo 40 minuti prima.',
+    redesignedLine: 'L’offerta esce in mezza giornata. Delle 23 ore in meno, 21 vengono dalle due attese che l’azienda ha deciso di accorciare.',
+    find: 'Trovare l’ultima offerta a quel cliente',
+    price: 'Trovare listino giusto e sconti concordati',
+    delivery: 'Risposta della produzione sulla consegna',
+    write: 'Scrivere l’offerta',
+    sign: 'Firma del responsabile',
+    send: 'Controllo e invio',
+    drafted: 'la prepara l’AI',
+    found: 'la trova l’AI, la persona controlla',
+    collected: 'li raccoglie l’AI e scrive da dove vengono',
+    asked: 'si chiede solo se il piano condiviso non basta',
+    threshold: 'serve solo sopra una soglia decisa prima',
+    person: 'resta alla persona',
+    heading: 'La stessa offerta a un cliente, in tre modi',
+    sub: 'Esempio inventato per mostrare il meccanismo. Ore di ufficio, otto al giorno.',
+    choose: 'Scegli il caso',
+    total: 'dalla richiesta all’invio',
+    ofWork: 'di lavoro',
+    ofWaiting: 'di attesa',
+    work: 'lavoro',
+    waiting: 'attesa',
+    tryIt: 'Prova con un tuo lavoro',
+    totalLabel: 'Quanto dura tutto, attese comprese',
+    totalValue: '26,5 ore',
+    stepLabel: 'Quanto dura il pezzo dove metti l’AI',
+    resultBefore: 'Se l’AI facesse quel pezzo in zero secondi, il lavoro intero si accorcerebbe del ',
+    resultValue: '2,8%',
+    resultAfter: ', e più di così non si può.',
+  },
+}[lang];
 
 const casi: Caso[] = [
   {
     id: 'today',
-    etichetta: 'Today',
-    frase: 'The actual work takes two and a half hours, but the quote goes out after more than three days.',
+    etichetta: t.today,
+    frase: t.todayLine,
     passi: [
-      { nome: 'Find the last quote sent to this customer', minuti: 40 },
-      { nome: 'Find the right price list and the agreed discounts', minuti: 50 },
-      { nome: 'Production replies with a delivery date', minuti: 960, attesa: true },
-      { nome: 'Write the quote', minuti: 45 },
-      { nome: "Manager's signature", minuti: 480, attesa: true },
-      { nome: 'Check and send', minuti: 15 },
+      { nome: t.find, minuti: 40 },
+      { nome: t.price, minuti: 50 },
+      { nome: t.delivery, minuti: 960, attesa: true },
+      { nome: t.write, minuti: 45 },
+      { nome: t.sign, minuti: 480, attesa: true },
+      { nome: t.send, minuti: 15 },
     ],
   },
   {
     id: 'one-step',
-    etichetta: 'AI on one step',
-    frase: 'Writing is nine times faster, yet the customer gets the quote only 40 minutes earlier.',
+    etichetta: t.oneStep,
+    frase: t.oneStepLine,
     passi: [
-      { nome: 'Find the last quote sent to this customer', minuti: 40 },
-      { nome: 'Find the right price list and the agreed discounts', minuti: 50 },
-      { nome: 'Production replies with a delivery date', minuti: 960, attesa: true },
-      { nome: 'Write the quote', minuti: 5, nota: 'AI drafts it' },
-      { nome: "Manager's signature", minuti: 480, attesa: true },
-      { nome: 'Check and send', minuti: 15 },
+      { nome: t.find, minuti: 40 },
+      { nome: t.price, minuti: 50 },
+      { nome: t.delivery, minuti: 960, attesa: true },
+      { nome: t.write, minuti: 5, nota: t.drafted },
+      { nome: t.sign, minuti: 480, attesa: true },
+      { nome: t.send, minuti: 15 },
     ],
   },
   {
     id: 'redesigned',
-    etichetta: 'Redesigned',
-    frase: 'The quote goes out in half a day. Of the 23 hours saved, 21 come from the two waits the company decided to shorten.',
+    etichetta: t.redesigned,
+    frase: t.redesignedLine,
     passi: [
-      { nome: 'Find the last quote sent to this customer', minuti: 5, nota: 'AI finds it, a person checks' },
-      { nome: 'Find the right price list and the agreed discounts', minuti: 5, nota: 'AI collects them and notes where they come from' },
-      { nome: 'Production replies with a delivery date', minuti: 120, attesa: true, nota: 'asked only if the shared schedule is not enough' },
-      { nome: 'Write the quote', minuti: 5, nota: 'AI drafts it' },
-      { nome: "Manager's signature", minuti: 60, attesa: true, nota: 'needed only above a threshold set in advance' },
-      { nome: 'Check and send', minuti: 15, nota: 'stays with a person' },
+      { nome: t.find, minuti: 5, nota: t.found },
+      { nome: t.price, minuti: 5, nota: t.collected },
+      { nome: t.delivery, minuti: 120, attesa: true, nota: t.asked },
+      { nome: t.write, minuti: 5, nota: t.drafted },
+      { nome: t.sign, minuti: 60, attesa: true, nota: t.threshold },
+      { nome: t.send, minuti: 15, nota: t.person },
     ],
   },
 ];
@@ -58,6 +134,7 @@ const durata = (m: number) => {
   const h = Math.floor(m / 60);
   const r = m % 60;
   if (!h) return `${r} min`;
+  if (lang === 'it') return r ? `${h} h ${r}` : `${h} h`;
   return r ? `${h}h ${r}m` : `${h}h`;
 };
 const uid = 'quote-three-ways';
@@ -67,10 +144,10 @@ const larghezza = (m: number) => `${((m / totaleOggi) * 100).toFixed(3)}%`;
 
 <figure class="fig pol not-prose" data-pol>
   <figcaption class="pol-testa">
-    <p class="pol-titolo">The same customer quote, three ways</p>
-    <p class="pol-sotto">A made-up example to show how it works. Office hours, eight to a working day.</p>
+    <p class="pol-titolo">{t.heading}</p>
+    <p class="pol-sotto">{t.sub}</p>
   </figcaption>
-  <div class="pol-schede" role="group" aria-label="Choose a case">
+  <div class="pol-schede" role="group" aria-label={t.choose}>
     {casi.map((c, i) => (
       <button type="button" id={`${uid}-tab-${c.id}`} aria-controls={`${uid}-${c.id}`} data-caso={c.id} aria-pressed={i === 0 ? 'true' : 'false'}>{c.etichetta}</button>
     ))}
@@ -79,18 +156,18 @@ const larghezza = (m: number) => `${((m / totaleOggi) * 100).toFixed(3)}%`;
     <div class="pol-caso" id={`${uid}-${c.id}`} data-pannello={c.id}>
       <p class="pol-nome">{c.etichetta}</p>
       <div class="pol-numeri">
-        <div><span class="pol-num pol-forte">{durata(somma(c.passi))}</span><span class="pol-did">from request to sending</span></div>
-        <div><span class="pol-num">{durata(somma(c.passi, false))}</span><span class="pol-did">of work</span></div>
-        <div><span class="pol-num">{durata(somma(c.passi, true))}</span><span class="pol-did">of waiting</span></div>
+        <div><span class="pol-num pol-forte">{durata(somma(c.passi))}</span><span class="pol-did">{t.total}</span></div>
+        <div><span class="pol-num">{durata(somma(c.passi, false))}</span><span class="pol-did">{t.ofWork}</span></div>
+        <div><span class="pol-num">{durata(somma(c.passi, true))}</span><span class="pol-did">{t.ofWaiting}</span></div>
       </div>
       <div class="pol-barra" aria-hidden="true">
         {c.passi.map((p) => <span class:list={['pol-seg', p.attesa && 'pol-attesa']} style={`width:${larghezza(p.minuti)}`}></span>)}
       </div>
-      <p class="pol-legenda" aria-hidden="true"><span class="pol-k"></span>work<span class="pol-k pol-attesa"></span>waiting</p>
+      <p class="pol-legenda" aria-hidden="true"><span class="pol-k"></span>{t.work}<span class="pol-k pol-attesa"></span>{t.waiting}</p>
       <ol class="pol-passi">
         {c.passi.map((p) => (
           <li class:list={[p.nota && 'pol-cambia']}>
-            <span class="pol-passo">{p.nome}{p.attesa && <em> (waiting)</em>}{p.nota && <small>{p.nota}</small>}</span>
+            <span class="pol-passo">{p.nome}{p.attesa && <em> ({t.waiting})</em>}{p.nota && <small>{p.nota}</small>}</span>
             <span class="pol-min">{durata(p.minuti)}</span>
           </li>
         ))}
@@ -99,16 +176,16 @@ const larghezza = (m: number) => `${((m / totaleOggi) * 100).toFixed(3)}%`;
     </div>
   ))}
   <div class="pol-prova" data-prova hidden>
-    <p class="pol-titolo">Try it with one of your own jobs</p>
+    <p class="pol-titolo">{t.tryIt}</p>
     <label for={`${uid}-total`}>
-      <span>How long the whole job takes, waiting included</span><output data-out-tot>26.5 hours</output>
+      <span>{t.totalLabel}</span><output data-out-tot>{t.totalValue}</output>
       <input id={`${uid}-total`} type="range" min="1" max="80" step="0.5" value="26.5" data-tot />
     </label>
     <label for={`${uid}-step`}>
-      <span>How long the step where you put AI takes</span><output data-out-pezzo>45 min</output>
+      <span>{t.stepLabel}</span><output data-out-pezzo>45 min</output>
       <input id={`${uid}-step`} type="range" min="5" max="480" step="5" value="45" data-pezzo />
     </label>
-    <p class="pol-esito" aria-live="polite">If AI did that step in zero seconds, the whole job would get <strong data-esito>2.8%</strong> shorter, and that is the most you can gain.</p>
+    <p class="pol-esito" aria-live="polite">{t.resultBefore}<strong data-esito>{t.resultValue}</strong>{t.resultAfter}</p>
   </div>
 </figure>
 
@@ -168,7 +245,8 @@ const larghezza = (m: number) => `${((m / totaleOggi) * 100).toFixed(3)}%`;
 </style>
 
 <script>
-  const numero = (n: number, cifre = 1) => n.toLocaleString('en-US', { maximumFractionDigits: cifre });
+  const it = document.documentElement.lang === 'it';
+  const numero = (n: number, cifre = 1) => n.toLocaleString(it ? 'it-IT' : 'en-US', { maximumFractionDigits: cifre });
 
   document.querySelectorAll<HTMLElement>('[data-pol]').forEach((radice) => {
     const bottoni = radice.querySelectorAll<HTMLButtonElement>('[data-caso]');
@@ -194,8 +272,10 @@ const larghezza = (m: number) => `${((m / totaleOggi) * 100).toFixed(3)}%`;
       if (Number(pezzo.value) > minutiTotali) pezzo.value = String(minutiTotali);
       const minuti = Number(pezzo.value);
       const ore = Number(tot.value);
-      outTot.textContent = ore === 1 ? '1 hour' : `${numero(ore)} hours`;
-      outPezzo.textContent = minuti < 60 ? `${minuti} min` : `${Math.floor(minuti / 60)}h${minuti % 60 ? ` ${minuti % 60}m` : ''}`;
+      outTot.textContent = ore === 1 ? (it ? '1 ora' : '1 hour') : `${numero(ore)} ${it ? 'ore' : 'hours'}`;
+      const h = Math.floor(minuti / 60);
+      const r = minuti % 60;
+      outPezzo.textContent = !h ? `${r} min` : it ? `${h} h${r ? ` ${r} min` : ''}` : `${h}h${r ? ` ${r}m` : ''}`;
       esito.textContent = `${numero((minuti / minutiTotali) * 100)}%`;
     };
     tot.addEventListener('input', calcola);
