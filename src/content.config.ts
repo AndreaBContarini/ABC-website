@@ -21,7 +21,7 @@ const projects = defineCollection({
         summary: z.string(),
         date: day,
         updated: day.optional(),
-        section: z.enum(['research', 'automation']),
+        section: z.enum(['enterprise', 'research', 'automation']),
         tags: z.array(z.string()).min(1),
         cover: image().optional(),
         coverAlt: z.string().optional(),

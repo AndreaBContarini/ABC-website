@@ -23,18 +23,27 @@ export const MARTES = {
   blog: 'https://www.martes-ai.com/blog/',
 } as const;
 
-export type SectionId = 'research' | 'automation';
+export type SectionId = 'enterprise' | 'research' | 'automation';
 
 export const SECTIONS: Record<
   SectionId,
   { id: SectionId; path: string; title: string; seoTitle: string; blurb: string; description: string }
 > = {
+  enterprise: {
+    id: 'enterprise',
+    path: '/enterprise-ai/',
+    title: 'Enterprise AI',
+    seoTitle: 'Enterprise AI: Articles for Leaders',
+    blurb: 'Articles for people who run a company: what AI changes in money, people and decisions, with the sources.',
+    description:
+      'Articles by Andrea Belli Contarini on AI in companies: returns, trust, adoption, lost revenue and the decisions leaders keep, each with its sources.',
+  },
   research: {
     id: 'research',
     path: '/research-projects/',
     title: 'Research & AI Projects',
     seoTitle: 'Research & AI Projects',
-    blurb: 'Machine learning, computer vision, computational physics and essays on AI, with code and results.',
+    blurb: 'Machine learning, computer vision, and computational physics, with code and results.',
     description:
       'Research and AI projects by Andrea Belli Contarini: RAG and ReAct agents, computer vision, medical imaging, particle physics and molecular dynamics.',
   },

@@ -14,7 +14,7 @@ const pages = files
   .filter((file) => file.endsWith('.html') && !file.startsWith('google'))
   .map((file) => ({ file, path: `/${file.replace(/index\.html$/, '')}`, $: load(read(file)) }));
 const indexed = pages.filter((page) => page.file !== '404.html');
-const articles = indexed.filter((page) => /^\/(research|automation)-projects\/.+\/$/.test(page.path));
+const articles = indexed.filter((page) => /^\/(research-projects|automation-projects|enterprise-ai)\/.+\/$/.test(page.path));
 const redirects = read('_redirects').trim().split('\n').map((line) => line.split(' '));
 
 /** Addresses that were online before the redesign. */
@@ -26,6 +26,15 @@ const PUBLISHED = [
   '/research-projects/lennard-jones-molecular-dynamics/', '/automation-projects/santa-lucia-eye-clinic/',
   '/automation-projects/whatsapp-agent-travel-agency/', '/automation-projects/scientific-newsletter-agent/',
   '/automation-projects/kerby-email-agent-kerberos-energy/', '/automation-projects/whatsapp-reporting-buildup-fm/',
+  '/research-projects/only-6-percent-of-companies-profit-from-ai/',
+  '/research-projects/if-ai-does-junior-work-where-will-seniors-come-from/',
+  '/research-projects/how-much-can-you-trust-ai-at-work/',
+  '/research-projects/how-much-money-is-lost-between-contract-and-invoice/',
+  '/research-projects/why-employees-dont-use-the-ai-you-bought/',
+  '/research-projects/can-ai-keep-track-of-company-projects/',
+  '/research-projects/decisions-a-ceo-cannot-delegate-to-ai/',
+  '/research-projects/what-can-ai-find-out-about-a-company/',
+  '/research-projects/is-your-ai-project-creating-value/',
   '/content/research-projects', '/content/automation-projects',
   '/assets/CV_Andrea_Belli_Contarini.pdf', '/assets/Resume_ABC.pdf',
   '/robots.txt', '/sitemap.xml', '/sitemap-ai.xml', '/google353b1272ab0bf3dd.html',
@@ -148,7 +157,7 @@ test('sitemaps, feed and files for language models list every article', () => {
 test('the blog menu leads to both blogs', () => {
   const { $ } = pages.find((page) => page.path === '/');
   const links = $('#blog-menu a').map((_, element) => $(element).attr('href')).get();
-  assert.deepEqual(links, ['https://www.martes-ai.com/blog/', '/blog/', '/research-projects/', '/automation-projects/']);
+  assert.deepEqual(links, ['https://www.martes-ai.com/blog/', '/blog/', '/enterprise-ai/', '/research-projects/', '/automation-projects/']);
 });
 
 test('answers stay closed until the question is opened', () => {

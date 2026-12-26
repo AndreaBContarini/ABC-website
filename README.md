@@ -20,7 +20,8 @@ It is a static site made with [Astro](https://astro.build), served by a Cloudfla
 |---|---|---|
 | Home | `/` | Who I am, what I work on, case studies, contacts |
 | Personal blog | `/blog/` | All the articles, with a filter by section |
-| Research & AI Projects | `/research-projects/` | AI agents, RAG, computer vision, physics, essays |
+| Enterprise AI | `/enterprise-ai/` | What AI changes in a company: money, people, decisions |
+| Research & AI Projects | `/research-projects/` | AI agents, RAG, computer vision, physics |
 | AI Automation Solutions | `/automation-projects/` | Automations built for companies |
 | CV | `/cv/` | Experience and education, with the PDF |
 | Search | `/search/` | Search across all the articles |
@@ -66,7 +67,7 @@ npm run dev        # http://localhost:4321
 
 1. Create `src/content/projects/<slug>.mdx`. The file name becomes the URL and must not change after publishing.
 2. Fill in the front matter. The fields are described in `src/content.config.ts`, and the build stops if one is missing or too long.
-3. Set `section` to `research` or `automation`. It decides the section and the URL.
+3. Set `section` to `enterprise`, `research` or `automation`. It decides the section and the URL.
 4. Optional: draw a cover in `src/lib/covers.ts`, and use the ready-made figures in `src/components/figures/`.
 5. Run `npm run deploy`.
 

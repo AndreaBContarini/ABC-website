@@ -9,7 +9,7 @@ interface Props {
   section: SectionId;
 }
 const section = SECTIONS[Astro.props.section];
-const other = Object.values(SECTIONS).find((candidate) => candidate.id !== section.id)!;
+const others = Object.values(SECTIONS).filter((candidate) => candidate.id !== section.id);
 const articles = await allArticles(section.id);
 ---
 <Base
@@ -34,7 +34,7 @@ const articles = await allArticles(section.id);
   <section class="section section--tint" aria-label="Articles">
     <div class="container">
       <div class="card-grid">{articles.map((article) => <ArticleCard article={article} heading="h2" />)}</div>
-      <p class="other"><a class="btn btn--line" href={other.path}>See also: {other.title}</a></p>
+      <p class="others">{others.map((other) => <a class="btn btn--line" href={other.path}>See also: {other.title}</a>)}</p>
     </div>
   </section>
 </Base>
@@ -51,8 +51,11 @@ const articles = await allArticles(section.id);
   .section {
     padding-top: clamp(2.5rem, 5vw, 4rem);
   }
-  .other {
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
     margin-top: 3rem;
-    text-align: center;
   }
 </style>
