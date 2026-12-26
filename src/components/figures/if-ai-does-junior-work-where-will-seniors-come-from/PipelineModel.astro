@@ -1,0 +1,109 @@
+---
+/**
+ * A small arithmetic model with three sliders: what cutting junior hiring does to the number of
+ * seniors, years later. The starting case is drawn on the server, so it also works without JavaScript.
+ */
+import { HORIZON, path, run, sentence } from './pipeline';
+const start = { cut: 0.5, growth: 8, years: 8 };
+const first = run(start.cut, start.growth, start.years);
+const at = (year: number) => `${(year / HORIZON) * 100}%`;
+---
+
+<figure class="pm" data-pipeline>
+  <figcaption class="pm-head">
+    <p class="pm-title">What happens to seniors when a company cuts junior hiring</p>
+    <p class="pm-sub">Arithmetic with made-up numbers. 100 is the number of seniors before the cut, and one in twenty leaves every year.</p>
+  </figcaption>
+  <div class="pm-body">
+    <div class="pm-chart" role="img" aria-label="Line chart of the number of seniors over 26 years. The sentence below the chart describes it.">
+      <div class="pm-plot">
+        <span class="pm-y" style="top:9.1%">100</span>
+        <span class="pm-y" style="top:54.5%">50</span>
+        <span class="pm-y" style="top:100%">0</span>
+        <div class="pm-band" data-band style={`width:${at(start.years)}`}><span>← hiring cut</span></div>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 9.09H100M0 54.55H100M0 100H100" class="pm-grid" />
+          <path d={path(first.points)} class="pm-line" data-line />
+        </svg>
+        <span class="pm-dot" data-dot style={`left:${at(first.lowYear)};top:${100 - (first.low / 110) * 100}%`}><b data-low>{first.low}</b></span>
+      </div>
+      <div class="pm-x" aria-hidden="true">
+        {[0, 5, 10, 15, 20, 25].map((y) => <span style={`left:${at(y)}`}>{y === 0 ? 'today' : y === 25 ? 'year 25' : y}</span>)}
+      </div>
+    </div>
+    <p class="pm-out" aria-live="polite" data-out>{sentence(start.cut, start.growth, start.years)}</p>
+  </div>
+  <div class="pm-controls" data-controls hidden>
+    <label for="pm-cut"><span>Cut in junior hiring</span><output for="pm-cut" data-o-cut>50%</output>
+      <input id="pm-cut" type="range" min="0" max="100" step="10" value="50" data-cut /></label>
+    <label for="pm-years"><span>Length of the cut</span><output for="pm-years" data-o-years>8 years</output>
+      <input id="pm-years" type="range" min="1" max="15" step="1" value="8" data-years /></label>
+    <label for="pm-growth"><span>Time to senior</span><output for="pm-growth" data-o-growth>8 years</output>
+      <input id="pm-growth" type="range" min="2" max="10" step="1" value="8" data-growth /></label>
+  </div>
+</figure>
+
+<style>
+  .pm { margin: 2.25rem 0; padding: 0; overflow: hidden; text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif; color: #fafaf8;
+    border: 1px solid rgb(250 250 248 / 0.1); border-radius: var(--radius-card, 0);
+    background: radial-gradient(90% 70% at 50% 108%, rgb(20 83 45 / 0.75), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .pm p { margin: 0; }
+  .pm-head { padding: 1rem 1.5rem; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .pm .pm-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.3; color: #fafaf8; }
+  .pm .pm-sub { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .pm-body { padding: 1.25rem 1.5rem 1.2rem; }
+  .pm-chart { padding-left: 2.2rem; }
+  .pm-plot { position: relative; height: 10.5rem; }
+  .pm-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+  .pm-plot path { fill: none; vector-effect: non-scaling-stroke; }
+  .pm-grid { stroke: rgb(250 250 248 / 0.13); stroke-width: 1; }
+  .pm-line { stroke: #86c79b; stroke-width: 2.5; stroke-linejoin: round; }
+  .pm-band { position: absolute; top: 0; bottom: 0; left: 0; background: rgb(250 250 248 / 0.07); border-right: 1px dashed rgb(250 250 248 / 0.35); }
+  .pm-band span { position: absolute; left: calc(100% + 0.5rem); bottom: 0.35rem; white-space: nowrap; font-size: 0.78rem; line-height: 1.3; color: #aab0aa; }
+  .pm-dot[hidden], .pm-dot:empty { display: none; }
+  .pm-dot:not([hidden]) { position: absolute; width: 0.7rem; height: 0.7rem; margin: -0.35rem 0 0 -0.35rem; border-radius: 50%; background: #cbe8d4; box-shadow: 0 0 0 4px rgb(134 199 155 / 0.25); }
+  .pm-dot b { position: absolute; top: 0.95rem; left: 50%; transform: translateX(-50%); font-size: 1.05rem; font-weight: 600; line-height: 1; color: #cbe8d4; }
+  .pm-y { position: absolute; left: -2.2rem; width: 1.7rem; margin-top: -0.6rem; text-align: right; font-size: 0.78rem; line-height: 1.2rem; color: #aab0aa; }
+  .pm-x { position: relative; height: 1.6rem; }
+  .pm-x span { position: absolute; top: 0.45rem; transform: translateX(-50%); white-space: nowrap; font-size: 0.78rem; line-height: 1.2; color: #aab0aa; }
+  .pm-x span:first-child { transform: none; }
+  .pm .pm-out { margin-top: 1rem; min-height: 4.8rem; font-size: 0.98rem; line-height: 1.6; color: #fafaf8; }
+  .pm-controls:not([hidden]) { display: grid; gap: 1rem 1.75rem; padding: 1.1rem 1.5rem 1.3rem; border-top: 1px solid rgb(250 250 248 / 0.1); }
+  .pm-controls label { display: grid; align-content: end; grid-template-columns: 1fr auto; gap: 0.35rem 0.75rem; font-size: 0.88rem; line-height: 1.4; color: #aab0aa; }
+  .pm-controls output { color: #fafaf8; font-variant-numeric: tabular-nums; }
+  .pm-controls input { grid-column: 1 / -1; width: 100%; height: 1.75rem; margin: 0; accent-color: #86c79b; cursor: pointer; }
+  .pm-controls input:focus-visible { outline: 2px solid #86c79b; outline-offset: 2px; }
+  @media (min-width: 640px) {
+    .pm-controls:not([hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pm .pm-out { min-height: 3.2rem; }
+  }
+</style>
+
+<script>
+  import { HORIZON, path, run, sentence } from './pipeline';
+  document.querySelectorAll<HTMLElement>('[data-pipeline]').forEach((root) => {
+    const el = <T extends Element>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const cut = el<HTMLInputElement>('cut');
+    const years = el<HTMLInputElement>('years');
+    const growth = el<HTMLInputElement>('growth');
+    const plural = (n: number) => (n === 1 ? '1 year' : `${n} years`);
+    const draw = () => {
+      const c = +cut.value / 100, y = +years.value, g = +growth.value;
+      const r = run(c, g, y);
+      el('o-cut').textContent = `${cut.value}%`;
+      el('o-years').textContent = plural(y);
+      el('o-growth').textContent = plural(g);
+      el('line').setAttribute('d', path(r.points));
+      el<HTMLElement>('band').style.width = `${(y / HORIZON) * 100}%`;
+      const dot = el<HTMLElement>('dot');
+      dot.hidden = c === 0;
+      dot.style.left = `${(r.lowYear / HORIZON) * 100}%`;
+      dot.style.top = `${100 - (Math.min(...r.points) / 110) * 100}%`;
+      el('low').textContent = String(r.low);
+      el('out').textContent = sentence(c, g, y);
+    };
+    [cut, years, growth].forEach((input) => input.addEventListener('input', draw));
+    el<HTMLElement>('controls').hidden = false;
+    draw();
+  });
+</script>

@@ -1,0 +1,77 @@
+---
+title: "A WhatsApp agent that brought old customers back to a travel agency"
+seoTitle: "WhatsApp AI agent for a travel agency"
+description: "A Bluvacanze travel agency wrote to 3,000 old contacts through a WhatsApp agent. 17% started a conversation, 7% bought. Best month: €82,271 in sales."
+summary: "A Bluvacanze agency near Milan had 3,000 old contacts sitting in an address book. A WhatsApp agent wrote to them, talked about trips and booked appointments for the sales team. 17% started a conversation and 7% bought: about €27,500 a month, and €82,271 in the best one."
+date: 2025-02-12
+updated: 2026-12-26
+section: automation
+tags: ["WhatsApp agent", "Sales", "Travel", "Lead generation"]
+facts:
+  - { label: "Client", value: "Bluvacanze Sesto San Giovanni" }
+  - { label: "Contacts", value: "3,000 former customers and leads" }
+  - { label: "Average", value: "About €27,500 in sales a month" }
+  - { label: "Best month", value: "€82,271, October 2024" }
+links:
+  - { label: "Case study on martes-ai.com", url: "https://www.martes-ai.com/en/case-studies/50-clienti-in-piu-al-mese-agenzia-di-viaggio-wetravel-group/" }
+video: { id: "RofZP_PwVgk", title: "The Bluvacanze case study, in Italian" }
+faq:
+  - q: "Can a WhatsApp agent sell trips?"
+    a: "In this project it did the first part of the sale: it wrote to the contacts, answered questions, suggested trips and booked an appointment. The agency's staff closed the sale."
+  - q: "Is it legal to message old customers on WhatsApp?"
+    a: "You need a valid legal basis under the GDPR, usually consent for marketing messages, and a simple way to stop them. WhatsApp also requires approved message templates to start a conversation. Check your contact list before you begin."
+  - q: "What reply rate can you expect from old contacts?"
+    a: "Here 17% of 3,000 contacts started a conversation. These people already knew the agency. A list of strangers would do much worse and would create legal problems."
+related: ["whatsapp-reporting-buildup-fm", "kerby-email-agent-kerberos-energy"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Bars from '@/components/figures/Bars.astro';
+
+## Three thousand names in an address book
+
+Every travel agency has a list like this: people who booked a trip three years ago, asked for a price and disappeared, or left a number at a fair. The Bluvacanze agency in Sesto San Giovanni had 3,000 of them. Calling them one at a time takes months that a small team does not have.
+
+## What the agent does
+
+The agency uploads the list. The agent writes to each person on WhatsApp, suggests a trip and answers the questions that come back.
+
+<Flow
+  title="From old contact to appointment"
+  steps={[
+    { label: 'List', detail: 'Uploaded by the agency' },
+    { label: 'First message', detail: 'A travel offer on WhatsApp' },
+    { label: 'Conversation', detail: 'Questions, preferences, doubts', accent: true },
+    { label: 'Appointment', detail: 'Booked in the diary of the sales team' },
+  ]}
+  note="Anyone can ask to stop receiving messages or to talk to a person."
+/>
+
+The first version followed a fixed script and could only handle common questions. In the second we connected a large language model, and the agent began to follow a real conversation, with requests such as five people, August, somewhere not too hot and no flights.
+
+The agent stops at the appointment. Choosing the trip and taking the payment stay with people who know the destinations.
+
+## The numbers
+
+<Bars
+  title="Out of 3,000 contacts"
+  max={20}
+  bars={[
+    { label: 'Started a conversation', value: 17, text: '17%' },
+    { label: 'Bought a trip', value: 7, text: '7%', accent: true },
+  ]}
+  note="The scale stops at 20%."
+/>
+
+On average the agent brought in about €27,500 of sales a month. The best month, October 2024, reached €82,271. These are sales, not profit, since an agency keeps only a commission on each trip.
+
+> Thanks to the AI Agent and integrated automations, we generated €82,271 in a single month. Our sales team receives appointments already booked in their calendar, ready to close with ease.
+>
+> Diego Vassalli, CEO of Bluvacanze Sesto San Giovanni
+
+## Why it worked
+
+The list was the asset. These people had already travelled with the agency or asked it for a price, so a message from it made sense to them. The agent added what the staff did not have, which was the time to talk to all of them.
+
+It would not work with a bought list. The people on it do not know you, the law does not allow it without their consent, and WhatsApp blocks the numbers that too many people report.
+
+Before you try something similar, look at your own contacts. Count how many bought or asked for something in the last three years, and how many agreed to be contacted. If the second number is small, start by asking for permission.

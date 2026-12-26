@@ -1,0 +1,68 @@
+---
+/** Horizontal bars on a common scale, with the value written next to each. */
+import Figure from './Figure.astro';
+
+interface Props {
+  title: string;
+  note?: string;
+  /** Value at the right end of the scale. */
+  max: number;
+  bars: { label: string; value: number; text: string; accent?: boolean }[];
+}
+const { title, note, max, bars } = Astro.props;
+---
+<Figure title={title} note={note}>
+  <dl>
+    {
+      bars.map((bar) => (
+        <div class:list={{ accent: bar.accent }}>
+          <dt>{bar.label}</dt>
+          <dd>
+            <span class="track">
+              <span class="bar" style={`width:${(bar.value / max) * 100}%`} />
+            </span>
+            <span class="value">{bar.text}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</Figure>
+
+<style>
+  dl {
+    display: grid;
+    gap: 1.1rem;
+  }
+  dt {
+    margin-bottom: 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.4;
+    color: var(--panel-text);
+  }
+  dd {
+    display: grid;
+    grid-template-columns: 1fr 4.5rem;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .track {
+    height: 14px;
+    background: var(--panel-2);
+    border-radius: 2px;
+  }
+  .bar {
+    display: block;
+    height: 100%;
+    background: #6d7a72;
+    border-radius: 2px;
+  }
+  .accent .bar {
+    background: var(--mint);
+  }
+  .value {
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--panel-text);
+  }
+</style>

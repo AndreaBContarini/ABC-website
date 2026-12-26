@@ -1,0 +1,27 @@
+---
+/** The two groups of the experiment, side by side. `mark` is the one line that differs. */
+type Group = { title: string; items: string[]; mark?: string };
+interface Props { groups: Group[] }
+const { groups } = Astro.props;
+---
+
+<div class="compare">
+  {groups.map((g) => (
+    <div>
+      <p class="compare-title">{g.title}</p>
+      <ul>
+        {g.items.map((i) => <li>{i}</li>)}
+        {g.mark && <li><strong>{g.mark}</strong></li>}
+      </ul>
+    </div>
+  ))}
+</div>
+
+<style>
+  .compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin: 2rem 0; font-family: Inter, 'Inter Variable', system-ui, sans-serif; }
+  .compare > div { margin: 0; padding: 1rem 1.25rem; border: 1px solid var(--border-2, rgb(14 16 15 / 0.15)); }
+  .compare .compare-title { margin: 0 0 0.6rem; font-weight: 600; font-size: 0.95rem; }
+  .compare ul { margin: 0; padding-left: 1.1rem; font-size: 0.92rem; line-height: 1.55; }
+  .compare li { margin: 0.35rem 0 0; }
+  @media (min-width: 640px) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

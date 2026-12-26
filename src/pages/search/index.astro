@@ -1,0 +1,196 @@
+---
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import { breadcrumbs, graph } from '@/lib/schema';
+import { SITE } from '@/lib/site';
+
+const suggestions = ['RAG', 'WhatsApp', 'medical imaging', 'YOLO', 'email agent', 'physics'];
+---
+<Base
+  title={`Search | ${SITE.name}`}
+  description="Search the articles, projects and case studies by Andrea Belli Contarini: AI agents, machine learning, computer vision, physics and automation."
+  schema={graph(breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Search', path: '/search/' }]))}
+>
+  <header class="panel page-head">
+    <div class="container">
+      <h1>Search</h1>
+      <form role="search" action="/search/">
+        <label class="sr-only" for="q">Search the articles</label>
+        <Icon name="search" size={20} />
+        <input id="q" name="q" type="search" placeholder="A topic, a tool, a client" autocomplete="off" />
+      </form>
+      <p class="hints">
+        Try {suggestions.map((word) => <button type="button" data-query={word}>{word}</button>)}
+      </p>
+    </div>
+  </header>
+  <section class="container results">
+    <p class="status" role="status"></p>
+    <ol></ol>
+    <noscript><p>Search needs JavaScript. You can browse <a href="/blog/">all the articles</a> instead.</p></noscript>
+  </section>
+</Base>
+
+<script>
+  import { search, type SearchEntry } from '@/lib/search';
+
+  const input = document.querySelector<HTMLInputElement>('#q')!;
+  const list = document.querySelector<HTMLOListElement>('.results ol')!;
+  const status = document.querySelector<HTMLElement>('.status')!;
+  let index: SearchEntry[] = [];
+
+  /** Page text is inserted as text, never as markup: the query comes from the address bar. */
+  function highlight(target: HTMLElement, text: string, words: string[]) {
+    const pattern = new RegExp(`(${words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'gi');
+    text.split(pattern).forEach((part, i) => {
+      if (i % 2 === 0) return target.append(part);
+      const mark = document.createElement('mark');
+      mark.textContent = part;
+      target.append(mark);
+    });
+  }
+
+  function render() {
+    const query = input.value.trim();
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+
+    const { words, hits } = search(index, query);
+    list.replaceChildren(
+      ...hits.map(({ entry, excerpt }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        const section = document.createElement('small');
+        const title = document.createElement('h2');
+        const text = document.createElement('p');
+        link.href = entry.path;
+        section.textContent = entry.section;
+        highlight(title, entry.title, words);
+        highlight(text, excerpt, words);
+        link.append(section, title, text);
+        item.append(link);
+        return item;
+      })
+    );
+    if (!query) status.textContent = '';
+    else if (hits.length === 0) status.textContent = `Nothing found for “${query}”. Try a shorter or more general word.`;
+    else status.textContent = `${hits.length} ${hits.length === 1 ? 'result' : 'results'} for “${query}”`;
+  }
+
+  document.querySelector('form')!.addEventListener('submit', (event) => event.preventDefault());
+  document.querySelectorAll<HTMLButtonElement>('[data-query]').forEach((button) =>
+    button.addEventListener('click', () => {
+      input.value = button.dataset.query!;
+      render();
+      input.focus();
+    })
+  );
+  input.addEventListener('input', render);
+
+  input.value = new URLSearchParams(location.search).get('q') ?? '';
+  try {
+    const response = await fetch('/search-index.json');
+    if (!response.ok) throw new Error(String(response.status));
+    index = await response.json();
+    render();
+  } catch {
+    status.textContent = 'The search index did not load. Reload the page to try again.';
+  }
+  if (matchMedia('(hover: hover)').matches) input.focus({ preventScroll: true });
+</script>
+
+<style>
+  form {
+    position: relative;
+    max-width: 680px;
+    margin-top: 2rem;
+  }
+  form :global(svg) {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--panel-text-2);
+    pointer-events: none;
+  }
+  input {
+    width: 100%;
+    height: 60px;
+    padding: 0 1.1rem 0 3.1rem;
+    font-size: 1.1rem;
+    color: var(--panel-text);
+    background: var(--panel-2);
+    border: 1px solid rgba(237, 241, 238, 0.28);
+    border-radius: var(--radius);
+    appearance: none;
+  }
+  input::placeholder {
+    color: var(--panel-text-2);
+  }
+  .panel input:focus {
+    outline: none;
+    border-color: var(--mint);
+  }
+  .page-head .hints {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+  }
+  .hints button {
+    min-height: 34px;
+    padding: 0.2rem 0.75rem;
+    color: var(--panel-text);
+    background: none;
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .hints button:hover {
+    border-color: var(--mint);
+  }
+  .results {
+    min-height: 46vh;
+    padding-top: 2.5rem;
+    padding-bottom: 5rem;
+  }
+  .status {
+    font-size: 0.94rem;
+    color: var(--text-3);
+  }
+  ol {
+    max-width: 780px;
+  }
+  ol :global(a) {
+    display: block;
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  ol :global(small) {
+    font-size: 0.84rem;
+    color: var(--text-3);
+  }
+  ol :global(h2) {
+    margin: 0.2rem 0 0.45rem;
+    font-size: 1.5rem;
+  }
+  ol :global(a:hover h2) {
+    color: var(--green);
+  }
+  ol :global(p) {
+    color: var(--text-2);
+  }
+  ol :global(mark) {
+    color: inherit;
+    background: color-mix(in srgb, var(--green) 20%, transparent);
+    border-radius: 2px;
+  }
+  noscript a {
+    color: var(--green);
+    text-decoration: underline;
+  }
+</style>

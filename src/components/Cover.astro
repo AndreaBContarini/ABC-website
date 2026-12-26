@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { coverArt } from '@/lib/covers';
+import type { Article } from '@/lib/articles';
+
+interface Props {
+  article: Article;
+  sizes?: string;
+  eager?: boolean;
+}
+const { article, sizes = '(max-width: 660px) 100vw, 400px', eager = false } = Astro.props;
+const { cover, coverAlt } = article.data;
+---
+<div class="cover">
+  {
+    cover ? (
+      <Image src={cover} alt={coverAlt ?? ''} widths={[400, 800, 1200]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    ) : (
+      <svg viewBox="0 0 640 400" aria-hidden="true" set:html={coverArt(article.id)} />
+    )
+  }
+</div>
+
+<style>
+  .cover {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0e100f;
+  }
+  .cover :global(img),
+  .cover svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

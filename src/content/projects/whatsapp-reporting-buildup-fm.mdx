@@ -1,0 +1,73 @@
+---
+title: "From paper forms to WhatsApp voice notes at BuildUp FM"
+seoTitle: "WhatsApp field reporting: the BuildUp FM case"
+description: "Technicians at BuildUp FM maintain 1,600+ shops. They used to fill in paper forms. Now they send a WhatsApp voice note and the report writes itself."
+summary: "BuildUp FM looks after more than 1,600 shops of large Italian chains. Its technicians used to fill in a paper form after each job and take it to the office. Now they send a voice note and some photos on WhatsApp, and an agent writes the report and files it."
+date: 2026-03-10
+updated: 2026-12-26
+section: automation
+tags: ["WhatsApp agent", "Field reporting", "Voice notes", "Facility management"]
+facts:
+  - { label: "Client", value: "BuildUp FM, facility management, Italy" }
+  - { label: "Shops covered", value: "More than 1,600" }
+  - { label: "Before", value: "Paper form, delivered to the office" }
+  - { label: "Now", value: "Voice note, photos or text on WhatsApp" }
+links:
+  - { label: "Case study on martes-ai.com", url: "https://www.martes-ai.com/en/case-studies/rendicontazione-whatsapp-buildup-fm/" }
+faq:
+  - q: "Can technicians send work reports by voice?"
+    a: "Yes. The agent turns the voice note into text, takes out the shop, the hours, the materials and the work done, and shows a summary that the technician confirms before it is saved."
+  - q: "Why use WhatsApp instead of a dedicated app?"
+    a: "Technicians already have it on their phone and know how to use it. There is nothing to install and no new screen to learn."
+  - q: "How does the agent know which shop the report is about?"
+    a: "The technician names the chain and the city. The agent searches the company database and offers the shops that match, so the report is always tied to a real location."
+related: ["kerby-email-agent-kerberos-energy", "whatsapp-agent-travel-agency"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Phones from '@/components/figures/Phones.astro';
+import store from './images/whatsapp-reporting-buildup-fm/store.png';
+import report from './images/whatsapp-reporting-buildup-fm/report.png';
+
+## A form for every job
+
+BuildUp FM installs and repairs equipment in more than 1,600 shops across Italy, for chains such as La Piadineria, Alice Pizza and GameLife. Its technicians spend the day on the road.
+
+After every job they filled in a paper form with the chain, the shop, the hours, the materials and some notes. Then they took the form to the office, where somebody typed it in. Copying it introduced errors, and the office learned about a job only when the paper arrived.
+
+## Now they talk
+
+The technicians already had WhatsApp on their phones, so we put the form there. At Martes AI we connected our agent, Prisma, to a WhatsApp number. The technician opens the chat and says what happened.
+
+<Flow
+  title="From the job to the report"
+  steps={[
+    { label: 'Which shop?', detail: 'Chain and city, then a choice from the database' },
+    { label: 'What was done?', detail: 'A voice note, a text, some photos' },
+    { label: 'Is this right?', detail: 'The agent repeats it as a summary', accent: true },
+    { label: 'Report', detail: 'To the CRM, Google Drive and email' },
+  ]}
+/>
+
+<Phones
+  title="Two moments of the same chat, in Italian"
+  shots={[
+    { src: store, alt: 'WhatsApp chat in which the technician names a chain and a city and the agent lists the matching shops', caption: 'Finding the shop' },
+    { src: report, alt: 'WhatsApp chat in which a voice note becomes a summary with chain, city, shop, date and hours, followed by photos', caption: 'From voice note to summary' },
+  ]}
+/>
+
+The office finds a finished report for every job, with the photos attached. A dashboard shows hours and jobs by technician and by chain.
+
+> Our technicians no longer go back to the office to deliver paper reports. They send a voice note on WhatsApp and the report is already done.
+>
+> BuildUp FM
+
+## The two details that matter
+
+**The shop comes from a list.** Several shops of the same chain can be in one city, and people call them by the name of the street or the shopping centre. If the agent wrote down whatever it heard, nobody could tell which shop a report was about. It offers the shops from the database instead, and the technician picks one.
+
+**The technician confirms.** Speech recognition makes mistakes, above all with names and numbers and with a drill running nearby. Before saving, the agent repeats what it understood. A correction takes a few seconds while the job is still fresh in mind.
+
+## Where else this works
+
+The same approach suits any work that happens away from a desk: maintenance, deliveries, building sites, home care. The test is simple. If people fill in a form at the end of the day about things they did in the morning, a voice note sent on the spot will be faster and closer to the truth.

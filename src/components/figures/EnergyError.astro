@@ -1,0 +1,68 @@
+---
+/** Energy fluctuation against the squared time step: six runs and the fitted line, from the project report. */
+import Figure from './Figure.astro';
+
+const runs = [
+  [0.001, 0.00422],
+  [0.002, 0.00792],
+  [0.004, 0.02442],
+  [0.006, 0.05007],
+  [0.008, 0.08469],
+  [0.01, 0.12977],
+] as const;
+const slope = 1267.4;
+const intercept = 0.003;
+
+const W = 460;
+const H = 300;
+const left = 48;
+const bottom = 46;
+const x = (dt2: number) => left + (dt2 / 1.05e-4) * (W - left - 14);
+const y = (error: number) => H - bottom - (error / 0.15) * (H - bottom - 14);
+---
+<Figure
+  title="Energy fluctuation against the square of the time step"
+  note="Six runs of the same system in reduced units. Fitted slope 1267.4 ± 1.9, intercept 0.0030 ± 0.0035."
+>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Six points lying on a straight line that starts near zero and reaches 0.13 at a time step of 0.010">
+    {[0, 0.05, 0.1, 0.15].map((tick) => (
+      <>
+        <line x1={left} x2={W - 14} y1={y(tick)} y2={y(tick)} class="grid" />
+        <text x={left - 8} y={y(tick) + 4} text-anchor="end">{tick === 0 ? '0' : tick.toFixed(2)}</text>
+      </>
+    ))}
+    {[0, 2, 4, 6, 8, 10].map((tick) => (
+      <text x={x(tick * 1e-5)} y={H - bottom + 20} text-anchor="middle">{tick}</text>
+    ))}
+    <text x={(left + W) / 2} y={H - 6} text-anchor="middle">time step squared (× 10⁻⁵)</text>
+    <line x1={x(0)} y1={y(intercept)} x2={x(1.04e-4)} y2={y(intercept + slope * 1.04e-4)} class="fit" />
+    {runs.map(([dt, error]) => (
+      <circle cx={x(dt * dt)} cy={y(error)} r="5"><title>{`Step ${dt}: ${error}`}</title></circle>
+    ))}
+  </svg>
+</Figure>
+
+<style>
+  svg {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  text {
+    font-size: 12.5px;
+    fill: var(--panel-text-2);
+  }
+  .grid {
+    stroke: var(--panel-border);
+  }
+  .fit {
+    stroke: var(--panel-text-2);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+  }
+  circle {
+    fill: var(--mint);
+    stroke: var(--panel);
+    stroke-width: 2;
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+title: "A scientific newsletter from one keyword: the Shape-UP agent"
+seoTitle: "AI agent for a scientific newsletter"
+description: "Shape-UP types a keyword and an agent searches PubMed Central, writes the article, creates the image and prepares Mailchimp. Production time fell by 90%."
+summary: "Shape-UP, a health and wellness company, sends its customers a newsletter based on published studies. An agent now takes a keyword, finds the papers on PubMed Central, writes the article and prepares the email. Production time fell by 90%, and a person still approves every issue."
+date: 2025-04-04
+updated: 2026-12-26
+section: automation
+tags: ["Content automation", "PubMed", "Make", "Mailchimp", "AI agent"]
+facts:
+  - { label: "Client", value: "Shape-UP, health and wellness" }
+  - { label: "Production time", value: "90% less" }
+  - { label: "Sources", value: "Studies on PubMed Central" }
+  - { label: "Built with", value: "Make, Google Sheets, Mailchimp" }
+links:
+  - { label: "Case study on martes-ai.com", url: "https://www.martes-ai.com/en/case-studies/agente-ai-newsletter-scientifica-shape-up/" }
+  - { label: "Shape-UP website", url: "https://shape-up.it/en/home-en/" }
+video: { id: "qarwJCCqTmA", title: "The Shape-UP case study, in Italian" }
+faq:
+  - q: "Can AI write a scientific newsletter you can trust?"
+    a: "It can if it writes from real papers and a person reads the result. This agent starts from studies found on PubMed Central and nothing goes out without approval."
+  - q: "Which tools do you need to automate a newsletter?"
+    a: "Here Google Sheets collects the keywords and the approvals, Make connects the steps, a language model writes, an image model draws and Mailchimp sends."
+sources:
+  - { title: "PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/", publisher: "US National Library of Medicine" }
+related: ["kerby-email-agent-kerberos-energy", "cost-optimized-rag-agent"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Shot from '@/components/figures/Shot.astro';
+import scenario from './images/scientific-newsletter-agent/make-scenario.png';
+
+## Several hours for one email
+
+Shape-UP works in health and wellness, and its newsletter explains what research says about topics such as low-carb diets. Each issue took hours. Someone looked for studies, read them, wrote an article that a non-specialist could follow, found a picture and laid everything out in Mailchimp.
+
+The company wanted to publish more often without lowering the quality of its sources.
+
+## One keyword starts it
+
+The agent we built at Martes AI starts from a line in a Google Sheet. You type a keyword and the rest follows.
+
+<Flow
+  title="From keyword to email"
+  steps={[
+    { label: 'Keyword', detail: 'A line in Google Sheets' },
+    { label: 'Search', detail: 'Studies from PubMed Central' },
+    { label: 'Write', detail: 'A plain article based on them, and an image' },
+    { label: 'Approve', detail: 'A person reads and decides', accent: true },
+    { label: 'Prepare', detail: 'Laid out in Mailchimp, ready to send' },
+  ]}
+/>
+
+Google Sheets works as the control panel. The topics, the drafts and the approvals are all in one place, in a program that everyone knows.
+
+<Shot
+  src={scenario}
+  alt="Make scenario with one starting point on the left that splits into eight horizontal chains of steps"
+  title="The real workflow in Make"
+  light
+  note="Each circle is a step. The rows handle the different stages: research, writing, images, approval and sending."
+/>
+
+## The result
+
+Production time fell by 90%. What took hours now takes the time needed to read the draft and correct it.
+
+> Martes AI's AI Agent revolutionized our newsletter: reliable and well-written scientific content, professional images... all just a click away.
+>
+> Davide Beccetti, CEO of Shape-UP
+
+## Why the approval stays
+
+A language model can misread a study. It may turn "associated with" into "causes", or take a result found in twenty athletes and apply it to everyone. In health content that is a serious mistake, and it is hard to spot because the sentence reads well.
+
+So the agent works from papers that anyone can look up, and a person who knows the subject reads each article before it is sent. If I built it again today, I would also have the agent put the exact sentence of the study next to every claim in the draft, so that checking takes less time still.

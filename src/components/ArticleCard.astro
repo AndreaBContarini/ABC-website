@@ -1,0 +1,96 @@
+---
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import { articlePath, isoDay, monthYear, type Article } from '@/lib/articles';
+
+interface Props {
+  article: Article;
+  heading?: 'h2' | 'h3';
+}
+const { article, heading: Heading = 'h3' } = Astro.props;
+const { title, description, date, tags } = article.data;
+---
+<article class="card">
+  <Cover article={article} />
+  <div class="body">
+    <p class="meta">
+      <span class="tag">{tags[0]}</span>
+      <time datetime={isoDay(date)}>{monthYear(date)}</time>
+    </p>
+    <Heading class="title"><a href={articlePath(article)}>{title}</a></Heading>
+    <p class="excerpt">{description}</p>
+    <span class="more" aria-hidden="true">Read <Icon name="arrow" size={16} /></span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    transition: border-color var(--ease), box-shadow var(--ease);
+  }
+  .card:hover {
+    border-color: var(--border-2);
+    box-shadow: 0 14px 40px rgba(14, 16, 15, 0.09);
+  }
+  .body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.5rem;
+  }
+  .meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+  time {
+    white-space: nowrap;
+  }
+  .title {
+    margin: 1rem 0 0.7rem;
+    font-size: 1.32rem;
+    line-height: 1.24;
+  }
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .card:has(a:focus-visible) {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  .excerpt {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-2);
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--green);
+  }
+  .more :global(svg) {
+    transition: transform var(--ease);
+  }
+  .card:hover .more :global(svg) {
+    transform: translateX(4px);
+  }
+</style>

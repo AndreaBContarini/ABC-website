@@ -1,0 +1,226 @@
+---
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import portrait from '@/assets/andrea.webp';
+import { breadcrumbs, graph, person } from '@/lib/schema';
+import { AUTHOR, MARTES, SITE } from '@/lib/site';
+
+const description =
+  'CV of Andrea Belli Contarini: co-founder and CTO of Martes AI, MSc in Physics at Sapienza with honours, research thesis at the University of Geneva.';
+
+const experience = [
+  {
+    when: '2024 to today',
+    role: 'Co-founder & CTO',
+    where: 'Martes AI, Rome',
+    url: MARTES.url,
+    points: [
+      'Co-founded the company, which designs and deploys AI agents and software for businesses.',
+      'CTO since December 2025, leading a team of five software engineers.',
+    ],
+  },
+  {
+    when: 'Sep 2025 to Feb 2026',
+    role: 'AI Software Engineer',
+    where: 'GenieAI, Boston',
+    url: 'https://www.genieai.tech',
+    points: [
+      'Built AI agents and workflows for financial automation, connected to the GenieAI property management system.',
+      'Worked on reporting and compliance flows for client deployments.',
+    ],
+  },
+  {
+    when: 'Nov 2022 to May 2023',
+    role: 'Data Analyst',
+    where: 'SAS Institute, Rome',
+    url: 'https://www.sas.com',
+    points: [
+      'Analysed client requirements and customised customer intelligence software.',
+      'CRM analytics and reporting on the customer journey of banking products.',
+    ],
+  },
+];
+
+const education = [
+  {
+    when: 'Sep 2023 to Sep 2025',
+    role: 'MSc in Physics, computational physics',
+    where: 'Sapienza University of Rome',
+    points: ['110/110 with honours.', 'Computer vision, applied machine learning, computational methods and simulations.'],
+  },
+  {
+    when: 'Feb to Jul 2025',
+    role: 'Research thesis',
+    where: 'University of Geneva',
+    points: [
+      'Wind-wave interaction and reconstruction of the multidimensional wave spectrum.',
+      'LHC Machine Learning Workshop at CERN.',
+    ],
+  },
+  {
+    when: '2019 to 2022',
+    role: 'BSc in Physics',
+    where: 'Sapienza University of Rome',
+    points: ['107/110.', 'Thesis on jet flavour classification with deep neural networks, supervisor S. Giagu.'],
+    link: { label: 'Read about the thesis', href: '/research-projects/jet-flavor-tagging/' },
+  },
+  {
+    when: '2017 to 2018',
+    role: 'High school year abroad',
+    where: 'The Odyssey Institute, Phoenix, Arizona',
+    points: ['Junior year, GPA 4.0/4.0, varsity basketball team.'],
+  },
+];
+
+const skills = [
+  { label: 'Programming', value: 'Python, C, C++, HTML, SAS' },
+  { label: 'Machine learning', value: 'PyTorch, TensorFlow, scikit-learn, OpenCV, pandas, NumPy' },
+  { label: 'AI agents', value: 'LangChain, Pydantic AI, n8n' },
+  { label: 'Platforms', value: 'Docker, Git, AWS, Google Cloud' },
+  { label: 'Languages', value: 'Italian (native), English (fluent), Spanish (advanced), French (basic)' },
+  { label: 'Outside work', value: 'Basketball in Serie C and D, piano, sailing licence' },
+];
+---
+<Base
+  title={`CV | ${SITE.name}`}
+  description={description}
+  schema={graph(
+    { '@type': 'ProfilePage', url: `${SITE.url}/cv/`, name: `CV of ${SITE.name}`, inLanguage: 'en', mainEntity: { '@id': `${SITE.url}/#andrea` } },
+    person(portrait.src),
+    breadcrumbs([
+      { name: 'Home', path: '/' },
+      { name: 'CV', path: '/cv/' },
+    ])
+  )}
+>
+  <header class="panel page-head">
+    <div class="container">
+      <h1>Curriculum vitae</h1>
+      <p>Physicist, co-founder and CTO of Martes AI. Based in Rome.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href={AUTHOR.cv} download><Icon name="download" /> Download the PDF</a>
+        <a class="btn btn--line" href={AUTHOR.linkedin} target="_blank" rel="me noopener">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container body">
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      <ol>
+        {experience.map((item) => (
+          <li>
+            <p class="when">{item.when}</p>
+            <div>
+              <h3>{item.role}</h3>
+              <p class="where"><a href={item.url} target="_blank" rel="noopener">{item.where}</a></p>
+              <ul>{item.points.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <ol>
+        {education.map((item) => (
+          <li>
+            <p class="when">{item.when}</p>
+            <div>
+              <h3>{item.role}</h3>
+              <p class="where">{item.where}</p>
+              <ul>{item.points.map((point) => <li>{point}</li>)}</ul>
+              {item.link && <a class="more" href={item.link.href}>{item.link.label} <Icon name="arrow" size={16} /></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl>{skills.map((skill) => <div><dt>{skill.label}</dt><dd>{skill.value}</dd></div>)}</dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .body {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  section {
+    display: grid;
+    grid-template-columns: 0.5fr 1.5fr;
+    gap: 1.5rem 4rem;
+  }
+  section + section {
+    margin-top: 3.5rem;
+    padding-top: 3.5rem;
+    border-top: 1px solid var(--border);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+  }
+  ol > li,
+  dl > div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.25rem 2rem;
+  }
+  ol > li + li {
+    margin-top: 2.25rem;
+  }
+  .when,
+  dt {
+    padding-top: 0.25rem;
+    font-size: 0.9rem;
+    color: var(--text-3);
+  }
+  h3 {
+    font-size: 1.35rem;
+  }
+  .where {
+    color: var(--green);
+    font-size: 0.98rem;
+  }
+  .where a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  li ul {
+    margin-top: 0.6rem;
+    color: var(--text-2);
+  }
+  li li + li {
+    margin-top: 0.3rem;
+  }
+  .more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--green);
+  }
+  dl > div + div {
+    margin-top: 1rem;
+  }
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    ol > li,
+    dl > div {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

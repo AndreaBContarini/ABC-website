@@ -1,0 +1,98 @@
+---
+import { AUTHOR, MARTES, SECTIONS } from '@/lib/site';
+---
+<footer class="panel">
+  <div class="container">
+    <div class="grid">
+      <div>
+        <a class="logo" href="/">ABC.</a>
+        <p>Andrea Belli Contarini. Physicist, CTO and co-founder of Martes AI. Based in Rome.</p>
+      </div>
+      <div>
+        <h2>Blog</h2>
+        <ul>
+          <li><a href="/blog/">All articles</a></li>
+          {Object.values(SECTIONS).map((section) => <li><a href={section.path}>{section.title}</a></li>)}
+          <li><a href={MARTES.blog} target="_blank" rel="noopener">Martes AI blog (Italian)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="/#about">About</a></li>
+          <li><a href="/cv/">CV</a></li>
+          <li><a href="/search/">Search</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></li>
+          <li><a href={AUTHOR.linkedin} target="_blank" rel="me noopener">LinkedIn</a></li>
+          <li><a href={AUTHOR.github} target="_blank" rel="me noopener">GitHub</a></li>
+          <li><a href={MARTES.url} target="_blank" rel="noopener">martes-ai.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="end">© {new Date().getFullYear()} Andrea Belli Contarini. No cookies, no tracking.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 4.5rem 0 2rem;
+    border-top: 1px solid var(--panel-border);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1.2fr 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+  .logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+  }
+  .grid p {
+    max-width: 32ch;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--panel-text-2);
+  }
+  h2 {
+    margin-bottom: 0.7rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+    color: var(--panel-text-2) !important;
+  }
+  li a {
+    display: inline-block;
+    padding: 0.28rem 0;
+    font-size: 0.92rem;
+    transition: color var(--ease);
+  }
+  li a:hover {
+    color: var(--mint);
+  }
+  .end {
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--panel-border);
+    font-size: 0.84rem;
+    color: var(--panel-text-2);
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+    }
+  }
+</style>

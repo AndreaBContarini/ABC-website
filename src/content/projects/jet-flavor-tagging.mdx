@@ -1,0 +1,90 @@
+---
+title: "Finding b-quarks with neural networks: my bachelor's thesis"
+seoTitle: "Jet flavor tagging with deep neural networks"
+description: "Two neural networks trained on 11 million simulated particle jets to recognise b-quarks. Both reach an AUC of 0.924, in line with the reference paper."
+summary: "For my bachelor's thesis at Sapienza I trained two neural networks to recognise the jets of particles produced by bottom quarks, using 11 million simulated collisions. Both reached an AUC of 0.924, the same as the 2016 paper I started from, and the simpler one trained in half the time."
+date: 2023-01-01
+updated: 2026-12-26
+section: research
+tags: ["Particle physics", "Deep learning", "PyTorch", "LSTM", "Classification"]
+facts:
+  - { label: "Type", value: "Bachelor's thesis, supervisor S. Giagu" }
+  - { label: "Data", value: "11 million simulated jets, 16 variables" }
+  - { label: "Networks", value: "Feed-forward and LSTM" }
+  - { label: "Result", value: "AUC 0.924 for both" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/DNNs-JetJetFlavorTagging" }
+  - { label: "Dataset", url: "http://mlphysics.ics.uci.edu/data/hb_jet_flavor_2016/" }
+faq:
+  - q: "What is jet flavor tagging?"
+    a: "When a quark is produced in a collision it turns into a narrow spray of particles, called a jet. Flavor tagging means working out which type of quark started the jet by looking at the particles in it."
+  - q: "Why are b-jets important at the LHC?"
+    a: "The Higgs boson decays most often into a pair of bottom quarks, and top quarks almost always decay into one. Recognising b-jets is therefore the first step of many measurements and searches."
+  - q: "Which network works better for b-tagging, feed-forward or LSTM?"
+    a: "In this project they reached the same AUC of 0.924. With 16 variables already prepared by physicists, the order in which the network reads them adds little."
+sources:
+  - { title: "Jet Flavor Classification in High-Energy Physics with Deep Neural Networks", url: "https://arxiv.org/abs/1607.08633", publisher: "Guest et al., 2016" }
+  - { title: "Jet flavor dataset", url: "http://mlphysics.ics.uci.edu/data/hb_jet_flavor_2016/", publisher: "UC Irvine" }
+related: ["lennard-jones-molecular-dynamics", "lung-ct-scan-segmentation"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Bars from '@/components/figures/Bars.astro';
+import Shot from '@/components/figures/Shot.astro';
+import roc from './images/jet-flavor-tagging/roc.png';
+
+## A quark you cannot see
+
+Quarks never reach the detector. When a proton collision at the Large Hadron Collider produces one, it turns almost at once into a narrow spray of other particles, a jet. All you can do is look at the jet and work back to the quark.
+
+Bottom quarks leave a clue. The particle that carries them lives for about a trillionth of a second, long enough to travel a few millimetres before it decays. The tracks of a b-jet therefore start from two points: the collision, and a second vertex a little further on.
+
+The task is to tell these jets from those of lighter quarks. It matters because the Higgs boson decays most often into two bottom quarks.
+
+## Data and method
+
+I used a public dataset of 11 million simulated jets. Each one is described by 16 variables that physicists already use: momentum and direction, how far the tracks pass from the collision point, how many secondary vertices there are and how much energy they carry.
+
+I trained two networks in PyTorch on Google Colab.
+
+| | Feed-forward | LSTM |
+|---|---|---|
+| How it reads the jet | All 16 variables together | One variable after another |
+| Training jets | 4 million | All 11 million |
+| Epochs | 50 | 55 |
+| Training time | About 3.5 hours | About 7 hours |
+
+The feed-forward network has some 33 million parameters. I chose its size, and that of the LSTM, with a search on a sample of 25,000 jets, because every full training took hours.
+
+## The result
+
+Both networks reached an AUC of 0.924 on jets they had never seen. The AUC goes from 0.5 for guessing to 1 for a perfect classifier. The paper I started from reports 0.924 and 0.925 for its best networks on the same variables, so the thesis reproduces its result and does not go beyond it.
+
+<Shot
+  src={roc}
+  alt="Two ROC curves, feed-forward on the left and LSTM on the right, both rising steeply; test metric 0.9241 and 0.9242"
+  title="ROC curves on the test set"
+  light
+  note="Left, the feed-forward network. Right, the LSTM. The two curves are practically the same."
+/>
+
+One number hides behind the average. The networks were better at recognising ordinary jets than b-jets, which are the ones we want.
+
+<Bars
+  title="Jets classified correctly, by type"
+  max={100}
+  bars={[
+    { label: 'Light and charm jets', value: 92, text: '92%' },
+    { label: 'b-jets', value: 79, text: '79%', accent: true },
+  ]}
+  note="One b-jet in five is missed at this threshold. Lowering it finds more of them and lets in more false ones."
+/>
+
+## Why the two networks agree
+
+The LSTM saw almost three times as much data and took twice as long, and it gained nothing. My reading is that the 16 variables had already done the hard part. They were designed by people who know what a b-jet looks like, and once that knowledge is in the data, the shape of the network matters little.
+
+The reference paper supports this. Its larger improvements come when the networks receive the raw tracks and vertices as well.
+
+## Where it led me
+
+The thesis taught me to check a model class by class and to distrust a single average. During my master's degree I went back to the subject at the LHC Machine Learning Workshop at CERN.

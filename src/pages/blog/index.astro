@@ -1,0 +1,182 @@
+---
+import Base from '@/layouts/Base.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import Icon from '@/components/Icon.astro';
+import { allArticles } from '@/lib/articles';
+import { breadcrumbs, collectionPage, graph } from '@/lib/schema';
+import { MARTES, SECTIONS, SITE } from '@/lib/site';
+
+const articles = await allArticles();
+const sections = Object.values(SECTIONS).map((section) => ({
+  ...section,
+  count: articles.filter((article) => article.data.section === section.id).length,
+}));
+const description =
+  'Personal blog of Andrea Belli Contarini: research and AI projects, automation case studies and essays on how companies really use AI.';
+---
+<Base
+  title={`Personal blog | ${SITE.name}`}
+  description={description}
+  schema={graph(
+    collectionPage('Personal blog', description, '/blog/', articles),
+    breadcrumbs([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+    ])
+  )}
+>
+  <header class="panel page-head">
+    <div class="container">
+      <h1>Personal blog</h1>
+      <p>Projects I built, systems we put to work at Martes AI, and what I learned from both.</p>
+      <ul class="sections">
+        {sections.map((section) => (
+          <li>
+            <a href={section.path}>
+              <strong>{section.title}</strong>
+              <span>{section.blurb}</span>
+              <em>{section.count} articles <Icon name="arrow" size={16} /></em>
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href={MARTES.blog} target="_blank" rel="noopener">
+            <strong>Martes AI blog</strong>
+            <span>What our team writes about AI in Italian companies. In Italian, on martes-ai.com.</span>
+            <em>Open the site <Icon name="out" size={16} /></em>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="section section--tint" aria-labelledby="all">
+    <div class="container">
+      <div class="bar">
+        <h2 id="all">All articles</h2>
+        <div class="filters" role="group" aria-label="Filter by section" hidden>
+          <button type="button" data-filter="" aria-pressed="true">All</button>
+          {sections.map((section) => (
+            <button type="button" data-filter={section.id} aria-pressed="false">{section.title}</button>
+          ))}
+        </div>
+      </div>
+      <div class="card-grid">
+        {articles.map((article) => (
+          <div class="cell" data-section={article.data.section}><ArticleCard article={article} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = [...filters.querySelectorAll<HTMLButtonElement>('button')];
+  const cells = document.querySelectorAll<HTMLElement>('[data-section]');
+  filters.hidden = false;
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      cells.forEach((cell) => {
+        cell.hidden = Boolean(button.dataset.filter) && cell.dataset.section !== button.dataset.filter;
+      });
+    })
+  );
+</script>
+
+<style>
+  .sections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .sections a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.6rem;
+    background: linear-gradient(160deg, #191d1b, #121513);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    transition: border-color var(--ease);
+  }
+  .sections a:hover {
+    border-color: var(--mint);
+  }
+  .sections strong {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+  .sections span {
+    margin: 0.6rem 0 1.4rem;
+    font-size: 0.94rem;
+    color: var(--panel-text-2);
+  }
+  .sections em {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    font-size: 0.92rem;
+    font-style: normal;
+    font-weight: 500;
+    color: var(--mint);
+  }
+  .section {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2rem;
+  }
+  .bar h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filters[hidden] {
+    display: none;
+  }
+  .filters button {
+    min-height: 40px;
+    padding: 0.4rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background var(--ease), color var(--ease), border-color var(--ease);
+  }
+  .filters button:hover {
+    border-color: var(--ink);
+  }
+  .filters button[aria-pressed='true'] {
+    color: var(--button-text);
+    background: var(--button);
+    border-color: var(--button);
+  }
+  .cell {
+    display: grid;
+  }
+  .cell[hidden] {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .sections {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

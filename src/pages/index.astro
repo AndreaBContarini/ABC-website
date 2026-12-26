@@ -1,0 +1,599 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import portrait from '@/assets/andrea.webp';
+import { allArticles, articlePath } from '@/lib/articles';
+import { graph, person, website } from '@/lib/schema';
+import { AUTHOR, MARTES, SITE } from '@/lib/site';
+
+const latest = (await allArticles()).slice(0, 3);
+
+const facts = [
+  { value: '5', label: 'software engineers in the team I lead' },
+  { value: '1,600+', label: 'shops covered by one of our WhatsApp agents' },
+  { value: '110/110', label: 'with honours, MSc in Physics at Sapienza' },
+];
+
+const work = [
+  {
+    title: 'AI agents for companies',
+    text: 'Agents that read the inbox, look things up in the company systems and prepare the answer. A person approves what matters.',
+    link: { label: 'The Kerberos Energy agent', href: '/automation-projects/kerby-email-agent-kerberos-energy/' },
+  },
+  {
+    title: 'Answers from documents',
+    text: 'Retrieval over company files, with the source next to every answer and each question sent to the cheapest model that can handle it.',
+    link: { label: 'A RAG agent that watches its costs', href: '/research-projects/cost-optimized-rag-agent/' },
+  },
+  {
+    title: 'Computer vision',
+    text: 'Detection, tracking and segmentation: spinning tops filmed with a phone, lungs in CT scans, MRI data from 33 patients.',
+    link: { label: 'Tracking spinning tops', href: '/research-projects/beyblade-detection-tracking/' },
+  },
+  {
+    title: 'Computational physics',
+    text: 'Where I started. Neural networks on 11 million simulated particle jets and molecular dynamics written from scratch in C++.',
+    link: { label: 'Finding b-quarks with neural networks', href: '/research-projects/jet-flavor-tagging/' },
+  },
+];
+
+const results = [
+  {
+    value: '€82,271',
+    text: 'in sales in its best month, October 2024, from a WhatsApp agent for a travel agency.',
+    client: 'Bluvacanze agency',
+    href: '/automation-projects/whatsapp-agent-travel-agency/',
+  },
+  {
+    value: '90%',
+    text: 'less time to produce a scientific newsletter, from the PubMed search to the Mailchimp draft.',
+    client: 'Shape-UP',
+    href: '/automation-projects/scientific-newsletter-agent/',
+  },
+  {
+    value: '60%',
+    text: 'faster replies to patients, with a chatbot on the website and automatic sorting of the inbox.',
+    client: 'Santa Lucia Eye Clinic',
+    href: '/automation-projects/santa-lucia-eye-clinic/',
+  },
+];
+---
+<Base
+  title={`${SITE.name} | Physicist, CTO of Martes AI`}
+  description={SITE.description}
+  schema={graph(
+    { '@type': 'ProfilePage', url: `${SITE.url}/`, name: SITE.name, inLanguage: 'en', mainEntity: { '@id': `${SITE.url}/#andrea` } },
+    person(portrait.src),
+    website()
+  )}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="overline">Andrea Belli Contarini, physicist and CTO in Rome</p>
+        <h1>From particle physics to AI <em>at work</em></h1>
+        <p class="sub">
+          I am the co-founder and CTO of <a href={MARTES.url} target="_blank" rel="noopener">Martes AI</a>. We build AI
+          agents that answer email, write reports and sell trips inside real companies. Here I write about how they work.
+        </p>
+        <div class="actions">
+          <a class="btn btn--solid" href="/blog/">Read the articles</a>
+          <a class="btn btn--line" href="#contact">Get in touch</a>
+        </div>
+        <dl class="facts">
+          {facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="portrait">
+        <Image src={portrait} alt="Portrait of Andrea Belli Contarini" widths={[360, 560]} sizes="(max-width: 900px) 90vw, 460px" loading="eager" fetchpriority="high" />
+        <figcaption>
+          <span><strong>{AUTHOR.name}</strong>{AUTHOR.role}</span>
+          <a class="linkedin" href={AUTHOR.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /> LinkedIn</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="latest" aria-labelledby="latest">
+    <div class="container">
+      <div class="bar">
+        <h2 id="latest">Latest articles</h2>
+        <a href="/blog/">All articles <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul>
+        {latest.map((article) => (
+          <li>
+            <a href={articlePath(article)}>
+              <span>{article.data.tags[0]}</span>
+              <strong>{article.data.title}</strong>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="container about">
+      <div class="about-head">
+        <p class="overline">About</p>
+        <span class="rule"></span>
+        <h2 id="about-title">Andrea Belli Contarini, physicist and engineer</h2>
+        <p>Co-founder and CTO of Martes AI, Rome</p>
+      </div>
+      <div class="about-text">
+        <p class="quote">
+          Physics taught me to ask how a number was measured before believing it. I ask the same of every AI system we ship.
+        </p>
+        <p>
+          I studied physics at <strong>Sapienza University of Rome</strong>, where I took a bachelor's degree with a thesis
+          on neural networks for the Large Hadron Collider and a master's degree in computational physics, with honours. I
+          wrote my research thesis at the <strong>University of Geneva</strong>, on how wind shapes ocean waves.
+        </p>
+        <p>
+          In 2024 I co-founded <strong><a href={MARTES.url} target="_blank" rel="noopener">Martes AI</a></strong>, an
+          Italian company that builds AI agents and software for businesses. I have been its CTO since December 2025 and I
+          lead a team of five software engineers. I have also built financial automation at
+          <a href="https://www.genieai.tech" target="_blank" rel="noopener">GenieAI</a> in Boston and worked on customer
+          analytics for banks at <a href="https://www.sas.com" target="_blank" rel="noopener">SAS</a>.
+        </p>
+        <p>Outside work I play basketball and the piano, and I sail when I can.</p>
+        <ul class="creds">
+          <li>Co-founder of Martes AI since 2024, CTO since December 2025</li>
+          <li>AI Software Engineer at GenieAI, Boston, 2025 to 2026</li>
+          <li>MSc in Physics, Sapienza University of Rome, 110/110 with honours</li>
+          <li>Research thesis at the University of Geneva, 2025</li>
+          <li>LHC Machine Learning Workshop at CERN</li>
+        </ul>
+        <a class="btn btn--line" href="/cv/">See the full CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section panel" aria-labelledby="work-title">
+    <div class="container">
+      <p class="overline">What I work on</p>
+      <span class="rule"></span>
+      <h2 id="work-title">Agents, documents, images, particles</h2>
+      <ol class="work">
+        {work.map((item, index) => (
+          <li>
+            <span class="number">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a href={item.link.href}>{item.link.label} <Icon name="arrow" size={16} /></a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="results-title">
+    <div class="container">
+      <p class="overline">Case studies</p>
+      <span class="rule"></span>
+      <h2 id="results-title">What changed for three clients</h2>
+      <ul class="results">
+        {results.map((result) => (
+          <li>
+            <strong>{result.value}</strong>
+            <p>{result.text}</p>
+            <a href={result.href}>{result.client} <Icon name="arrow" size={16} /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="container contact">
+      <div>
+        <p class="overline">Contact</p>
+        <span class="rule"></span>
+        <h2 id="contact-title">Write to me</h2>
+        <p>
+          About a project for your company, a talk, or a detail in one of the articles. I read everything, in Italian or
+          in English.
+        </p>
+      </div>
+      <ul>
+        <li><a href={`mailto:${AUTHOR.email}`}><Icon name="mail" /><span><small>Work</small>{AUTHOR.email}</span></a></li>
+        <li><a href={`mailto:${AUTHOR.personalEmail}`}><Icon name="mail" /><span><small>Personal</small>{AUTHOR.personalEmail}</span></a></li>
+        <li><a href={AUTHOR.linkedin} target="_blank" rel="me noopener"><Icon name="linkedin" /><span><small>LinkedIn</small>andreabellicontarini</span></a></li>
+        <li><a href={AUTHOR.github} target="_blank" rel="me noopener"><Icon name="github" /><span><small>GitHub</small>AndreaBContarini</span></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: var(--nav);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding-top: clamp(2.5rem, 6vw, 5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  h1 {
+    max-width: 12ch;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .sub {
+    max-width: 50ch;
+    font-size: 1.1rem;
+    color: var(--text-2);
+  }
+  .sub a,
+  .about-text p a {
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 620px;
+    margin-top: 3rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+  }
+  .facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+  }
+  .facts dd {
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .facts dt {
+    max-width: 22ch;
+    margin-top: 0.2rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text-3);
+  }
+  .portrait {
+    justify-self: end;
+    width: 100%;
+    max-width: 460px;
+  }
+  .portrait :global(img) {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(14, 16, 15, 0.14);
+  }
+  .portrait figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.1rem;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text-3);
+  }
+  .portrait strong {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 40px;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--border-2);
+    border-radius: var(--radius);
+    color: var(--ink);
+    transition: border-color var(--ease);
+  }
+  .linkedin:hover {
+    border-color: var(--ink);
+  }
+
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bar h2 {
+    font-family: var(--sans);
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--text-2);
+  }
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .latest ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .latest li a {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    height: 100%;
+    padding: 1.4rem 3.2rem 1.5rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    transition: border-color var(--ease);
+  }
+  .latest li a:hover {
+    border-color: var(--green);
+  }
+  .latest li span {
+    font-size: 0.82rem;
+    color: var(--text-3);
+  }
+  .latest li strong {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .latest li :global(svg) {
+    position: absolute;
+    right: 1.3rem;
+    bottom: 1.6rem;
+    color: var(--green);
+  }
+
+  .overline + .rule {
+    margin: 0.9rem 0 1.4rem;
+  }
+  .about {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .about-head {
+    position: sticky;
+    top: calc(var(--nav) + 32px);
+  }
+  .about-head > p:last-child {
+    margin-top: 1.2rem;
+    color: var(--text-3);
+  }
+  .about-text > * + * {
+    margin-top: 1.5rem;
+  }
+  .about-text p {
+    font-size: 1.06rem;
+    line-height: 1.85;
+    color: var(--text-2);
+  }
+  .about-text strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .about-text .quote {
+    padding: 1.2rem 1.6rem;
+    border-left: 3px solid var(--green);
+    background: var(--green-soft);
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .creds li {
+    position: relative;
+    padding: 0.32rem 0 0.32rem 1.2rem;
+    font-size: 0.96rem;
+    color: var(--text-2);
+  }
+  .creds li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.95em;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+  }
+
+  .work,
+  .results {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .work li {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background: linear-gradient(160deg, #191d1b, #121513);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    transition: border-color var(--ease);
+  }
+  .work li:hover {
+    border-color: rgba(134, 199, 155, 0.5);
+  }
+  .number {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--mint);
+  }
+  .work h3 {
+    margin: 0.9rem 0 0.6rem;
+  }
+  .work p {
+    margin-bottom: 1.4rem;
+    color: var(--panel-text-2);
+  }
+  .work a,
+  .results a {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding: 0.2rem 0;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--mint);
+  }
+  .work a :global(svg),
+  .results a :global(svg) {
+    flex: none;
+    transition: transform var(--ease);
+  }
+  .work a:hover :global(svg),
+  .results a:hover :global(svg) {
+    transform: translateX(4px);
+  }
+
+  .results {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .results li {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+  .results strong {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .results p {
+    margin: 0.7rem 0 1.4rem;
+    color: var(--text-2);
+  }
+  .results a {
+    color: var(--green);
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .contact h2 + p {
+    max-width: 44ch;
+    margin-top: 1.2rem;
+    color: var(--text-2);
+  }
+  .contact ul {
+    border-top: 1px solid var(--border);
+  }
+  .contact li a {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    transition: color var(--ease);
+  }
+  .contact li a:hover {
+    color: var(--green);
+  }
+  .contact li :global(svg) {
+    flex: none;
+    color: var(--green);
+  }
+  .contact li span {
+    min-width: 0;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .contact small {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-3);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .about,
+    .contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .portrait {
+      justify-self: start;
+    }
+    .about-head {
+      position: static;
+    }
+    .latest ul,
+    .results {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 660px) {
+    .work {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .work li,
+    .results li {
+      padding: 1.5rem;
+    }
+    .facts {
+      gap: 1.1rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .facts dd {
+      font-size: 1.5rem;
+    }
+    .facts dt {
+      font-size: 0.8rem;
+    }
+    .actions .btn {
+      flex: 1;
+      padding-inline: 0.75rem;
+      white-space: nowrap;
+    }
+  }
+</style>

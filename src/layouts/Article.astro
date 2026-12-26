@@ -1,0 +1,406 @@
+---
+import '@/styles/article.css';
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import Base from './Base.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import Cover from '@/components/Cover.astro';
+import Icon from '@/components/Icon.astro';
+import Video from '@/components/figures/Video.astro';
+import portrait from '@/assets/andrea.webp';
+import {
+  allArticles,
+  fullDate,
+  isoDay,
+  lastChange,
+  ogPath,
+  readingMinutes,
+  relatedTo,
+  type Article,
+} from '@/lib/articles';
+import { articleNodes, graph, person } from '@/lib/schema';
+import { AUTHOR, SECTIONS, SITE } from '@/lib/site';
+
+interface Props {
+  article: Article;
+  headings: MarkdownHeading[];
+}
+const { article, headings } = Astro.props;
+const { data } = article;
+const section = SECTIONS[data.section];
+const toc = headings.filter((heading) => heading.depth === 2);
+const related = relatedTo(article, await allArticles());
+const seoTitle = data.seoTitle ?? data.title;
+const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
+---
+<Base
+  title={title}
+  description={data.description}
+  image={ogPath(article)}
+  imageAlt={data.title}
+  schema={graph(...articleNodes(article), person(portrait.src))}
+  article={{ published: data.date, modified: lastChange(article), section: section.title, tags: data.tags }}
+>
+  <article>
+    <header class="panel head">
+      <div class="container head-grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/blog/">Blog</a><span aria-hidden="true">/</span><a href={section.path}>{section.title}</a>
+          </nav>
+          <h1>{data.title}</h1>
+          <p class="byline">
+            <Image src={portrait} alt="" width={84} height={84} />
+            <span>
+              <a href="/#about" rel="author">{AUTHOR.name}</a>
+              <small>
+                <time datetime={isoDay(data.date)}>{fullDate(data.date)}</time>
+                {data.updated && <> · updated <time datetime={isoDay(data.updated)}>{fullDate(data.updated)}</time></>}
+                · {readingMinutes(article)} min read
+              </small>
+            </span>
+          </p>
+        </div>
+        <div class="art"><Cover article={article} eager sizes="(max-width: 1000px) 100vw, 480px" /></div>
+      </div>
+    </header>
+
+    <div class="container layout">
+      <section class="short" aria-labelledby="in-short">
+        <h2 id="in-short">In short</h2>
+        <p>{data.summary}</p>
+      </section>
+
+      <aside>
+        {
+          data.facts.length > 0 && (
+            <section class="facts">
+              <h2>At a glance</h2>
+              <dl>
+                {data.facts.map((fact) => (
+                  <div>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )
+        }
+        {
+          data.links.length > 0 && (
+            <ul class="links">
+              {data.links.map((link) => (
+                <li>
+                  <a href={link.url} target="_blank" rel="noopener">
+                    {link.label} <Icon name="out" size={15} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        {
+          toc.length > 2 && (
+            <nav class="toc" aria-label="On this page">
+              <h2>On this page</h2>
+              <ol>
+                {toc.map((heading) => (
+                  <li>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+      </aside>
+
+      <div class="main">
+        <div class="prose">
+          {data.video && <Video id={data.video.id} title={data.video.title} slug={article.id} />}
+          <slot />
+        </div>
+
+        {
+          data.faq.length > 0 && (
+            <section class="faq prose" aria-labelledby="faq">
+              <h2 id="faq">Questions and answers</h2>
+              {data.faq.map(({ q, a }) => (
+                <div>
+                  <h3>{q}</h3>
+                  <p>{a}</p>
+                </div>
+              ))}
+            </section>
+          )
+        }
+        {
+          data.sources.length > 0 && (
+            <section class="sources" aria-labelledby="sources">
+              <h2 id="sources">Sources</h2>
+              <ol>
+                {data.sources.map((source) => (
+                  <li>
+                    <a href={source.url} target="_blank" rel="noopener">{source.title}</a><span>{source.publisher}</span>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+        <ul class="tags" aria-label="Topics">{data.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+      </div>
+    </div>
+  </article>
+
+  <section class="section section--tint" aria-labelledby="related">
+    <div class="container">
+      <div class="related-head">
+        <h2 id="related">Keep reading</h2>
+        <a href="/blog/">All articles <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="card-grid">{related.map((other) => <ArticleCard article={other} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding: calc(var(--nav) + clamp(2rem, 5vw, 3.75rem)) 0 clamp(2rem, 5vw, 3.75rem);
+  }
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.86rem;
+    color: var(--panel-text-2);
+  }
+  .crumbs a:hover {
+    color: var(--mint);
+  }
+  h1 {
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.1;
+  }
+  .byline {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.9rem;
+  }
+  .byline :global(img) {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    object-position: 50% 0;
+    border: 1px solid var(--panel-border);
+    border-radius: 50%;
+  }
+  .byline a {
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  .byline small {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--panel-text-2);
+  }
+  .art {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 720px) 290px;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    column-gap: 4rem;
+    max-width: 1160px;
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(4rem, 8vw, 6.5rem);
+  }
+  aside {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--nav) + 28px);
+    max-height: calc(100vh - var(--nav) - 56px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .main {
+    grid-column: 1;
+  }
+  .short {
+    margin-bottom: 2.75rem;
+    padding: 1.4rem 1.6rem;
+    background: var(--green-soft);
+    border-left: 3px solid var(--green);
+  }
+  .short h2,
+  aside h2 {
+    margin-bottom: 0.45rem;
+    font-family: var(--sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: var(--green);
+  }
+  .short p {
+    font-size: 1.1rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .facts dl {
+    border-top: 1px solid var(--border);
+  }
+  .facts dl > div {
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .facts dt {
+    font-size: 0.8rem;
+    color: var(--text-3);
+  }
+  .facts dd {
+    font-size: 0.94rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .links {
+    margin-top: 1.1rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--green);
+  }
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .toc {
+    margin-top: 1.75rem;
+  }
+  .toc a {
+    display: block;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text-2);
+  }
+  .toc a:hover {
+    color: var(--green);
+  }
+
+  .faq {
+    margin-top: 3.25rem;
+  }
+  .faq h3 {
+    margin-top: 1.75rem;
+    font-size: 1.25rem;
+  }
+  .faq p {
+    margin-top: 0.4rem;
+    color: var(--text-2);
+  }
+  .sources {
+    margin-top: 3.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--border);
+  }
+  .sources h2 {
+    font-size: 1.45rem;
+  }
+  .sources ol {
+    margin-top: 0.9rem;
+    padding-left: 1.3rem;
+    list-style: decimal;
+  }
+  .sources li {
+    padding: 0.25rem 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .sources li::marker {
+    color: var(--text-3);
+  }
+  .sources a {
+    color: var(--green);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .sources span {
+    color: var(--text-3);
+  }
+  .sources span::before {
+    content: ' · ';
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+  .related-head h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+  }
+  .related-head a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--green);
+  }
+
+  @media (max-width: 1000px) {
+    .head-grid,
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .layout {
+      grid-template-rows: none;
+      max-width: 760px;
+    }
+    aside {
+      grid-column: 1;
+      grid-row: auto;
+      position: static;
+      max-height: none;
+      margin-bottom: 2.75rem;
+    }
+    .toc {
+      display: none;
+    }
+    .art {
+      max-width: 560px;
+    }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/** The player loads only after a click: until then nothing is requested from YouTube. */
+import Icon from '@/components/Icon.astro';
+import { coverArt } from '@/lib/covers';
+
+interface Props {
+  id: string;
+  title: string;
+  slug: string;
+}
+const { id, title, slug } = Astro.props;
+---
+<figure class="fig" data-video={id}>
+  <a class="poster" href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" aria-label={`Play video: ${title}`}>
+    <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={coverArt(slug)} />
+    <span class="play"><Icon name="play" size={30} /></span>
+  </a>
+  <figcaption>{title}. The video loads from YouTube when you press play.</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((figure) => {
+    const poster = figure.querySelector<HTMLAnchorElement>('.poster')!;
+    poster.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${figure.dataset.video}?autoplay=1`;
+      frame.title = poster.getAttribute('aria-label') ?? 'Video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0';
+      poster.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>
+
+<style>
+  .poster {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+  .poster svg:first-child {
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+  }
+  .play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .play::before {
+    content: '';
+    position: absolute;
+    width: 76px;
+    height: 76px;
+    background: var(--panel-text);
+    border-radius: 50%;
+    transition: background var(--ease);
+  }
+  .poster:hover .play::before {
+    background: var(--mint);
+  }
+  .play :global(svg) {
+    position: relative;
+    color: #0e100f;
+  }
+</style>

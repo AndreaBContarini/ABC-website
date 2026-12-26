@@ -1,0 +1,13 @@
+---
+/** Dark frame shared by every figure: a title, the drawing, a note. */
+interface Props {
+  title: string;
+  note?: string;
+}
+const { title, note } = Astro.props;
+---
+<figure class="fig">
+  <p class="fig-title">{title}</p>
+  <div class="fig-body"><slot /></div>
+  {note && <figcaption set:html={note} />}
+</figure>

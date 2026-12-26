@@ -1,0 +1,100 @@
+---
+title: "A RAG agent that sends easy questions to the cheap model"
+seoTitle: "Cost-optimized RAG agent with LLM routing"
+description: "How I built a RAG agent over PDF files that routes simple questions to Llama 3 on Groq and hard ones to GPT-4, and what the savings estimate is worth."
+summary: "This agent answers questions about a folder of PDF files. A few plain rules decide which model answers: Llama 3 8B on Groq for simple questions, GPT-4 for the rest. If seven questions in ten are simple, I estimate a saving of 60 to 80% compared with GPT-4 alone."
+date: 2025-07-01
+updated: 2026-12-26
+section: research
+tags: ["RAG", "LLM routing", "LangChain", "Supabase", "Python"]
+facts:
+  - { label: "Documents", value: "PDF, split into 800-character chunks" }
+  - { label: "Vector store", value: "Supabase with pgvector, 1,536 dimensions" }
+  - { label: "Models", value: "Llama 3 8B on Groq, GPT-4 on OpenAI" }
+  - { label: "Estimated saving", value: "60 to 80%, not measured" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/RAG_pdf_AGENT" }
+faq:
+  - q: "What is LLM routing?"
+    a: "It is a step that looks at each question before any model answers it and picks the model to use. Short factual questions go to a small, cheap model, and questions that need reasoning go to a larger one."
+  - q: "How much can routing save in a RAG system?"
+    a: "It depends almost entirely on the share of simple questions. When the small model costs close to nothing next to the large one, sending 70% of the questions to it saves roughly 70% of the model bill."
+  - q: "Do you need a language model to route the questions?"
+    a: "No. This project uses rules on length, keywords and punctuation, which cost nothing and take no time. A small classifier is more accurate and is the better choice once there are real questions to train or test it on."
+sources:
+  - { title: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks", url: "https://arxiv.org/abs/2005.11401", publisher: "Lewis et al., 2020" }
+related: ["ai-file-operations-agent", "kerby-email-agent-kerberos-energy"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Bars from '@/components/figures/Bars.astro';
+
+## Why one model is too many
+
+Most questions people ask a document assistant are short. "How many players can play?" "What does the warranty cover?" The answer sits in one paragraph, and a small model reads it as well as a large one. A few questions need the model to compare sections or follow a chain of rules, and there the large model earns its price.
+
+If every question goes to GPT-4, the short ones pay for ability they never use. So I built an agent that answers questions about PDF files and chooses the model one question at a time.
+
+## How the agent works
+
+Retrieval-augmented generation, or RAG, means looking up the relevant passages first and then asking the model to answer from those passages alone. The first half of the work happens once, when the files are loaded.
+
+<Flow
+  title="Loading the documents"
+  steps={[
+    { label: 'Read', detail: 'PyPDF loads every PDF in the folder' },
+    { label: 'Split', detail: '800 characters per chunk, 80 shared with the next' },
+    { label: 'Embed', detail: 'OpenAI turns each chunk into 1,536 numbers' },
+    { label: 'Store', detail: 'Supabase, with the pgvector extension', accent: true },
+  ]}
+/>
+
+The second half runs at every question. The agent embeds the question, takes the five closest chunks and passes them to a model together with the question.
+
+<Flow
+  title="Answering a question"
+  steps={[
+    { label: 'Question', detail: 'Typed in the terminal' },
+    { label: 'Retrieve', detail: 'The five closest chunks' },
+    { label: 'Route', detail: 'Plain rules, no model involved', accent: true },
+  ]}
+  branches={[
+    { when: 'Looks simple', label: 'Llama 3 8B on Groq', detail: 'Fast and very cheap', accent: true },
+    { when: 'Everything else', label: 'GPT-4 on OpenAI', detail: 'If the call fails, Groq takes over' },
+  ]}
+  note="The model can also be forced from the command line, which is handy to compare the two answers."
+/>
+
+## The rules behind the choice
+
+The router is a function with a handful of rules. A question counts as simple when at least one of these is true:
+
+- it is shorter than 50 characters
+- it contains a word from a list, such as "who", "when", "how much" or "price" in Italian
+- it has a single question mark and fewer than ten words
+
+I chose rules because they are free, instant and easy to read. They also make visible mistakes. The keyword check looks for the letters anywhere in the text, so the Italian word *chi* ("who") is also found inside *macchina* ("car"), and a long, hard question about a car can end up at the small model. Matching whole words would fix that case. A small classifier tested on real questions would fix many more.
+
+## What the saving is worth
+
+I estimated a saving of 60 to 80% compared with GPT-4 for everything. It is an estimate, made on 100 questions a day with 70 of them simple. The code does not record tokens or cost, so I have no measured figure to offer.
+
+The reasoning is easy to check. Next to GPT-4, the small model costs so little that its share of the bill almost disappears. What remains is the share of questions that still go to the large one.
+
+<Bars
+  title="Model bill compared with GPT-4 for every question"
+  max={100}
+  bars={[
+    { label: 'No routing', value: 100, text: '100%' },
+    { label: 'Half of the questions are simple', value: 50, text: '~50%' },
+    { label: '70% are simple, my assumption', value: 30, text: '~30%', accent: true },
+  ]}
+  note="Arithmetic, not a measurement. It assumes questions of similar length and a price close to zero for the small model."
+/>
+
+The share of simple questions decides everything, and it changes with the users. A help desk may be at 90%, a legal team at 20%. Before building a router I would now log a few hundred real questions and count.
+
+## What I would change today
+
+The project does its job as a prototype, and it has clear limits. Loading the same files twice stores the chunks twice, unless the database is reset first. There are no automatic tests. The answers have not been scored against a set of questions with known answers, and that is the first thing I would add: without it, nobody can say whether the cheap model is good enough on the questions it receives.
+
+At Martes AI we build this kind of system for companies, and the order of work is the lesson I kept. Collect real questions, score the answers, then cut the cost.

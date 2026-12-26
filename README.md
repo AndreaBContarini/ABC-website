@@ -1,111 +1,97 @@
 <p align="center">
   <a href="https://andre-personal-website.martes-ai.workers.dev">
-    <img src=".github/readme/banner.svg" alt="Andrea Belli Contarini: Physicist, AI Solutions Architect, Co-founder and CTO at Martes AI" width="100%">
+    <img src=".github/readme/banner.svg" alt="Andrea Belli Contarini, physicist, co-founder and CTO of Martes AI" width="100%">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://andre-personal-website.martes-ai.workers.dev"><img alt="Website" src="https://img.shields.io/badge/website-live-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
-  <a href="https://www.martes-ai.com"><img alt="Martes AI" src="https://img.shields.io/badge/Martes%20AI-Co--founder%20%26%20CTO-111a3a?style=for-the-badge"></a>
-  <a href="https://www.linkedin.com/in/andreabellicontarini/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+  <a href="https://andre-personal-website.martes-ai.workers.dev"><b>Website</b></a> ·
+  <a href="https://andre-personal-website.martes-ai.workers.dev/blog/"><b>Articles</b></a> ·
+  <a href="https://www.martes-ai.com"><b>Martes AI</b></a> ·
+  <a href="https://www.linkedin.com/in/andreabellicontarini/"><b>LinkedIn</b></a>
 </p>
 
-<p align="center">
-  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black">
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white">
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white">
-  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white">
-  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers%20%2B%20AutoRAG-F38020?logo=cloudflare&logoColor=white">
-</p>
+My personal website: who I am, what I have built and what I write about AI in companies.
+It is a static site made with [Astro](https://astro.build), served by a Cloudflare Worker.
 
----
+## What's inside
 
-## 📣 Latest news
+| Page | Route | What you'll find |
+|---|---|---|
+| Home | `/` | Who I am, what I work on, case studies, contacts |
+| Personal blog | `/blog/` | All the articles, with a filter by section |
+| Research & AI Projects | `/research-projects/` | AI agents, RAG, computer vision, physics, essays |
+| AI Automation Solutions | `/automation-projects/` | Automations built for companies |
+| CV | `/cv/` | Experience and education, with the PDF |
+| Search | `/search/` | Search across all the articles |
 
-> [!IMPORTANT]
-> **I'm building the Martes AI Company Brain.**
-> It connects everything a company knows (documents, CRM, ERP, calls, email) and makes it answerable in plain language, for every team.
-> 👉 See what we're building at **[martes-ai.com](https://www.martes-ai.com)**.
+The "Blog" menu also links to the [Martes AI blog](https://www.martes-ai.com/blog/), in Italian.
 
----
-
-## 👋 About
-
-Physicist turned AI Solutions Architect.
-I'm the Co-founder and CTO of [Martes AI](https://www.martes-ai.com), an Italian tech company that builds AI-powered software for business processes.
-This repo is my personal website: research projects, AI automation work, portfolio and CV in one place.
-
-## 🗺️ What's inside
-
-| | Page | Route | What you'll find |
-|---|---|---|---|
-| 🏠 | **Home** | `/` | Who I am, what I'm working on, links to Martes AI. |
-| 🔬 | **Research & AI projects** | `/research-projects` | Deep dives: RAG agents, autonomous agents, computer vision, physics and ML. |
-| ⚙️ | **AI automation** | `/automation-projects` | Real automation workflows, written up as articles. |
-| 🗂️ | **Portfolio** | `/portfolio` | All projects at a glance. |
-| 📄 | **CV** | `/cv` | Experience and education, with downloadable PDF. |
-| 🔎 | **AI search** | `/search` | Ask a question about my work, answered from the site's content. |
-
-## 🏗️ Architecture
+## How it works
 
 ```mermaid
 flowchart LR
-    U["👤 Visitor"] --> W["⚡ Cloudflare Worker<br/>src/worker.ts"]
-    W -->|"pages and assets"| A["📦 Static build<br/>dist/ (React + Vite)"]
-    W -->|"/api/search"| R["🧠 Cloudflare AutoRAG"]
-    W -->|"/content/*"| H["📝 Plain HTML<br/>for crawlers"]
-    R --> W
+    M["Articles<br/>src/content/projects/*.mdx"] --> B["astro build"]
+    B --> D["dist/<br/>HTML, sitemaps, RSS, llms.txt, preview images"]
+    V["Visitor"] --> W["Cloudflare Worker<br/>src/worker.ts"]
+    W --> D
+    W -->|"/api/search"| R["Cloudflare AutoRAG"]
 ```
 
-- The React app is built by Vite into `dist/` and served as static assets with single-page routing.
-- The same Worker answers `/api/search` through Cloudflare AutoRAG, which powers the search page.
-- `/content/research-projects` and `/content/automation-projects` return plain HTML versions of the projects, easy for search engines and AI crawlers to read.
+- Every page is plain HTML. There is no framework in the browser, no cookies and no tracking.
+- Structured data, sitemaps, RSS, `llms.txt`, `llms-full.txt` and the social preview images are generated from the articles at build time.
+- The search page works in the browser on `search-index.json`. `/api/search` is a separate endpoint backed by AutoRAG.
 
-## 🚀 Getting started
+## Getting started
 
-**Prerequisites:** Node.js 18+ and npm.
+You need Node.js 22.6 or later.
 
 ```bash
 git clone https://github.com/AndreaBContarini/ABC-website.git
 cd ABC-website
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:4321
 ```
 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Local dev server with hot reload. |
-| `npm run build` | Production build into `dist/`. |
-| `npm run preview` | Serves the production build locally. |
-| `npm run lint` | ESLint over the whole project. |
-| `npx wrangler deploy` | Deploys the Worker and the `dist/` assets to Cloudflare (run `npm run build` first). |
+| `npm run dev` | Local server with live reload |
+| `npm run build` | Production build into `dist/` |
+| `npm run typecheck` | Type checks for the site and the Worker |
+| `npm test` | Tests on the built site (run the build first) |
+| `npm run check` | Type checks, build and tests, in this order |
+| `npm run deploy` | Runs `check`, then publishes to Cloudflare |
 
-<details>
-<summary><b>Project structure</b></summary>
+## Adding an article
+
+1. Create `src/content/projects/<slug>.mdx`. The file name becomes the URL and must not change after publishing.
+2. Fill in the front matter. The fields are described in `src/content.config.ts`, and the build stops if one is missing or too long.
+3. Set `section` to `research` or `automation`. It decides the section and the URL.
+4. Optional: draw a cover in `src/lib/covers.ts`, and use the ready-made figures in `src/components/figures/`.
+5. Run `npm run deploy`.
+
+Lists, sitemaps, RSS, the search index and `llms.txt` update by themselves.
+
+## Project structure
 
 ```text
-ABC-website/
-├── public/            # images, CV PDFs, robots.txt, sitemap.xml
+├── public/               fonts, CV, redirects, headers
 ├── src/
-│   ├── App.tsx        # routes and home page
-│   ├── components/    # Navbar, Footer, ProjectCard
-│   ├── pages/         # Research, Automation, Portfolio, CV, Search
-│   └── worker.ts      # Cloudflare Worker: assets, /api/search, /content/*
-├── wrangler.toml      # Worker config (assets + AI binding)
-└── vite.config.ts
+│   ├── content/projects/ the articles
+│   ├── components/       navigation, cards, figures
+│   ├── layouts/          base page and article page
+│   ├── lib/              site data, structured data, covers, search
+│   ├── pages/            routes and generated files
+│   ├── styles/           colours, type, article styles
+│   └── worker.ts         Cloudflare Worker
+├── tests/                checks on the built site
+└── wrangler.toml         Worker configuration
 ```
 
-</details>
+## Contact
 
-## 📬 Contact
+[andrea@martes-ai.com](mailto:andrea@martes-ai.com) · [LinkedIn](https://www.linkedin.com/in/andreabellicontarini/) · [GitHub](https://github.com/AndreaBContarini)
 
-<p>
-  <a href="https://www.martes-ai.com"><img alt="Martes AI" src="https://img.shields.io/badge/-martes--ai.com-111a3a?style=flat-square"></a>
-  <a href="https://www.linkedin.com/in/andreabellicontarini/"><img alt="LinkedIn" src="https://img.shields.io/badge/-LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
-  <a href="https://github.com/AndreaBContarini"><img alt="GitHub" src="https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white"></a>
-  <a href="mailto:andreabcontarini@gmail.com"><img alt="Email" src="https://img.shields.io/badge/-Email-EA4335?style=flat-square&logo=gmail&logoColor=white"></a>
-</p>
-
-## 📄 License
+## License
 
 MIT License.

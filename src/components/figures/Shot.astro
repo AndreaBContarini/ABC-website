@@ -1,0 +1,39 @@
+---
+/** A screenshot or a plot, framed like the other figures. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Figure from './Figure.astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  title: string;
+  note?: string;
+  /** Plots with a white background need some air around them. */
+  light?: boolean;
+  /** Tall images would fill the whole screen. */
+  maxWidth?: number;
+}
+const { src, alt, title, note, light = false, maxWidth } = Astro.props;
+const widths = [480, 800, 1200, 1600].filter((width) => width < src.width);
+---
+<Figure title={title} note={note}>
+  <div class:list={['frame', { light }]} style={maxWidth && `max-width:${maxWidth}px`}>
+    <Image src={src} alt={alt} widths={[...widths, src.width]} sizes="(max-width: 760px) 100vw, 720px" />
+  </div>
+</Figure>
+
+<style>
+  .frame {
+    margin: 0 auto;
+  }
+  .frame :global(img) {
+    width: 100%;
+    border-radius: 4px;
+  }
+  .light {
+    padding: 0.75rem;
+    background: #fff;
+    border-radius: 4px;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+/** Shared dark panel for the static figures: drawing on the left, caption on the right. */
+interface Props { svg: string; title: string; text: string }
+const { svg, title, text } = Astro.props;
+---
+
+<figure class="fig">
+  <div class="fr-art" set:html={svg} />
+  <figcaption>
+    <span class="fr-title">{title}</span>
+    <span class="fr-text">{text}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .fig {
+    display: grid; grid-template-columns: minmax(0, 1fr); margin: 2rem 0; padding: 0; overflow: hidden;
+    color: #fafaf8; border: 1px solid rgb(250 250 248 / 0.1);
+    background: radial-gradient(90% 75% at 35% 108%, rgb(20 83 45 / 0.85), rgb(20 83 45 / 0) 70%), #0e100f;
+  }
+  .fr-art { display: flex; align-items: center; min-width: 0; }
+  .fr-art :global(svg) { display: block; width: 100%; height: auto; margin: 0; }
+  figcaption {
+    display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; margin: 0; padding: 1rem 1.25rem 1.2rem;
+    border-top: 1px solid rgb(250 250 248 / 0.1); text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif;
+  }
+  .fr-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #fafaf8; }
+  .fr-text { font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  @media (min-width: 700px) {
+    .fig { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+    figcaption { border-top: 0; border-left: 1px solid rgb(250 250 248 / 0.1); }
+  }
+</style>

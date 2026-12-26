@@ -1,0 +1,78 @@
+---
+title: "Molecular dynamics from scratch: 512 particles in C++"
+seoTitle: "Lennard-Jones molecular dynamics in C++"
+description: "A molecular dynamics simulation written in C++: 512 Lennard-Jones particles, two thermostats, and a test that proves the integrator is second order."
+summary: "I wrote a C++ program that moves 512 particles attracting and repelling each other through the Lennard-Jones potential. The energy error grows with the square of the time step, as the theory requires, and pressure and energy come close to the values published by Johnson and colleagues in 1993."
+date: 2024-01-01
+updated: 2026-12-26
+section: research
+tags: ["Computational physics", "C++", "Molecular dynamics", "Simulation"]
+facts:
+  - { label: "Particles", value: "512, in a periodic cubic box" }
+  - { label: "Reduced temperature", value: "1.4" }
+  - { label: "Reduced density", value: "0.1 to 0.4" }
+  - { label: "Time step", value: "0.004, for 20,000 to 30,000 steps" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/MD_simulation" }
+  - { label: "Full report (PDF, Italian)", url: "https://github.com/AndreaBContarini/MD_simulation/blob/main/Article.pdf" }
+faq:
+  - q: "What is the Lennard-Jones potential?"
+    a: "It is a simple formula for the energy between two neutral atoms. They attract each other weakly at a distance and repel strongly when they get too close, with an equilibrium distance in between."
+  - q: "How do you check that a molecular dynamics code is correct?"
+    a: "Two tests catch most errors. The fluctuation of the total energy must shrink with the square of the time step, and quantities such as pressure must match published values for the same temperature and density."
+  - q: "Why use a Nosé-Hoover thermostat?"
+    a: "Rescaling the velocities fixes the temperature but suppresses its natural fluctuations. The Nosé-Hoover method adds a variable that exchanges heat with the system, so the fluctuations are those of a real system in contact with a heat bath."
+sources:
+  - { title: "The Lennard-Jones equation of state revisited", url: "https://doi.org/10.1080/00268979300100411", publisher: "Johnson, Zollweg and Gubbins, Molecular Physics, 1993" }
+  - { title: "Reversible multiple time scale molecular dynamics", url: "https://doi.org/10.1063/1.463137", publisher: "Tuckerman, Berne and Martyna, The Journal of Chemical Physics, 1992" }
+related: ["jet-flavor-tagging", "ml-nmr-imaging"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import EnergyError from '@/components/figures/EnergyError.astro';
+
+## A gas in a box
+
+Molecular dynamics is a simple idea. Put some particles in a box, compute the force on each one, move everything by a tiny step, and repeat thousands of times. Averages over the steps then give you pressure and energy, as if you had measured a real gas.
+
+I wrote the program from scratch in C++, for the Computing Methods for Physics course of my master's degree. It has 512 particles that interact through the Lennard-Jones potential: they repel when too close and attract weakly when a little further apart.
+
+Two standard tricks keep the calculation small. The box is periodic, so a particle that leaves on one side comes back on the other, and there are no walls. And particles more than 2.5 diameters apart ignore each other, with a correction for the small energy lost this way.
+
+## One step in time
+
+The choice that matters most is how to move the particles. I used the scheme of Tuckerman, Berne and Martyna, which for this system becomes the well-known velocity Verlet method.
+
+<Flow
+  title="One time step"
+  steps={[
+    { label: 'Half kick', detail: 'Update the velocities with the current forces' },
+    { label: 'Drift', detail: 'Move the particles and wrap them into the box' },
+    { label: 'Forces', detail: 'Compute them again in the new positions', accent: true },
+    { label: 'Half kick', detail: 'Finish updating the velocities' },
+  ]}
+  note="Run backwards, the same steps return the system to where it started. This is why the energy does not drift."
+/>
+
+## Testing the integrator
+
+Without a thermostat, the total energy should stay constant. In a simulation it wobbles, because time moves in steps. For a second-order method the theory says exactly how: double the step and the wobble becomes four times larger.
+
+I ran the same system with six time steps and measured the fluctuation of the energy each time.
+
+<EnergyError />
+
+The points fall on a straight line when plotted against the square of the time step, and the line passes through zero within its error. If there had been a mistake in the forces or in the order of the updates, this plot would have shown it.
+
+## Keeping the temperature
+
+To compare with published data, the temperature has to stay fixed. I tried two methods.
+
+**Velocity rescaling** multiplies all the speeds by the same factor so that the temperature is right at every step. It is crude and it works well to bring the system to equilibrium, which took about 5,000 steps.
+
+**The Nosé-Hoover thermostat** adds one more variable that behaves like a heat reservoir. The temperature is right on average and free to fluctuate, as in nature.
+
+## The comparison
+
+I computed pressure and potential energy at a reduced temperature of 1.4 and at densities from 0.1 to 0.4, and compared them with the equation of state of Johnson, Zollweg and Gubbins. Both methods came close to the published values, and the curves obtained with the thermostat overlap better.
+
+The force calculation checks every pair of particles, about 130,000 pairs at each step. With 512 particles that is fine. For a larger system I would add neighbour lists, which skip the pairs that are too far apart to matter.

@@ -1,0 +1,153 @@
+---
+/**
+ * Steps in a row that become a column on a phone. With `branches`, the last
+ * step splits into alternatives, each with the condition that leads to it.
+ */
+import Figure from './Figure.astro';
+
+interface Step {
+  label: string;
+  detail?: string;
+  /** Marks the step the text talks about. */
+  accent?: boolean;
+}
+interface Props {
+  title: string;
+  note?: string;
+  steps: Step[];
+  branches?: (Step & { when?: string })[];
+}
+const { title, note, steps, branches = [] } = Astro.props;
+---
+<Figure title={title} note={note}>
+  <ol class="steps" style={`--n:${steps.length}`}>
+    {
+      steps.map((step) => (
+        <li class:list={['box', { accent: step.accent }]}>
+          <strong>{step.label}</strong>
+          {step.detail && <span>{step.detail}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  {
+    branches.length > 0 && (
+      <ul class="branches" style={`--n:${branches.length};--steps:${steps.length}`}>
+        {branches.map((branch) => (
+          <li>
+            {branch.when && <em>{branch.when}</em>}
+            <div class:list={['box', { accent: branch.accent }]}>
+              <strong>{branch.label}</strong>
+              {branch.detail && <span>{branch.detail}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</Figure>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  .box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.85rem 0.9rem;
+    background: var(--panel-2);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+  }
+  .box.accent {
+    border-color: var(--mint);
+  }
+  .box strong {
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--panel-text);
+  }
+  .box span {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--panel-text-2);
+  }
+  .steps .box + .box::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-1.75rem + 5px);
+    width: calc(1.75rem - 12px);
+    border-top: 1.5px solid var(--mint);
+  }
+  .steps .box + .box::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - 3.25px);
+    left: -13px;
+    width: 6px;
+    height: 6px;
+    border: solid var(--mint);
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+  }
+  .branches {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.4rem;
+    padding-top: 1.4rem;
+    border-top: 1.5px solid var(--mint);
+  }
+  .branches::before {
+    content: '';
+    position: absolute;
+    /* Under the middle of the last step. */
+    left: calc(100% - (100% - (var(--steps) - 1) * 1.75rem) / (2 * var(--steps)));
+    bottom: 100%;
+    height: 1.4rem;
+    border-left: 1.5px solid var(--mint);
+  }
+  .branches li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .branches em {
+    font-size: 0.8rem;
+    font-style: normal;
+    line-height: 1.4;
+    color: var(--mint);
+  }
+  .branches .box {
+    flex: 1;
+  }
+  @media (max-width: 660px) {
+    .steps,
+    .branches {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .branches::before {
+      left: 50%;
+    }
+    .steps .box + .box::before {
+      top: -1.4rem;
+      left: 50%;
+      width: 0;
+      height: calc(1.4rem - 3px);
+      border-top: 0;
+      border-left: 1.5px solid var(--mint);
+    }
+    .steps .box + .box::after {
+      top: -10px;
+      left: calc(50% - 2.75px);
+      transform: rotate(135deg);
+    }
+  }
+</style>

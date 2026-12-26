@@ -1,0 +1,38 @@
+---
+import Base from '@/layouts/Base.astro';
+import { SITE } from '@/lib/site';
+---
+<Base title={`Page not found | ${SITE.name}`} description="This page does not exist or has moved. The articles are all in the blog." noindex>
+  <section class="panel page-head">
+    <div class="container">
+      <p class="overline">Error 404</p>
+      <h1>This page is not here</h1>
+      <p>The address may be mistyped, or the page may have moved. The articles are all in the blog.</p>
+      <div class="actions">
+        <a class="btn btn--solid" href="/blog/">Go to the blog</a>
+        <a class="btn btn--line" href="/search/">Search</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head {
+    min-height: 72vh;
+    display: grid;
+    align-items: center;
+  }
+  .page-head > .container {
+    width: 100%;
+  }
+  .page-head .overline {
+    margin: 0 0 0.75rem;
+    font-size: 0.86rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+</style>

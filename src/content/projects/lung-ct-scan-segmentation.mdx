@@ -1,0 +1,77 @@
+---
+title: "Lung scans and COVID-19: finding the lesions with a U-Net"
+seoTitle: "Lung CT segmentation with U-Net and PyTorch"
+description: "A U-Net trained on 750 CT slices of COVID-19 patients to separate healthy lung from lesions. Mean IoU 76%, and a flaw in the split that I would fix today."
+summary: "In 2022 two fellow students and I trained a U-Net to colour every pixel of a lung CT scan: background, healthy lung, ground-glass opacity or consolidation. It reached a mean IoU of 76% on the test set. We split the data after augmenting it, so the true figure is probably lower."
+date: 2022-09-01
+updated: 2026-12-26
+section: research
+tags: ["Medical imaging", "U-Net", "PyTorch", "Image segmentation", "Deep learning"]
+facts:
+  - { label: "Data", value: "750 annotated CT slices, 512 × 512 pixels" }
+  - { label: "Classes", value: "4, assigned pixel by pixel" }
+  - { label: "Training", value: "35 epochs, about 100 minutes on free Colab" }
+  - { label: "Result", value: "Mean IoU 76%, probably optimistic" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/ML-Lungs_Segmentation" }
+faq:
+  - q: "What is a U-Net?"
+    a: "It is a neural network for segmentation. One half shrinks the image to understand what is in it, the other half enlarges it again to say where, and direct connections between the two halves keep the fine detail."
+  - q: "What does an IoU of 76% mean?"
+    a: "IoU stands for intersection over union. It compares the predicted area with the one drawn by the doctors: 100% means that they coincide and 0% that they do not touch."
+  - q: "Why must data be split before augmentation?"
+    a: "If you rotate and flip the images first and split afterwards, copies of the same scan end up both in training and in the test. The model is then tested on images it has almost seen, and the score is too high."
+sources:
+  - { title: "U-Net: Convolutional Networks for Biomedical Image Segmentation", url: "https://arxiv.org/abs/1505.04597", publisher: "Ronneberger, Fischer and Brox, 2015" }
+related: ["ml-nmr-imaging", "beyblade-detection-tracking"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Shot from '@/components/figures/Shot.astro';
+import examples from './images/lung-ct-scan-segmentation/examples.png';
+
+## Reading a scan, pixel by pixel
+
+A CT scan of a patient with COVID-19 can show two kinds of lesion. Ground-glass opacity is a light haze in which the vessels are still visible. Consolidation is denser, and it hides them. How much of the lung they cover says a lot about how serious the case is, but measuring it by hand means drawing outlines on hundreds of images.
+
+With Damiano Barcaro and Alessandro Ciorra, I trained a network to draw them. For each pixel it chooses one of four labels: background, healthy lung, ground-glass opacity or consolidation.
+
+## The data
+
+We started from 750 slices of 512 by 512 pixels, taken from a Chinese collection and annotated by doctors. It is a small set for a network, so we added rotated and mirrored copies until we had 3,000 images.
+
+<Flow
+  title="From the scans to the masks"
+  steps={[
+    { label: '750 slices', detail: 'Annotated pixel by pixel' },
+    { label: 'Augment', detail: 'Rotations and flips, up to 3,000' },
+    { label: 'Split', detail: '80% training, 10% validation, 10% test', accent: true },
+    { label: 'U-Net', detail: '35 epochs with Adam' },
+  ]}
+  note="The order of the second and third step is a mistake. More about it below."
+/>
+
+## The network
+
+The U-Net was designed for medical images, where examples are few and the outline matters. The first half reduces the image step by step and learns what is in it. The second half brings it back to full size and says where. Connections between the two halves carry over the detail that would be lost on the way.
+
+Training took about 100 minutes on the free version of Google Colab, which also set the limits: five images at a time, 35 epochs and no more.
+
+## The result
+
+On the test set the mean IoU was 76%. IoU measures how well the predicted area overlaps the one drawn by the doctors.
+
+<Shot
+  src={examples}
+  alt="Two rows of three images: the original CT slice, the mask drawn by the doctors and the mask predicted by the network, which look almost the same"
+  title="Two examples"
+  light
+  note="From left to right: the scan, the doctors' mask and the network's mask. Lighter grey means a denser lesion."
+/>
+
+## The flaw
+
+We made the rotated copies first and split the images afterwards. So a scan can be in the training set while its mirrored copy is in the test set, and the network is examined on something it has nearly seen. The 76% is therefore likely to be too generous, and I cannot say by how much without repeating the training.
+
+There is a second trap. Slices of the same patient look very much alike, so the right way is to split by patient: everyone's scans go either to training or to the test, never to both. Then come the augmented copies, for the training set only.
+
+I did not see it in 2022. Today it is the first thing I check in any model evaluation, mine or someone else's: could the test have leaked into the training?

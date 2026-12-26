@@ -1,0 +1,83 @@
+---
+title: "An AI agent that manages files, written without a framework"
+seoTitle: "AI file operations agent with ReAct and MCP"
+description: "A file agent built from scratch on the ReAct pattern: five tools, at most five steps, a cheap model that screens requests, and an MCP server for Claude."
+summary: "You ask in plain language, and the agent lists, reads, writes or deletes files to do it. I wrote the reasoning loop by hand to understand it, then rebuilt the same agent with Pydantic AI. A small model screens every request and the tools cannot leave one folder."
+date: 2025-06-01
+updated: 2026-12-26
+section: research
+tags: ["AI agents", "ReAct", "MCP", "Pydantic AI", "Python"]
+facts:
+  - { label: "Main model", value: "GPT-4o" }
+  - { label: "Request screening", value: "Llama 3.1 8B on Groq" }
+  - { label: "Tools", value: "5, limited to one folder" }
+  - { label: "Steps per request", value: "5 at most" }
+  - { label: "Tests", value: "40, of which 39 pass and 1 is skipped" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/File_Operations_Agent" }
+faq:
+  - q: "What is a ReAct agent?"
+    a: "It is an agent that alternates reasoning and action. The model decides what to do, calls a tool, reads the result and decides again, until it can answer or runs out of steps."
+  - q: "Should I use a framework to build an AI agent?"
+    a: "Write the loop by hand once, because it is short and it shows where things go wrong. For software that others will maintain, a framework such as Pydantic AI saves work on validation, retries and typed results."
+  - q: "How do you stop an agent from touching the wrong files?"
+    a: "The limit must be in the tools, not in the prompt. Here every path is resolved and checked against one base folder before anything is opened, so a request to leave that folder fails whatever the model says."
+sources:
+  - { title: "ReAct: Synergizing Reasoning and Acting in Language Models", url: "https://arxiv.org/abs/2210.03629", publisher: "Yao et al., 2022" }
+  - { title: "Model Context Protocol documentation", url: "https://modelcontextprotocol.io/", publisher: "Model Context Protocol" }
+related: ["cost-optimized-rag-agent", "kerby-email-agent-kerberos-energy"]
+---
+import Flow from '@/components/figures/Flow.astro';
+
+## What it does
+
+You type a request such as "find the last file I changed and tell me what is in it". The agent works out that it needs a list of the files with their dates, picks the most recent one, reads it and writes the answer. Nobody told it those steps.
+
+I built it to understand what happens inside an agent. Frameworks hide the loop, and the loop is the interesting part.
+
+## The loop
+
+The pattern is called ReAct, short for reasoning and acting. The model never touches a file. It says which tool it wants and with which arguments, my code runs the tool, and the result goes back to the model as new text to read.
+
+<Flow
+  title="From request to answer"
+  steps={[
+    { label: 'Screen', detail: 'A small model rejects unsafe or unrelated requests' },
+    { label: 'Reason', detail: 'GPT-4o picks a tool and its arguments', accent: true },
+    { label: 'Act', detail: 'The code runs the tool inside one folder' },
+    { label: 'Observe', detail: 'The result goes back to GPT-4o' },
+    { label: 'Answer', detail: 'Or another round, up to five' },
+  ]}
+  note="Reason, act and observe repeat until the model can answer. The limit of five rounds keeps a confused agent from running, and spending, forever."
+/>
+
+The agent has five tools: list the files with their details, read one, write one, delete one, and answer a question about the content of several. It also remembers the last three exchanges, so "now delete it" works.
+
+When a question sounds easy, a model may answer from memory and invent the content of a file. So the agent forces a tool call for every request that is about files.
+
+## Safety sits in the tools
+
+An agent that can delete files needs limits that hold even when the model is wrong.
+
+The first limit is the screening step. A small Llama model on Groq reads the request before GPT-4o does and turns away what is dangerous or unrelated. If Groq is not available, GPT-4o does the check, and if that fails too, a list of keywords does.
+
+The second limit is the one I trust. Each tool resolves the full path it receives and refuses anything outside the base folder. A path like `../../etc/passwd` fails in the code, before any model has a say.
+
+## The same agent, twice
+
+After the hand-written version I rebuilt the agent with Pydantic AI, with the same tools and the same interface.
+
+| | Hand-written loop | Pydantic AI |
+|---|---|---|
+| Who runs the loop | My code | The framework |
+| Checking the tool arguments | By hand | From the Python types |
+| When something breaks | Every step is visible | The framework's logs |
+| Good for | Learning, full control | Software that others will maintain |
+
+The second version is shorter and I would start from it for a real product. I would not have understood it as well without the first.
+
+## Using it from Claude
+
+The tools are also available through an MCP server. MCP, the Model Context Protocol, is a common way to offer tools to an AI application, so Claude Desktop can connect and manage the same folder from its chat window.
+
+The project has 40 tests that run offline, with no calls to paid models. On my last run 39 passed and one was skipped.

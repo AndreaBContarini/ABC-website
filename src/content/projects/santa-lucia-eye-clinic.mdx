@@ -1,0 +1,80 @@
+---
+title: "Bookings and email at the Santa Lucia Eye Clinic"
+seoTitle: "AI for a medical clinic: bookings and email"
+description: "An eye clinic in Cosenza uses a chatbot for bookings and AI that sorts its inbox into six categories. Replies are about 60% faster, with half the admin work."
+summary: "The Santa Lucia Eye Clinic in Cosenza struggled to keep up with booking requests and email. We built a chatbot that collects booking requests on the website and a workflow that sorts the inbox into six categories. Replies became about 60% faster and administrative work fell by more than half."
+date: 2025-03-20
+updated: 2026-12-26
+section: automation
+tags: ["Healthcare", "Chatbot", "Email triage", "Voiceflow", "Make"]
+facts:
+  - { label: "Client", value: "Santa Lucia Eye Clinic, Cosenza" }
+  - { label: "Reply times", value: "About 60% shorter" }
+  - { label: "Administrative work", value: "Down by more than 50%" }
+  - { label: "Sorting accuracy", value: "Over 95%" }
+  - { label: "Built with", value: "Voiceflow and Make" }
+links:
+  - { label: "Case study on martes-ai.com", url: "https://www.martes-ai.com/en/case-studies/automazione-ai-clinica-oculistica-santa-lucia/" }
+video: { id: "nQenVuDQRvI", title: "How the email automation works, in Italian" }
+faq:
+  - q: "What can a medical clinic automate with AI?"
+    a: "The safest place to start is administration: booking requests, common questions about hours and services, and sorting the inbox. Diagnosis and medical advice stay with the doctors."
+  - q: "How does AI sort incoming emails?"
+    a: "A language model reads the subject and the text and picks one of a fixed set of categories. Each category has its own path: a folder, a person to notify or a draft reply."
+related: ["kerby-email-agent-kerberos-energy", "whatsapp-reporting-buildup-fm"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Shot from '@/components/figures/Shot.astro';
+import scenario from './images/santa-lucia-eye-clinic/make-scenario.png';
+
+## A front desk that could not keep up
+
+The Santa Lucia Eye Clinic in Cosenza received requests from every side. Patients wrote to book, to move an appointment or to ask about opening hours. In the same inbox came CVs, invoices, advertising and complaints. Somebody had to read all of it to find the messages that could not wait.
+
+We worked on the two places where requests came in: the website and the inbox.
+
+## The chatbot on the website
+
+The assistant, built with Voiceflow, first works out whether the visitor wants to book or has a question. Questions about hours, services and address get an answer at once. For a booking it asks for the name, the reason for the visit and the preferred day and time, and passes everything to the clinic.
+
+Its job ends there: bookings and information, no medical advice.
+
+## Sorting the inbox
+
+For the email we built a workflow in Make. A language model reads each message and puts it in one of six categories, and every category follows its own path.
+
+<Flow
+  title="What happens to an email"
+  steps={[
+    { label: 'New email', detail: 'It starts the workflow' },
+    { label: 'Read', detail: 'Subject and text go to the model' },
+    { label: 'Sort', detail: 'One category out of six', accent: true },
+  ]}
+  branches={[
+    { label: 'Questions', detail: 'Hours, services, address' },
+    { label: 'Appointments', detail: 'Book, confirm, cancel', accent: true },
+    { label: 'Everything else', detail: 'Feedback, CVs, invoices, spam' },
+  ]}
+/>
+
+<Shot
+  src={scenario}
+  alt="Make scenario: one email enters on the left, a model classifies it, and six rows of steps start from a router"
+  title="The real workflow in Make"
+  light
+  note="One row for each category. Each one marks the message, moves it to the right folder and, where needed, notifies someone."
+/>
+
+## The result
+
+Replies to general questions became about 60% faster, and the administrative work around email fell by more than half. The sorting is right more than 95% of the time.
+
+> Thanks to Martes AI solutions, Santa Lucia Eye Clinic reduced waiting times, optimized appointment management, and automated emails, saving valuable time and offering patients a smoother and more efficient experience.
+>
+> Dr. Mario Cipolla, Administrative Director
+
+## Why only six categories
+
+We could have used twenty. Fewer categories mean fewer mistakes, and each one matches something the staff do differently. If two categories lead to the same action, they should be one.
+
+The remaining few per cent need a plan too. In a clinic a message in the wrong folder can be a patient waiting for an answer, so a workflow like this should move emails and never delete them, and someone should look through every folder once a day.

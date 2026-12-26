@@ -1,0 +1,94 @@
+---
+title: "Osteoporosis from MRI with 33 patients: a model that failed"
+seoTitle: "Machine learning on MRI for osteoporosis"
+description: "A neural network to tell healthy from osteoporotic patients using heel MRI. With 33 patients it scored an AUC of 0.42. What went wrong and what I learned."
+summary: "We trained a network to recognise osteoporosis from MRI scans of the heel. With 33 patients it did not work: an AUC of 0.42 and 16 patients out of 33 classified correctly, fewer than by always answering \"osteoporotic\". The reasons are worth more than the result."
+date: 2024-07-01
+updated: 2026-12-26
+section: research
+tags: ["Medical imaging", "MRI", "PyTorch", "Small datasets", "Machine learning"]
+facts:
+  - { label: "Patients", value: "33: 12 healthy, 21 osteoporotic" }
+  - { label: "Images", value: "T1 and T2 scans of the heel bone" }
+  - { label: "Validation", value: "Leave one patient out" }
+  - { label: "Result", value: "AUC 0.42, 16 of 33 correct" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/ML-in-NMR" }
+faq:
+  - q: "What does an AUC below 0.5 mean?"
+    a: "An AUC of 0.5 is what random guessing gives. A value slightly below it on a very small dataset usually means that the model learned nothing useful, not that its answers should be reversed."
+  - q: "How many patients does a medical imaging model need?"
+    a: "There is no fixed number, but 33 is too few to train a network from zero and to test it with confidence. With so few cases, a handful of simple measurements and a linear model are a better starting point."
+sources:
+  - { title: "Stratification bias in low signal microarray studies", url: "https://doi.org/10.1186/1471-2105-8-326", publisher: "Parker et al., BMC Bioinformatics, 2007" }
+related: ["lung-ct-scan-segmentation", "jet-flavor-tagging"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Matrix from '@/components/figures/Matrix.astro';
+import Shot from '@/components/figures/Shot.astro';
+import pca from './images/ml-nmr-imaging/pca.png';
+
+## The question
+
+Osteoporosis makes bones fragile, and it is often discovered only after a fracture. Magnetic resonance uses no ionising radiation, so an early sign in an MRI scan would be useful. We asked whether a network could find one in the heel bone.
+
+The scans came from the Santa Lucia hospital in Rome: 33 patients, of whom 12 were healthy and 21 had osteoporosis. The dataset is not public.
+
+## What an MRI scan offers a network
+
+After a radio pulse, the hydrogen nuclei in the tissue go back to rest, and the speed at which they do so depends on the tissue. Two times describe it, T1 and T2. Each patient was scanned at ten settings for T1 and nine for T2, so for every point of the image we had two curves.
+
+<Flow
+  title="From the scans to an answer"
+  steps={[
+    { label: 'Scans', detail: '10 images for T1, 9 for T2' },
+    { label: 'Normalise', detail: 'T2 divided by its first image' },
+    { label: 'Compress', detail: 'Convolutions, down to 1,792 numbers', accent: true },
+    { label: 'Classify', detail: 'Healthy or osteoporotic' },
+  ]}
+  note="The 1,792 numbers are the latent vector: what the network keeps of each patient."
+/>
+
+There were almost twice as many ill patients as healthy ones, so we weighted the errors to balance the two groups.
+
+## The result
+
+With so few patients, setting some aside for the test would have wasted them. We used leave-one-out validation: train on 32 patients, predict the one left out, and repeat 33 times.
+
+<Matrix
+  title="Predictions on the 33 patients"
+  labels={['healthy', 'osteoporotic']}
+  cells={[[1, 11], [6, 15]]}
+  note="Correct answers are outlined: 16 out of 33. Counts worked out from the published fractions."
+/>
+
+The network recognised one healthy patient out of twelve. It got 16 of 33 right, 49%, while a program that always answers "osteoporotic" gets 21, or 64%. The AUC, a score where 0.5 means guessing, was 0.42.
+
+## Why it failed
+
+**Too many numbers, too few people.** The classifier received 1,792 values for each patient and had 32 examples to learn from. A model in that position can fit the training data perfectly and still know nothing.
+
+**The difference may not be in the image we chose.** We used the central slices only. If the disease shows elsewhere, or only in the relaxation times, the network never saw it.
+
+**The score itself is a little unfair.** When you leave one patient out, the training set always contains slightly more of the other class, which pushes the prediction the wrong way. On small datasets this pulls the combined AUC below 0.5 even when there is nothing to learn. It does not save the model, but it explains why 0.42 should not be read as "worse than chance".
+
+## Looking inside
+
+Afterwards we trained on all the patients and looked at the latent vectors with several projections. A few patients form a separate group on the right.
+
+<Shot
+  src={pca}
+  alt="Scatter plot of the first two principal components: most patients cluster on the left, a few sit far to the right, and the two classes are mixed in both groups"
+  title="The latent vectors on two axes (PCA)"
+  light
+  maxWidth={520}
+  note="Green is healthy, red is osteoporotic. Two groups are visible, and both colours appear in each of them."
+/>
+
+It is tempting to call that a finding. But both classes appear in both groups, so whatever separates them is not the disease. It could be the scanner settings or the position of the foot.
+
+## What I would do now
+
+I would start from the physics. T1 and T2 can be calculated for each region of the bone, which turns thousands of numbers into two or three that a doctor already understands. A linear model on those is the first thing to beat. Only then, and with more patients, would I train a network.
+
+I keep this project on the site because a result like this usually stays in a drawer, and the next person makes the same mistake.

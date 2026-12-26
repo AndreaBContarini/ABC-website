@@ -1,0 +1,79 @@
+---
+title: "Tracking spinning tops and their collisions with YOLOv8"
+seoTitle: "Beyblade detection and tracking with YOLOv8"
+description: "Computer vision project: YOLOv8 tells spinning tops from still ones, a Kalman filter follows them, and plain geometry detects collisions better than a network."
+summary: "We filmed spinning tops with a phone and taught YOLOv8 to find them and say whether they spin. A second network failed to recognise collisions. A Kalman filter with a few geometric rules did it in nearly all our test clips."
+date: 2025-01-01
+updated: 2026-12-26
+section: research
+tags: ["Computer vision", "YOLOv8", "Kalman filter", "OpenCV", "Object tracking"]
+facts:
+  - { label: "Type", value: "Group project, computer vision course at Sapienza" }
+  - { label: "Footage", value: "iPhone 12 at 60 frames per second" }
+  - { label: "Detector", value: "YOLOv8, first 10 layers frozen" }
+  - { label: "Tracking", value: "Kalman filter and colour matching" }
+links:
+  - { label: "Code on GitHub", url: "https://github.com/AndreaBContarini/Computer_Vision_Beyblade" }
+  - { label: "Training notebook on Colab", url: "https://colab.research.google.com/drive/1RUMcqxHviCsavNz8NgW24dRUeKXDkTlr" }
+video: { id: "atZ-MPWE14Q", title: "Demo: detection, tracking and collisions" }
+faq:
+  - q: "Why use a Kalman filter if YOLO already finds the objects?"
+    a: "YOLO looks at one frame at a time and knows nothing about the previous one. The Kalman filter predicts where each object should be next, so its identity survives a frame in which the detector misses it."
+  - q: "How do you detect a collision between two tracked objects?"
+    a: "We looked at how much the two boxes overlap, together with a sudden change in the path of their centres. A short pause after each event stops the same hit from being counted several times."
+sources:
+  - { title: "Efficient Golf Ball Detection and Tracking Based on Convolutional Neural Networks and Kalman Filter", url: "https://arxiv.org/abs/2012.09393", publisher: "arXiv, 2020" }
+  - { title: "Transfer learning with YOLOv8: a case study", url: "https://plainenglish.io/blog/transfer-learning-with-yolov8-a-case-study", publisher: "Plain English" }
+related: ["lung-ct-scan-segmentation", "ml-nmr-imaging"]
+---
+import Flow from '@/components/figures/Flow.astro';
+import Shot from '@/components/figures/Shot.astro';
+import spinStill from './images/beyblade-detection-tracking/spin-still.png';
+
+## The problem
+
+A Beyblade is a toy top that you launch into a small arena against another one. Two of them are fast, shiny and blurred, they look alike, and they hit each other several times a second. That makes them a good test for computer vision.
+
+We wanted a program that watches a video and answers three questions: where are the tops, which ones are still spinning, and when do they collide?
+
+## Spinning or still
+
+We filmed the tops with an iPhone 12 at 60 frames per second, on different backgrounds and from three angles: level with the arena, at 45 degrees and from above. Then we drew the boxes by hand and labelled each top as spinning or still.
+
+We did not have enough images to train a network from zero, so we used transfer learning. We took YOLOv8, already trained on everyday objects, froze its first ten layers and trained only the rest. The early layers recognise edges and textures, which are the same for a top and for a cat.
+
+<Shot
+  src={spinStill}
+  alt="Two tops filmed from above, each inside a coloured box: the upper one is blurred by its spin, the lower one is still"
+  title="The two classes"
+  maxWidth={380}
+  note="Above, a spinning top: its details melt into rings. Below, a still one."
+/>
+
+## Following each top
+
+A detector treats every frame as if it were the first. To know that the red top in this frame is the red top of the previous one, you need a tracker.
+
+<Flow
+  title="What happens at every frame"
+  steps={[
+    { label: 'Detect', detail: 'YOLOv8 finds the tops' },
+    { label: 'Predict', detail: 'The Kalman filter says where each one should be' },
+    { label: 'Match', detail: 'Position and colour decide who is who' },
+    { label: 'Check', detail: 'Overlap and sudden turns mean a collision', accent: true },
+  ]}
+/>
+
+The Kalman filter keeps an estimate of position and speed for every top and corrects it with each new detection. When a detection is missing, the prediction fills the gap. Colour settles the doubtful cases, for instance when two tops cross.
+
+## Collisions: the network lost to geometry
+
+Our first idea was to add a third class. The network already knew "spinning" and "still", so we taught it "collision" as well. It did not work. It raised false alarms all the time, because a single frame of two tops side by side looks the same whether they are touching or passing.
+
+A collision is something that happens over time, and a still image does not contain it. The tracker does have that information, so we moved the question there. We call it a collision when the boxes overlap enough and the centres change direction abruptly. After each hit the program waits a moment before it can count another.
+
+This version caught the collisions in nearly all our test clips. We did not measure it on a labelled set, so I cannot give a percentage.
+
+## What I took from it
+
+The most useful part of the project was the failure. We had a working network and tried to solve the next problem with more of the same, when a few lines of geometry on the data we already had did better. I still see that pattern in projects with language models.
