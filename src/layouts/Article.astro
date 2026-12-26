@@ -1,13 +1,11 @@
 ---
 import '@/styles/article.css';
 import type { MarkdownHeading } from 'astro';
-import { Image } from 'astro:assets';
 import Base from './Base.astro';
 import ArticleCard from '@/components/ArticleCard.astro';
 import Cover from '@/components/Cover.astro';
 import Icon from '@/components/Icon.astro';
 import Video from '@/components/figures/Video.astro';
-import portrait from '@/assets/andrea.webp';
 import {
   allArticles,
   fullDate,
@@ -38,7 +36,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
   description={data.description}
   image={ogPath(article)}
   imageAlt={data.title}
-  schema={graph(...articleNodes(article), person(portrait.src))}
+  schema={graph(...articleNodes(article), person())}
   article={{ published: data.date, modified: lastChange(article), section: section.title, tags: data.tags }}
 >
   <article>
@@ -50,7 +48,6 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
           </nav>
           <h1>{data.title}</h1>
           <p class="byline">
-            <Image src={portrait} alt="" width={84} height={84} />
             <span>
               <a href="/#about" rel="author">{AUTHOR.name}</a>
               <small>
@@ -191,19 +188,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
     line-height: 1.1;
   }
   .byline {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
     margin-top: 1.9rem;
-  }
-  .byline :global(img) {
-    flex: none;
-    width: 42px;
-    height: 42px;
-    object-fit: cover;
-    object-position: 50% 0;
-    border: 1px solid var(--panel-border);
-    border-radius: 50%;
   }
   .byline a {
     font-size: 0.95rem;

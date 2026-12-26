@@ -1,7 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Icon from '@/components/Icon.astro';
-import portrait from '@/assets/andrea.webp';
 import { breadcrumbs, graph, person } from '@/lib/schema';
 import { AUTHOR, MARTES, SITE } from '@/lib/site';
 
@@ -86,7 +85,7 @@ const skills = [
   description={description}
   schema={graph(
     { '@type': 'ProfilePage', url: `${SITE.url}/cv/`, name: `CV of ${SITE.name}`, inLanguage: 'en', mainEntity: { '@id': `${SITE.url}/#andrea` } },
-    person(portrait.src),
+    person(),
     breadcrumbs([
       { name: 'Home', path: '/' },
       { name: 'CV', path: '/cv/' },

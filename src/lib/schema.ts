@@ -9,12 +9,11 @@ const personRef = { '@id': PERSON_ID };
 
 export const graph = (...nodes: Node[]): Node => ({ '@context': 'https://schema.org', '@graph': nodes });
 
-export const person = (image: string): Node => ({
+export const person = (): Node => ({
   '@type': 'Person',
   '@id': PERSON_ID,
   name: AUTHOR.name,
   url: `${SITE.url}/`,
-  image: absolute(image),
   jobTitle: 'Co-founder & CTO',
   description: SITE.description,
   worksFor: { '@type': 'Organization', name: MARTES.name, url: MARTES.url },
