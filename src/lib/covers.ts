@@ -408,6 +408,22 @@ const drawings: Record<string, () => string> = {
       path('M424 326C470 332 520 338 566 344', { stroke: DIM, dash: '3 9' }),
     ].join(''),
 
+  // The list of what a company does with AI: three uses are ticked, one goes to a person who decides, one is struck out.
+  'ai-gdpr-and-ai-act-how-to-adopt-ai-safely': () =>
+    [
+      box(84, 62, 268, 276, { fill: '#0E100F' }, 6),
+      line(108, 92, 196, 92, { width: 3 }),
+      ...range(5).map((i) => box(108, 122 + i * 40, 22, 22, { stroke: i < 3 ? GREEN : i === 3 ? LIGHT : DIM, width: 2 })),
+      ...range(3).map((i) => path(`M113 ${133 + i * 40}L118 ${138 + i * 40}L126 ${127 + i * 40}`, { stroke: GREEN, width: 2.5 })),
+      ...[150, 118, 164, 132, 146].map((w, i) => line(148, 133 + i * 40, 148 + w, 133 + i * 40, { stroke: i === 3 ? LIGHT : DIM, width: 2.5 })),
+      path('M114 288L124 298M124 288L114 298', { stroke: DIM, width: 2 }),
+      path('M296 253C370 253 366 206 436 206', { stroke: GREEN, width: 2.5, dash: '5 7' }),
+      ring(510, 200, 74, { stroke: GREEN, opacity: 0.5 }),
+      ring(510, 176, 24, { width: 2.5 }),
+      path('M464 246C468 214 552 214 556 246', { width: 2.5 }),
+      dot(436, 206, 6),
+    ].join(''),
+
   // Routes across the globe, started from a chat.
   'whatsapp-agent-travel-agency': () =>
     [

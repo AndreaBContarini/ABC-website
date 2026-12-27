@@ -1,0 +1,119 @@
+---
+/** Tick what is true of one AI use and read what to prepare. Without JavaScript every answer is shown. */
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const items = [
+  {
+    key: 'people', on: true,
+    en: ['It uses data about people', 'GDPR: a legal basis, a privacy notice that mentions this use, a contract with the supplier and a written answer on whether an impact assessment (DPIA) is needed.'],
+    it: ['Usa dati di persone', 'GDPR: una base giuridica, un’informativa che cita questo uso, un contratto con il fornitore e una risposta scritta sulla valutazione d’impatto (DPIA), se serve o no.'],
+  },
+  {
+    key: 'reach', on: true,
+    en: ['It reads company files or email, or acts by itself', 'Access: tidy up who can open what before connecting it, and have a person confirm before it sends, pays or deletes anything.'],
+    it: ['Legge file o mail aziendali, o agisce da sola', 'Accessi: prima di collegarla sistema chi può aprire cosa, e fai confermare a una persona prima che invii, paghi o cancelli qualcosa.'],
+  },
+  {
+    key: 'public', on: false,
+    en: ['Customers talk to it', 'Transparency: say it’s an AI at the first contact, and give a way to reach a person.'],
+    it: ['Ci parlano i clienti', 'Trasparenza: di’ che è un’AI al primo contatto, e dai un modo per arrivare a una persona.'],
+  },
+  {
+    key: 'hiring', on: false,
+    en: ['It helps choose candidates', 'Hiring: a person looks at the rejections too. The AI Act duties for high-risk systems start in December 2027.'],
+    it: ['Aiuta a scegliere i candidati', 'Selezione: una persona guarda anche gli scarti. Gli obblighi dell’AI Act per i sistemi ad alto rischio partono a dicembre 2027.'],
+  },
+  {
+    key: 'staff', on: false,
+    en: ['It helps judge people who work here', 'Workers: tell them before you start, and name the person who takes the final decision and can overturn the AI.'],
+    it: ['Aiuta a giudicare chi lavora qui', 'Lavoratori: avvisali prima di cominciare, e indica per nome chi prende la decisione finale e può ribaltare l’AI.'],
+  },
+  {
+    key: 'logs', on: false,
+    en: ['It records what staff do', 'Monitoring: before switching it on, ask your employment lawyer whether a union agreement or the labour inspectorate’s permission is needed.'],
+    it: ['Registra quello che fa il personale', 'Controllo a distanza: prima di accenderla, chiedi al consulente del lavoro se serve un accordo sindacale o l’autorizzazione dell’Ispettorato.'],
+  },
+];
+const t = {
+  en: {
+    title: 'What to prepare for one use of AI',
+    sub: 'Take one use at a time and tick what is true of it.',
+    ask: 'About this use',
+    todo: 'To prepare',
+    always: 'Always: a company account, a line in your list, a person responsible and staff who have been shown how to use it.',
+    note: 'My own summary of the rules in this article, for a private company in Italy. It is a starting point for your lawyer.',
+  },
+  it: {
+    title: 'Cosa preparare per un uso dell’AI',
+    sub: 'Prendi un uso alla volta e spunta quello che è vero.',
+    ask: 'Di questo uso',
+    todo: 'Da preparare',
+    always: 'Sempre: un account aziendale, una riga nell’elenco, un responsabile e persone a cui è stato mostrato come usarla.',
+    note: 'È una mia sintesi delle regole di questo articolo, per un’azienda privata in Italia. Un punto di partenza per il tuo avvocato.',
+  },
+}[lang];
+---
+
+<figure class="uc" data-use-checker>
+  <figcaption class="uc-head">
+    <p class="uc-title">{t.title}</p>
+    <p class="uc-sub">{t.sub}</p>
+  </figcaption>
+  <div class="uc-body">
+    <fieldset class="uc-ask" data-ask hidden>
+      <legend>{t.ask}</legend>
+      {items.map((item) => (
+        <label><input type="checkbox" value={item.key} checked={item.on} /><span>{item[lang][0]}</span></label>
+      ))}
+    </fieldset>
+    <div class="uc-out" aria-live="polite">
+      <p class="uc-label">{t.todo}</p>
+      <ul>
+        <li>{t.always}</li>
+        {items.map((item) => <li data-for={item.key}>{item[lang][1]}</li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="uc-note">{t.note}</p>
+</figure>
+
+<style>
+  .uc { margin: 2.25rem 0; padding: 0; overflow: hidden; text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif; color: #fafaf8;
+    border: 1px solid rgb(250 250 248 / 0.1); border-radius: var(--radius-card, 0);
+    background: radial-gradient(90% 70% at 50% 108%, rgb(20 83 45 / 0.75), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .uc p { margin: 0; }
+  .uc-head { padding: 1rem 1.5rem; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .uc .uc-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.3; color: #fafaf8; }
+  .uc .uc-sub { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .uc-body { display: grid; }
+  .uc-ask { min-width: 0; margin: 0; padding: 1.2rem 1.5rem; border: 0; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .uc-ask[hidden] { display: none; }
+  .uc-ask legend { float: left; width: 100%; margin-bottom: 0.5rem; padding: 0; }
+  .uc-ask legend, .uc .uc-label { font-size: 0.82rem; font-weight: 500; line-height: 1.4; color: #86c79b; }
+  .uc-ask label { clear: both; display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.42rem 0; font-size: 0.95rem; line-height: 1.4; cursor: pointer; }
+  .uc-ask input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.1rem 0 0; accent-color: #86c79b; cursor: pointer; }
+  .uc-ask input:focus-visible { outline: 2px solid #86c79b; outline-offset: 2px; }
+  .uc-out { min-width: 0; padding: 1.2rem 1.5rem 1.4rem; }
+  .uc-out ul { margin: 0.5rem 0 0; padding: 0; list-style: none; }
+  .uc-out li { margin: 0; padding: 0.5rem 0 0.5rem 0.9rem; border-left: 2px solid #86c79b; font-size: 0.92rem; line-height: 1.5; }
+  .uc-out li + li { margin-top: 0.55rem; }
+  .uc-out li[hidden] { display: none; }
+  .uc .uc-note { padding: 0.85rem 1.5rem; border-top: 1px solid rgb(250 250 248 / 0.1); font-size: 0.82rem; line-height: 1.55; color: #aab0aa; }
+  @media (min-width: 760px) {
+    .uc-body { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); }
+    .uc-ask { border-bottom: 0; border-right: 1px solid rgb(250 250 248 / 0.1); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-use-checker]').forEach((root) => {
+    const ask = root.querySelector<HTMLElement>('[data-ask]')!;
+    const boxes = [...ask.querySelectorAll<HTMLInputElement>('input')];
+    const draw = () => {
+      for (const box of boxes) root.querySelector<HTMLElement>(`[data-for="${box.value}"]`)!.hidden = !box.checked;
+    };
+    ask.addEventListener('change', draw);
+    ask.hidden = false;
+    draw();
+  });
+</script>

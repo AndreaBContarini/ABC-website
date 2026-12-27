@@ -1,0 +1,48 @@
+---
+import Frame from '../shared/Frame.astro';
+import { langOf } from '@/lib/i18n';
+const t = {
+  en: {
+    today: 'today, 27 December 2026',
+    rows: [
+      ['May 2018', 'GDPR'],
+      ['Feb 2025', 'AI Act: bans, staff training'],
+      ['Aug 2026', 'AI Act: chatbots say they are AI'],
+      ['Sep 2026', 'Italy: easier to claim damages'],
+      ['Oct 2026', 'Italy: a person decides on staff'],
+      ['Dec 2027', 'AI Act: hiring, evaluations, credit'],
+      ['Aug 2028', 'AI Act: AI inside regulated products'],
+    ],
+    aria: 'Timeline. Already in force: GDPR since May 2018, AI Act bans and staff training since February 2025, AI Act transparency for chatbots since August 2026, Italian rules on damages since September 2026, Italian rules on decisions about workers since October 2026. Still to come: AI Act duties for hiring, evaluations and credit in December 2027, and for AI inside regulated products in August 2028.',
+    title: 'Only the last two lines have been postponed',
+    text: 'When each set of rules starts to apply. Sources: Regulations (EU) 2016/679, 2024/1689 and 2026/1744, Italian Legislative Decrees 160/2026 and 179/2026.',
+  },
+  it: {
+    today: 'oggi, 27 dicembre 2026',
+    rows: [
+      ['mag 2018', 'GDPR'],
+      ['feb 2025', 'AI Act: divieti, formazione'],
+      ['ago 2026', 'AI Act: i chatbot si dichiarano'],
+      ['set 2026', 'Italia: danni più facili da chiedere'],
+      ['ott 2026', 'Italia: sul lavoro decide una persona'],
+      ['dic 2027', 'AI Act: selezione, valutazioni, credito'],
+      ['ago 2028', 'AI Act: AI nei prodotti regolamentati'],
+    ],
+    aria: 'Linea del tempo. Già in vigore: GDPR da maggio 2018, divieti e formazione dell’AI Act da febbraio 2025, trasparenza dei chatbot da agosto 2026, regole italiane sui danni da settembre 2026, regole italiane sulle decisioni che riguardano i lavoratori da ottobre 2026. Devono ancora arrivare: obblighi dell’AI Act per selezione, valutazioni e credito a dicembre 2027, e per l’AI nei prodotti regolamentati ad agosto 2028.',
+    title: 'Solo le ultime due righe sono state rinviate',
+    text: 'Da quando si applica ogni gruppo di regole. Fonti: Regolamenti (UE) 2016/679, 2024/1689 e 2026/1744, Decreti legislativi 160/2026 e 179/2026.',
+  },
+}[langOf(Astro.url)];
+const TODAY = 5; // rows from here on are still to come
+const y = (i: number) => 32 + i * 36 + (i >= TODAY ? 44 : 0);
+const last = t.rows.length - 1;
+const line = 200;
+const svg = `<svg viewBox="0 0 407 320" role="img" aria-label="${t.aria}" font-family="Inter, 'Inter Variable', system-ui, sans-serif"><path d="M100 ${y(0)}V${line + 8}" stroke="#86C79B" stroke-width="2"/><path d="M100 ${line + 8}V${y(last)}" stroke="#8B908A" stroke-width="1.5" stroke-dasharray="3 5"/>${t.rows
+  .map(([when, what], i) => {
+    const later = i >= TODAY;
+    return `<text x="84" y="${y(i) + 5}" font-size="13.5" fill="#AAB0AA" text-anchor="end">${when}</text><circle cx="100" cy="${y(i)}" r="6" fill="${later ? '#0E100F' : '#86C79B'}" stroke="${later ? '#8B908A' : '#86C79B'}" stroke-width="1.5"/><text x="118" y="${y(i) + 5}" font-size="14" fill="${later ? '#AAB0AA' : '#FAFAF8'}">${what}</text>`;
+  })
+  .join('')}<path d="M92 ${line + 13}H392" stroke="#CBE8D4" stroke-opacity=".5"/><text x="392" y="${line + 7}" font-size="13" fill="#CBE8D4" text-anchor="end" font-weight="600">${t.today}</text></svg>`;
+---
+
+<Frame svg={svg} title={t.title} text={t.text} />

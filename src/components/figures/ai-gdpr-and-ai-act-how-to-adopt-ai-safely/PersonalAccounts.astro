@@ -1,0 +1,60 @@
+---
+/** Horizontal bars, to scale from 0 to 100%. */
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const rows = [
+  { en: 'Nothing', it: 'Niente', value: 75.7 },
+  { en: 'A written policy only', it: 'Solo una policy scritta', value: 74.7 },
+  { en: 'Training, no official tool', it: 'Formazione, senza strumento ufficiale', value: 47.2 },
+  { en: 'An official tool, no training', it: 'Strumento ufficiale, senza formazione', value: 41.2 },
+  { en: 'An official tool and training', it: 'Strumento ufficiale e formazione', value: 19.1, mark: true },
+];
+const t = {
+  en: {
+    intro: 'People who use AI at work only through a personal account, by what their company has done.',
+    title: 'A policy on its own moves almost nobody',
+    text: 'Share of people who use AI at work only through personal accounts, by what their company has put in place. Online survey of 500 AI users in France, 2026, by the market research firm IntoTheMinds. It shows a link and does not prove a cause.',
+  },
+  it: {
+    intro: 'Persone che al lavoro usano l’AI solo con un account personale, secondo quello che ha fatto la loro azienda.',
+    title: 'La policy da sola non sposta quasi nessuno',
+    text: 'Quota di persone che al lavoro usano l’AI solo con account personali, secondo quello che ha messo in campo la loro azienda. Sondaggio online su 500 utilizzatori di AI in Francia, 2026, della società di ricerche di mercato IntoTheMinds. Mostra un legame e non dimostra una causa.',
+  },
+}[lang];
+const show = (n: number) => (lang === 'it' ? String(n).replace('.', ',') : String(n));
+const label = `${t.intro} ${rows.map((r) => `${r[lang]}: ${show(r.value)}%`).join('. ')}.`;
+---
+
+<figure class="fig accounts">
+  <div role="img" aria-label={label}>
+    {rows.map((r) => (
+      <div class:list={['row', { mark: r.mark }]}>
+        <span class="name">{r[lang]}</span>
+        <span class="track"><span class="bar" style={`width:${r.value}%`}></span></span>
+        <span class="value">{show(r.value)}%</span>
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <span class="title">{t.title}</span>
+    <span>{t.text}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .accounts { margin: 2rem 0; padding: 1.25rem; color: #fafaf8; border: 1px solid rgb(250 250 248 / 0.1); background: radial-gradient(90% 75% at 35% 108%, rgb(20 83 45 / 0.85), rgb(20 83 45 / 0) 70%), #0e100f; font-family: Inter, 'Inter Variable', system-ui, sans-serif; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: 0.3rem 0.75rem; align-items: center; margin-top: 0.8rem; font-size: 0.92rem; line-height: 1.35; }
+  .row:first-child { margin-top: 0; }
+  .name { grid-column: 1 / -1; }
+  .track { display: block; height: 0.85rem; background: rgb(250 250 248 / 0.07); }
+  .bar { display: block; height: 100%; background: #8b908a; }
+  .mark .bar { background: #86c79b; }
+  .value { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .mark .value, .mark .name { color: #cbe8d4; }
+  .accounts figcaption { display: flex; flex-direction: column; gap: 0.5rem; margin: 1.25rem 0 0; padding: 1rem 0 0; border-top: 1px solid rgb(250 250 248 / 0.1); text-align: left; font-size: 0.875rem; line-height: 1.6; color: #aab0aa; }
+  .title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.25; color: #fafaf8; }
+  @media (min-width: 640px) {
+    .row { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) 3.5rem; }
+    .name { grid-column: auto; }
+  }
+</style>
