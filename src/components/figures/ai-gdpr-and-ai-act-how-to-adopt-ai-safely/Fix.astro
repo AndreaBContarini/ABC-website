@@ -1,0 +1,26 @@
+---
+/** What to do about one risk: who, by when, and the text in the slot. */
+import { langOf } from '@/lib/i18n';
+interface Props { who: string; when: string }
+const { who, when } = Astro.props;
+const t = { en: { title: 'What to do', who: 'Who', when: 'When' }, it: { title: 'Cosa fare', who: 'Chi', when: 'Quando' } }[langOf(Astro.url)];
+---
+
+<div class="fix">
+  <p class="fix-title">{t.title}</p>
+  <slot />
+  <dl>
+    <div><dt>{t.who}</dt><dd>{who}</dd></div>
+    <div><dt>{t.when}</dt><dd>{when}</dd></div>
+  </dl>
+</div>
+
+<style>
+  .fix { margin: 1.75rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border, rgb(14 16 15 / 0.12)); border-left: 3px solid var(--green, #14532d); background: var(--green-soft, rgb(20 83 45 / 0.06)); }
+  .fix .fix-title { margin: 0 0 0.5rem; font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: var(--green, #14532d); }
+  .fix :global(p:not(.fix-title)) { margin: 0.6rem 0 0; }
+  .fix dl { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin: 0.95rem 0 0; padding: 0.75rem 0 0; border-top: 1px solid var(--border, rgb(14 16 15 / 0.12)); font-size: 0.92rem; line-height: 1.5; }
+  .fix dl > div { display: flex; gap: 0.5rem; margin: 0; }
+  .fix dt { margin: 0; color: var(--text-2, #5b615c); }
+  .fix dd { margin: 0; font-weight: 600; color: var(--ink); }
+</style>

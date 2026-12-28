@@ -69,7 +69,7 @@ const title = seoTitle.length <= 42 ? `${seoTitle} | ${SITE.name}` : seoTitle;
               <a href="/#about" rel="author">{AUTHOR.name}</a>
               <small>
                 <time datetime={isoDay(data.date)}>{fullDate(data.date, lang)}</time>
-                {data.updated && <> · {ui.updated} <time datetime={isoDay(data.updated)}>{fullDate(data.updated, lang)}</time></>}
+                {data.updated && <> · {ui.updated}{' '}<time datetime={isoDay(data.updated)}>{fullDate(data.updated, lang)}</time></>}
                 · {readingMinutes(article)} {ui.minutes}
               </small>
             </span>

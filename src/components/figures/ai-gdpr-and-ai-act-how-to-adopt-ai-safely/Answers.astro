@@ -1,0 +1,73 @@
+---
+/** Five answers from a made-up company, each with the decision an owner would take. */
+import { langOf } from '@/lib/i18n';
+const lang = langOf(Astro.url);
+const rows = [
+  {
+    verdict: 'stop',
+    en: ['Sales', 'I paste customers’ emails into my own ChatGPT', 'Customers’ data leave the company, with no contract.'],
+    it: ['Commerciale', 'Incollo le mail dei clienti nel mio ChatGPT', 'Dati dei clienti fuori dall’azienda, senza un contratto.'],
+  },
+  {
+    verdict: 'stop',
+    en: ['HR', 'A chatbot ranks the CVs, I only read the first ones', 'Software is rejecting people, and nobody looks.'],
+    it: ['Risorse umane', 'Un chatbot mette in fila i CV, io leggo solo i primi', 'Un software scarta persone e nessuno guarda.'],
+  },
+  {
+    verdict: 'fix',
+    en: ['Administration', 'We’d like to connect the assistant to all our files', 'First decide who can open what.'],
+    it: ['Amministrazione', 'Vorremmo collegare l’assistente a tutti i nostri file', 'Prima si decide chi può aprire cosa.'],
+  },
+  {
+    verdict: 'fix',
+    en: ['Customer service', 'We’d like a chatbot that reads and answers customers’ emails', 'It says it’s an AI, and a person sends the reply.'],
+    it: ['Assistenza', 'Vorremmo un chatbot che legge le mail dei clienti e risponde', 'Dice che è un’AI, e a inviare è una persona.'],
+  },
+  {
+    verdict: 'go',
+    en: ['Marketing', 'I use it to draft posts and product pages', 'No data about people. A company account is enough.'],
+    it: ['Marketing', 'Ci scrivo le bozze di post e schede prodotto', 'Nessun dato di persone. Basta un account aziendale.'],
+  },
+] as const;
+const t = {
+  en: { stop: 'Stop today', fix: 'Fix it first', go: 'Go ahead', title: 'Five answers, three decisions', note: 'Made-up example of a company with 80 employees.' },
+  it: { stop: 'Ferma oggi', fix: 'Prima sistema', go: 'Vai avanti', title: 'Cinque risposte, tre decisioni', note: 'Esempio inventato di un’azienda con 80 dipendenti.' },
+}[lang];
+---
+
+<figure class="an">
+  <figcaption>
+    <span class="an-title">{t.title}</span>
+    <span class="an-note">{t.note}</span>
+  </figcaption>
+  <ul>
+    {rows.map((r) => (
+      <li class={r.verdict}>
+        <span class="an-verdict">{t[r.verdict]}</span>
+        <span class="an-said"><span class="an-who">{r[lang][0]}</span>{lang === 'it' ? `«${r[lang][1]}»` : `“${r[lang][1]}”`}</span>
+        <span class="an-why">{r[lang][2]}</span>
+      </li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .an { margin: 2rem 0; padding: 0; overflow: hidden; text-align: left; font-family: Inter, 'Inter Variable', system-ui, sans-serif; color: #fafaf8;
+    border: 1px solid rgb(250 250 248 / 0.1); border-radius: var(--radius-card, 0);
+    background: radial-gradient(90% 60% at 50% 108%, rgb(20 83 45 / 0.75), rgb(20 83 45 / 0) 70%), #0e100f; }
+  .an figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.2rem 1rem; margin: 0; padding: 1rem 1.25rem; border-bottom: 1px solid rgb(250 250 248 / 0.1); }
+  .an-title { font-family: Newsreader, 'Newsreader Variable', Georgia, serif; font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+  .an-note { font-size: 0.82rem; line-height: 1.5; color: #aab0aa; }
+  .an ul { margin: 0; padding: 0; list-style: none; }
+  .an li { --tone: #e8b04b; display: grid; gap: 0.35rem; margin: 0; padding: 0.95rem 1.25rem; border-left: 3px solid var(--tone); line-height: 1.45; }
+  .an li + li { border-top: 1px solid rgb(250 250 248 / 0.08); }
+  .an .fix { --tone: #d9dcd6; }
+  .an .go { --tone: #86c79b; }
+  .an-verdict { font-size: 0.85rem; font-weight: 600; color: var(--tone); }
+  .an-said { font-size: 0.97rem; }
+  .an-who { display: block; font-size: 0.8rem; color: #aab0aa; }
+  .an-why { font-size: 0.88rem; color: #aab0aa; }
+  @media (min-width: 680px) {
+    .an li { grid-template-columns: 6.6rem minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: center; }
+  }
+</style>
