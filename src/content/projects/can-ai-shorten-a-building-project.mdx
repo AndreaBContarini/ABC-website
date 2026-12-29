@@ -2,14 +2,14 @@
 title: "AI can shorten a building site. What about the rest of the project?"
 seoTitle: "Can AI shorten a building project? What Italy shows"
 description: "McKinsey reports a data center built in 16 months instead of 24. Italian data show how much of a project happens before and between the works."
-summary: "McKinsey says AI scheduling helped one client cut the construction of a 50-60 megawatt data center from 24 to 16 months. It is one case, a client that builds the same kind of data center many times, told by a firm that sells the service. I found no independent measurement. In Italian public works construction has a median of 1.5 years out of 4.9, so before buying a scheduling tool it is worth writing down where your last project actually spent its time."
+summary: "McKinsey says AI scheduling helped one client cut the construction of a 50-60 megawatt data center from 24 to 16 months. It is one case, a client that builds the same kind of data center many times, told by a firm that sells the service. A review of 127 studies found none that tested these methods both against a strong alternative and in real use. In Italian public works construction has a median of 1.5 years out of 4.9, so before buying a scheduling tool it is worth writing down where your last project actually spent its time."
 date: 2026-12-29
 section: enterprise
 order: 11
 tags: ["AI strategy", "Operations", "Construction", "Data centers", "Artificial intelligence"]
 faq:
   - q: "Can AI shorten a construction project?"
-    a: "It can help with the schedule. McKinsey reports one data center client, which builds many similar projects, going from 24 to 16 months of construction. I found no independent study that measures this on real projects, so I would treat it as a possibility to test."
+    a: "It can help with the schedule. McKinsey reports one data center client, which builds many similar projects, going from 24 to 16 months of construction. A 2026 review of 127 studies found none that combined a strong comparison with real use, so I would treat it as a possibility to test."
   - q: "What is generative scheduling?"
     a: "Software builds and compares many versions of a work schedule, taking into account constraints, costs and available people, so that planners can choose among them and update the plan when something changes."
   - q: "How long does a public work take in Italy?"
@@ -24,6 +24,12 @@ sources:
   - title: "Tempi di realizzazione delle opere pubbliche e loro determinanti (in Italian)"
     url: "https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf"
     publisher: "Carlucci, Giorgiantonio and Orlando, Bank of Italy, December 2019"
+  - title: "Learning to schedule in construction and built-environment operations: a systematic critical review"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7539398"
+    publisher: "Zhang, Ku Chia and Zhang, SSRN, 2026 (abstract read, not yet peer reviewed)"
+  - title: "Performance-based programs and efficiency in public investment"
+    url: "https://economy-finance.ec.europa.eu/document/download/5781ab93-8ad8-441e-8c62-80537f3d7977_en?filename=Performance-Based%20Programs%20and%20Efficiency%20in%20Public%20Investment.pdf"
+    publisher: "Bucci, Bugiaretti, Gatteschi and Rotondo, Cassa Depositi e Prestiti, December 2025"
   - title: "Data center, l'Italia può triplicare capacità entro il 2030 (in Italian)"
     url: "https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire"
     publisher: "BCG, November 2026"
@@ -31,6 +37,7 @@ related: ["is-your-ai-project-creating-value", "only-6-percent-of-companies-prof
 ---
 
 import Phases from '../../components/figures/can-ai-shorten-a-building-project/Phases.astro';
+import Delays from '../../components/figures/can-ai-shorten-a-building-project/Delays.astro';
 
 In Italy the median public work took about 4.9 years from start to finish, and only 1.5 of those years were construction.
 The figure comes from a [Bank of Italy study](https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf) of works paid with cohesion funds and started between 2000 and 2013, so it is old and covers only part of public spending.
@@ -58,7 +65,16 @@ McKinsey itself adds that this client builds many of the same projects repeatedl
 McKinsey also sells this work: in April 2026 it [announced a commercial alliance](https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling) with ALICE Technologies, which makes scheduling software.
 The partners speak of schedules accelerated by up to 20% across more than 35 clients.
 "Up to" is a ceiling, and a third off a data center is well above it.
-I looked for an independent study that measures the effect on real projects and didn't find one.
+
+## What do independent studies say?
+
+Three researchers in Singapore [reviewed 127 studies](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7539398) of software that learns to plan building work, published from 2020 to July 2026.
+None of them compared the software with a strong planning method and also used it on real work, so we don't have a result that is both well measured and proven on site.
+The gains also depend on the comparison: 18.0% against weak methods and 8.3% against strong ones.
+
+These figures come from the abstract, and the paper has not been peer reviewed yet.
+The studies use several measures, so 8.3% is not a number of days saved, and the products on sale may work differently from the software in the studies.
+It does suggest a question for anyone who shows you a percentage: compared with what?
 
 ## Where does the time go?
 
@@ -76,6 +92,41 @@ According to [BCG](https://www.bcg.com/press/30november2026-data-center-italia-p
 Requests to connect to the grid reached 95.9 gigawatts at the end of July 2026, and only about 2% turns into working capacity.
 BCG is a consulting firm too, and these are its figures.
 
+## Why do projects run late?
+
+A more recent Italian source helps here.
+Four researchers at Cassa Depositi e Prestiti, the state lender, studied [about 1,600 public projects](https://economy-finance.ec.europa.eu/document/download/5781ab93-8ad8-441e-8c62-80537f3d7977_en?filename=Performance-Based%20Programs%20and%20Efficiency%20in%20Public%20Investment.pdf) and listed the reasons given when the end date moved.
+
+<Delays />
+
+More than half are technical problems, design changes and procedures such as permits and appeals.
+Another 30.4% are about organization, for example too few people in the office or other works in the way.
+A better order of the work on site can help with some of these, but it doesn't bring a missing permit or a revised drawing.
+
+These are reasons declared by the public bodies themselves, and a private company has other problems.
+I would still use the list as a starting point for your own.
+
+## An example with numbers
+
+Take an invented company that builds a new production hall in 30 months.
+To keep it simple the phases follow one another, while in real life they overlap.
+The third column cuts the construction by a third, the fourth cuts the waiting by half.
+
+| Months | Today | Shorter site | Less waiting |
+| --- | --- | --- | --- |
+| Design | 7 | 7 | 7 |
+| Permits | 8 | 8 | 8 |
+| Waiting for documents, signatures and deliveries | 6 | 6 | 3 |
+| Construction | 9 | 6 | 9 |
+| Total | 30 | 27 | 27 |
+
+The two routes save the same 3 months.
+The first needs new software, clean data on the works and a contractor who accepts the new plan.
+The second needs someone who knows every week what is missing and who has to provide it, which costs less to try.
+
+I made up the inputs, and halving the waiting is an assumption as bold as cutting the site by a third.
+Put your own months in the table before choosing.
+
 ## What I would do before buying anything
 
 1. Take the last project you closed and write the date on which each phase started and ended.
@@ -85,6 +136,16 @@ BCG is a consulting firm too, and these are its figures.
 
 In the second case AI can still help, with less spectacular work.
 It can read the documents, keep the list of open points and warn the person who has to decide when a decision is late.
+
+## Five questions for whoever sells you the software
+
+1. The time you say you save, compared with what: the first plan, the last one, or a similar project?
+2. How many projects did you measure, and how many got no benefit?
+3. Were they projects repeated many times, or one of a kind like mine?
+4. Which data do you need from me and from the contractors, and who keeps them up to date?
+5. Can I speak to a client whose works are finished?
+
+If the answer to the first question is vague, the percentage tells you little.
 
 ## What I still don't know
 

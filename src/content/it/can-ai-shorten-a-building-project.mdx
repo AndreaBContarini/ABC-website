@@ -2,11 +2,11 @@
 title: "L'AI può accorciare il cantiere. E il resto del progetto?"
 seoTitle: "L'AI accorcia i tempi di un cantiere? I dati italiani"
 description: "McKinsey racconta un data center costruito in 16 mesi invece di 24. I dati italiani mostrano quanto di un progetto passa prima e tra i lavori."
-summary: "Secondo McKinsey la pianificazione con l'AI ha aiutato un cliente a ridurre la costruzione di un data center da 50-60 megawatt da 24 a 16 mesi. È un caso solo, di un cliente che costruisce molte volte lo stesso tipo di data center, raccontato da chi vende il servizio. Non ho trovato misure indipendenti. Nelle opere pubbliche italiane il cantiere dura in mediana 1,5 anni su 4,9, quindi prima di comprare un software di pianificazione conviene scrivere dove è finito davvero il tempo dell'ultimo progetto."
+summary: "Secondo McKinsey la pianificazione con l'AI ha aiutato un cliente a ridurre la costruzione di un data center da 50-60 megawatt da 24 a 16 mesi. È un caso solo, di un cliente che costruisce molte volte lo stesso tipo di data center, raccontato da chi vende il servizio. Una revisione di 127 studi non ne ha trovato nessuno che provasse questi metodi sia contro un'alternativa forte sia nell'uso reale. Nelle opere pubbliche italiane il cantiere dura in mediana 1,5 anni su 4,9, quindi prima di comprare un software di pianificazione conviene scrivere dove è finito davvero il tempo dell'ultimo progetto."
 tags: ["Strategia AI", "Operazioni", "Costruzioni", "Data center", "Intelligenza artificiale"]
 faq:
   - q: "L'AI può accorciare i tempi di un cantiere?"
-    a: "Può aiutare a pianificare. McKinsey racconta di un cliente, che costruisce molti progetti simili, passato da 24 a 16 mesi per un data center. Non ho trovato studi indipendenti che lo misurino su progetti veri, quindi la considero una possibilità da provare."
+    a: "Può aiutare a pianificare. McKinsey racconta di un cliente, che costruisce molti progetti simili, passato da 24 a 16 mesi per un data center. Una revisione del 2026 su 127 studi non ne ha trovato nessuno che unisse un confronto serio e l'uso reale, quindi la considero una possibilità da provare."
   - q: "Che cos'è la pianificazione generativa?"
     a: "Un software costruisce e confronta molte versioni del programma dei lavori, tenendo conto di vincoli, costi e persone disponibili, così chi pianifica può scegliere e aggiornare il piano quando qualcosa cambia."
   - q: "Quanto dura un'opera pubblica in Italia?"
@@ -21,12 +21,19 @@ sources:
   - title: "Tempi di realizzazione delle opere pubbliche e loro determinanti"
     url: "https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf"
     publisher: "Carlucci, Giorgiantonio e Orlando, Banca d’Italia, dicembre 2019"
+  - title: "Learning to schedule in construction and built-environment operations: a systematic critical review (in inglese)"
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7539398"
+    publisher: "Zhang, Ku Chia e Zhang, SSRN, 2026 (letto il riassunto, non ancora sottoposto a revisione)"
+  - title: "Performance-based programs and efficiency in public investment (in inglese)"
+    url: "https://economy-finance.ec.europa.eu/document/download/5781ab93-8ad8-441e-8c62-80537f3d7977_en?filename=Performance-Based%20Programs%20and%20Efficiency%20in%20Public%20Investment.pdf"
+    publisher: "Bucci, Bugiaretti, Gatteschi e Rotondo, Cassa Depositi e Prestiti, dicembre 2025"
   - title: "Data center, l'Italia può triplicare capacità entro il 2030"
     url: "https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire"
     publisher: "BCG, novembre 2026"
 ---
 
 import Phases from '../../components/figures/can-ai-shorten-a-building-project/Phases.astro';
+import Delays from '../../components/figures/can-ai-shorten-a-building-project/Delays.astro';
 
 In Italia un'opera pubblica durava in mediana circa 4,9 anni dall'inizio alla fine, e solo 1,5 erano di cantiere.
 Il dato viene da uno [studio della Banca d'Italia](https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf) sulle opere finanziate con le politiche di coesione e avviate tra il 2000 e il 2013: è vecchio e riguarda solo una parte della spesa pubblica.
@@ -54,7 +61,16 @@ Abbastanza per fare una prova su un progetto, ma a bilancio per ora non li mette
 McKinsey inoltre vende questo lavoro: ad aprile 2026 ha [annunciato un'alleanza commerciale](https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling) con ALICE Technologies, che produce software di pianificazione.
 I due parlano di programmi accelerati fino al 20% con più di 35 clienti.
 «Fino al» indica un tetto, e un terzo in meno su un data center lo supera di molto.
-Ho cercato uno studio indipendente che misuri l'effetto su progetti veri e non l'ho trovato.
+
+## Cosa dicono gli studi indipendenti?
+
+Tre ricercatori di Singapore hanno [esaminato 127 studi](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7539398) sui software che imparano a pianificare i lavori, pubblicati dal 2020 a luglio 2026.
+Nessuno confrontava il software con un metodo di pianificazione forte e allo stesso tempo lo usava su lavori veri, quindi manca un risultato che sia misurato bene e provato in cantiere.
+Anche i guadagni dipendono dal confronto: 18,0% contro metodi deboli e 8,3% contro metodi forti.
+
+I numeri vengono dal riassunto, e il lavoro non è ancora passato dalla revisione di altri studiosi.
+Gli studi usano misure diverse, quindi 8,3% non è un numero di giorni risparmiati, e i prodotti in vendita possono funzionare in modo diverso dai software degli studi.
+Suggerisce però una domanda da fare a chi ti mostra una percentuale: rispetto a cosa?
 
 ## Dove va il tempo?
 
@@ -72,6 +88,41 @@ Secondo [BCG](https://www.bcg.com/press/30november2026-data-center-italia-puo-tr
 Le richieste di connessione alla rete sono arrivate a 95,9 gigawatt a fine luglio 2026, e solo circa il 2% si traduce in capacità funzionante.
 Anche BCG è una società di consulenza, e questi sono numeri suoi.
 
+## Perché i progetti slittano?
+
+Qui aiuta una fonte italiana più recente.
+Quattro studiosi di Cassa Depositi e Prestiti hanno studiato [circa 1.600 progetti pubblici](https://economy-finance.ec.europa.eu/document/download/5781ab93-8ad8-441e-8c62-80537f3d7977_en?filename=Performance-Based%20Programs%20and%20Efficiency%20in%20Public%20Investment.pdf) ed elencato i motivi indicati quando la data di fine si spostava.
+
+<Delays />
+
+Più della metà sono problemi tecnici, modifiche al progetto e procedure come autorizzazioni e ricorsi.
+Un altro 30,4% riguarda l'organizzazione, per esempio poche persone in ufficio o altri lavori che intralciano.
+Un ordine migliore dei lavori in cantiere può aiutare in alcuni casi, ma non fa arrivare un permesso che manca o un disegno da rifare.
+
+Sono motivi dichiarati dagli stessi enti pubblici, e un'azienda privata ha anche altri problemi.
+Io userei comunque l'elenco come base per scrivere il tuo.
+
+## Un esempio con i numeri
+
+Prendiamo un'azienda inventata che costruisce un nuovo capannone produttivo in 30 mesi.
+Per semplicità le fasi vengono una dopo l'altra, mentre nella realtà si sovrappongono.
+La terza colonna accorcia il cantiere di un terzo, la quarta dimezza le attese.
+
+| Mesi | Oggi | Cantiere ridotto | Attese ridotte |
+| --- | --- | --- | --- |
+| Progetto | 7 | 7 | 7 |
+| Permessi | 8 | 8 | 8 |
+| Attesa di documenti, firme e consegne | 6 | 6 | 3 |
+| Cantiere | 9 | 6 | 9 |
+| Totale | 30 | 27 | 27 |
+
+Le due strade fanno risparmiare gli stessi 3 mesi.
+La prima richiede un software nuovo, dati ordinati sui lavori e un'impresa che accetti il nuovo programma.
+La seconda richiede qualcuno che ogni settimana sappia cosa manca e chi deve darlo, e provarla costa meno.
+
+I dati di partenza li ho inventati io, e dimezzare le attese è un'ipotesi ambiziosa quanto accorciare il cantiere di un terzo.
+Prima di scegliere, metti nella tabella i tuoi mesi.
+
 ## Cosa farei prima di comprare qualcosa
 
 1. Prendi l'ultimo progetto chiuso e scrivi la data in cui ogni fase è iniziata e finita.
@@ -81,6 +132,16 @@ Anche BCG è una società di consulenza, e questi sono numeri suoi.
 
 Nel secondo caso l'AI può aiutare lo stesso, con un lavoro meno spettacolare.
 Può leggere i documenti, tenere la lista dei punti aperti e avvisare chi deve decidere quando una decisione è in ritardo.
+
+## Cinque domande a chi ti vende il software
+
+1. Il tempo che dici di far risparmiare, rispetto a cosa: al primo programma, all'ultimo o a un progetto simile?
+2. Su quanti progetti l'avete misurato, e quanti non hanno avuto benefici?
+3. Erano progetti ripetuti molte volte, o pezzi unici come il mio?
+4. Quali dati servono da me e dalle imprese, e chi li tiene aggiornati?
+5. Posso parlare con un cliente che ha finito i lavori?
+
+Se la risposta alla prima domanda è vaga, la percentuale dice poco.
 
 ## Quello che ancora non so
 

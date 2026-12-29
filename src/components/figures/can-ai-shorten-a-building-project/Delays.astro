@@ -1,0 +1,39 @@
+---
+import Bars from '../Bars.astro';
+import { langOf } from '@/lib/i18n';
+
+const t = {
+  en: {
+    title: 'Why Italian public works are postponed',
+    note: 'Share of the reasons given by public bodies for moving the end date of works financed by Cassa Depositi e Prestiti between February 2023 and April 2025. Source: Bucci and others, December 2025, table 6.',
+    labels: [
+      'Technical problems, design changes, permits',
+      'Organization, such as too few staff',
+      'Other causes',
+      'Weather',
+      'Money',
+    ],
+    values: ['52.1%', '30.4%', '11.0%', '4.4%', '2.1%'],
+  },
+  it: {
+    title: 'Perché slittano le opere pubbliche italiane',
+    note: 'Quota dei motivi indicati dagli enti pubblici per aver spostato la data di fine di opere finanziate da Cassa Depositi e Prestiti tra febbraio 2023 e aprile 2025. Fonte: Bucci e altri, dicembre 2025, tabella 6.',
+    labels: [
+      'Problemi tecnici, modifiche al progetto, autorizzazioni',
+      'Organizzazione, per esempio poco personale',
+      'Altre cause',
+      'Maltempo',
+      'Soldi',
+    ],
+    values: ['52,1%', '30,4%', '11,0%', '4,4%', '2,1%'],
+  },
+}[langOf(Astro.url)];
+const numbers = [52.1, 30.4, 11, 4.4, 2.1];
+---
+
+<Bars
+  title={t.title}
+  note={t.note}
+  max={60}
+  bars={t.labels.map((label, i) => ({ label, value: numbers[i], text: t.values[i], accent: i === 0 }))}
+/>
