@@ -442,6 +442,17 @@ const drawings: Record<string, () => string> = {
       bubble(68, 126, 138, 76, 'left', { width: 2 }),
       ...range(3).map((i) => dot(112 + i * 25, 164, 5, i === 0 ? GREEN : LIGHT)),
     ].join(''),
+
+  // A schedule: the works get shorter, the phases before them do not.
+  'can-ai-shorten-a-building-project': () =>
+    [
+      ...[96, 162, 228, 294].map((y) => line(72, y, 568, y, { stroke: DIM })),
+      box(72, 108, 210, 34, { width: 2.5 }),
+      box(282, 174, 74, 34, { width: 2.5 }),
+      box(356, 240, 190, 34, { stroke: DIM, width: 2, dash: '5 7' }),
+      box(356, 240, 124, 34, { stroke: GREEN, width: 2.5 }),
+      dot(480, 257, 6),
+    ].join(''),
 };
 
 /** For articles without a drawing or a cover: a plain wave field. */

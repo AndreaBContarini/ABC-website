@@ -1,0 +1,96 @@
+---
+title: "AI can shorten a building site. What about the rest of the project?"
+seoTitle: "Can AI shorten a building project? What Italy shows"
+description: "McKinsey reports a data center built in 16 months instead of 24. Italian data show how much of a project happens before and between the works."
+summary: "McKinsey says AI scheduling helped one client cut the construction of a 50-60 megawatt data center from 24 to 16 months. It is one case, told by a firm that sells the service, and I found no independent measurement. In Italian public works construction has a median of 1.5 years out of 4.9, so before buying a scheduling tool it is worth writing down where your last project actually spent its time."
+date: 2026-12-29
+section: enterprise
+order: 11
+tags: ["AI strategy", "Operations", "Construction", "Data centers", "Artificial intelligence"]
+faq:
+  - q: "Can AI shorten a construction project?"
+    a: "It can help with the schedule. McKinsey reports one data center client going from 24 to 16 months of construction. I found no independent study that measures this on real projects, so I would treat it as a possibility to test."
+  - q: "What is generative scheduling?"
+    a: "Software builds and compares many versions of a work schedule, taking into account constraints, costs and available people, so that planners can choose among them and update the plan when something changes."
+  - q: "How long does a public work take in Italy?"
+    a: "In a Bank of Italy study of works paid with cohesion funds and started between 2000 and 2013, the median was about 4.9 years: about 2.1 for design, 6 months to award the contract and 1.5 years of construction."
+sources:
+  - title: "How AI is transforming capital project delivery (video)"
+    url: "https://www.youtube.com/watch?v=33q5KkMrh6o"
+    publisher: "McKinsey & Company, 2026"
+  - title: "Rewiring capital projects to boost construction productivity"
+    url: "https://www.mckinsey.com/capabilities/operations/our-insights/rewiring-capital-projects-to-boost-construction-productivity"
+    publisher: "McKinsey & Company, 2026"
+  - title: "ALICE Technologies and McKinsey collaborate on generative scheduling"
+    url: "https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling"
+    publisher: "ALICE Technologies, April 2026"
+  - title: "Tempi di realizzazione delle opere pubbliche e loro determinanti (in Italian)"
+    url: "https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf"
+    publisher: "Carlucci, Giorgiantonio and Orlando, Bank of Italy, December 2019"
+  - title: "Data center, l'Italia può triplicare capacità entro il 2030 (in Italian)"
+    url: "https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire"
+    publisher: "BCG, November 2026"
+related: ["is-your-ai-project-creating-value", "only-6-percent-of-companies-profit-from-ai"]
+---
+
+import Phases from '../../components/figures/can-ai-shorten-a-building-project/Phases.astro';
+
+In Italy the median public work took about 4.9 years from start to finish, and only 1.5 of those years were construction.
+The figure comes from a [Bank of Italy study](https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf) of works paid with cohesion funds and started between 2000 and 2013, so it is old and covers only part of public spending.
+I start from it because of a short [McKinsey video](https://www.youtube.com/watch?v=33q5KkMrh6o) on how AI changes the delivery of large projects, from data centers to factories.
+I'm the CTO of an Italian company that sells AI to businesses, so I have an interest in this working.
+
+## What McKinsey says
+
+The diagnosis is that projects have grown more complex while the way of running them hasn't: separate data, many contractors, not enough skilled people and decisions taken late.
+
+AI is meant to help in two places.
+The first is generative scheduling, where software builds and compares many versions of the work plan, with their constraints, costs and available people.
+Experienced planners, who are scarce, review a plan instead of writing it from zero.
+The second is what McKinsey calls agentic value engineering, where AI agents look for a better and cheaper design using past engineering work.
+
+The number that stays in mind is a [data center of 50 to 60 megawatts built in 16 months instead of 24](https://www.mckinsey.com/capabilities/operations/our-insights/rewiring-capital-projects-to-boost-construction-productivity).
+McKinsey also says that leaders have to believe in it and that people have to learn a different way of working.
+
+## How much should you trust the 16 months?
+
+Enough to test it, and not enough to put it in a budget.
+
+It is one client, without a name, and the video doesn't say how the 24 months were estimated or what else changed.
+McKinsey also sells this work: in April 2026 it [announced a commercial alliance](https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling) with ALICE Technologies, which makes scheduling software.
+The partners speak of schedules accelerated by up to 20% across more than 35 clients.
+"Up to" is a ceiling, and a third off a data center is well above it.
+I looked for an independent study that measures the effect on real projects and didn't find one.
+
+## Where does the time go?
+
+<Phases />
+
+In the Italian works the longest phase is design, with a median of about 2.1 years.
+The waiting between one step and the next, spread across the phases, has a median of 1.9 years, a little under 40% of the total.
+
+Here is a calculation of mine, which is not a forecast.
+If construction alone got a third shorter, as in the McKinsey case, a 1.5-year site would save about six months, roughly 10% of 4.9 years.
+A public road is not a data center and medians don't add up neatly, but the order of magnitude is useful: the rest of the calendar stays where it was.
+
+Data centers show the same thing from another side.
+According to [BCG](https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire), in Italy a large one of 60 to 100 megawatts needs 3 to 4 years in the best case for permits, grid connection and construction.
+Requests to connect to the grid reached 95.9 gigawatts at the end of July 2026, and only about 2% turns into working capacity.
+BCG is a consulting firm too, and these are its figures.
+
+## What I would do before buying anything
+
+1. Take the last project you closed and write the date on which each phase started and ended.
+2. Mark the weeks in which nobody could work because something was missing: a drawing, a signature, a permit, a delivery.
+3. If most of the delay is on site and comes from the order of the works, try a scheduling tool on one project and fix beforehand what you will compare it with.
+4. If it is in documents and approvals, start there: finding the latest version of a file, knowing who has to sign, seeing what is still open.
+
+In the second case AI can still help, with less spectacular work.
+It can read the documents, keep the list of open points and warn when a decision is late.
+Someone still has to take the decision.
+
+## What I still don't know
+
+I don't know how much time AI scheduling saves on an Italian site, because I found no measurement.
+I also found no recent figure that splits the duration of private industrial projects into phases.
+If you have measured it on one of yours, write to me.

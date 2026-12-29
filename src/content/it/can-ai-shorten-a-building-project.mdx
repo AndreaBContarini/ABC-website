@@ -1,0 +1,92 @@
+---
+title: "L'AI può accorciare il cantiere. E il resto del progetto?"
+seoTitle: "L'AI accorcia i tempi di un cantiere? I dati italiani"
+description: "McKinsey racconta un data center costruito in 16 mesi invece di 24. I dati italiani mostrano quanto di un progetto passa prima e tra i lavori."
+summary: "Secondo McKinsey la pianificazione con l'AI ha aiutato un cliente a ridurre la costruzione di un data center da 50-60 megawatt da 24 a 16 mesi. È un caso solo, raccontato da chi vende il servizio, e non ho trovato misure indipendenti. Nelle opere pubbliche italiane il cantiere dura in mediana 1,5 anni su 4,9, quindi prima di comprare un software di pianificazione conviene scrivere dove è finito davvero il tempo dell'ultimo progetto."
+tags: ["Strategia AI", "Operazioni", "Costruzioni", "Data center", "Intelligenza artificiale"]
+faq:
+  - q: "L'AI può accorciare i tempi di un cantiere?"
+    a: "Può aiutare a pianificare. McKinsey racconta di un cliente che ha costruito un data center in 16 mesi invece di 24. Non ho trovato studi indipendenti che lo misurino su progetti veri, quindi la considero una possibilità da provare."
+  - q: "Che cos'è la pianificazione generativa?"
+    a: "Un software costruisce e confronta molte versioni del programma dei lavori, tenendo conto di vincoli, costi e persone disponibili, così chi pianifica può scegliere e aggiornare il piano quando qualcosa cambia."
+  - q: "Quanto dura un'opera pubblica in Italia?"
+    a: "In uno studio della Banca d'Italia sulle opere finanziate con le politiche di coesione e avviate tra il 2000 e il 2013, la mediana era di circa 4,9 anni: circa 2,1 di progettazione, 6 mesi per l'affidamento e 1,5 anni di esecuzione."
+sources:
+  - title: "How AI is transforming capital project delivery (video, in inglese)"
+    url: "https://www.youtube.com/watch?v=33q5KkMrh6o"
+    publisher: "McKinsey & Company, 2026"
+  - title: "Rewiring capital projects to boost construction productivity"
+    url: "https://www.mckinsey.com/capabilities/operations/our-insights/rewiring-capital-projects-to-boost-construction-productivity"
+    publisher: "McKinsey & Company, 2026"
+  - title: "ALICE Technologies e McKinsey collaborate on generative scheduling"
+    url: "https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling"
+    publisher: "ALICE Technologies, aprile 2026"
+  - title: "Tempi di realizzazione delle opere pubbliche e loro determinanti"
+    url: "https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf"
+    publisher: "Carlucci, Giorgiantonio e Orlando, Banca d’Italia, dicembre 2019"
+  - title: "Data center, l'Italia può triplicare capacità entro il 2030"
+    url: "https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire"
+    publisher: "BCG, novembre 2026"
+---
+
+import Phases from '../../components/figures/can-ai-shorten-a-building-project/Phases.astro';
+
+In Italia un'opera pubblica durava in mediana circa 4,9 anni dall'inizio alla fine, e solo 1,5 erano di cantiere.
+Il dato viene da uno [studio della Banca d'Italia](https://www.bancaditalia.it/pubblicazioni/qef/2019-0538/QEF_538_19.pdf) sulle opere finanziate con le politiche di coesione e avviate tra il 2000 e il 2013: è vecchio e riguarda solo una parte della spesa pubblica.
+Parto da qui per un breve [video di McKinsey](https://www.youtube.com/watch?v=33q5KkMrh6o) su come l'AI cambia la realizzazione dei grandi progetti, dai data center alle fabbriche.
+Sono il CTO di un'azienda italiana che vende AI alle imprese, quindi ho interesse che funzioni.
+
+## Cosa dice McKinsey
+
+La diagnosi è che i progetti sono diventati più complessi e il modo di gestirli no: dati separati, molti appaltatori, poche persone esperte e decisioni prese tardi.
+
+L'AI dovrebbe aiutare in due punti.
+Il primo è la pianificazione generativa: un software costruisce e confronta molte versioni del programma dei lavori, con vincoli, costi e persone disponibili.
+I pianificatori esperti, che sono pochi, controllano un piano invece di scriverlo da zero.
+Il secondo McKinsey lo chiama ingegneria del valore con agenti: programmi di AI cercano un progetto migliore e meno costoso usando i lavori di ingegneria già fatti.
+
+Il numero che resta in mente è un [data center da 50-60 megawatt costruito in 16 mesi invece di 24](https://www.mckinsey.com/capabilities/operations/our-insights/rewiring-capital-projects-to-boost-construction-productivity).
+McKinsey dice anche che i vertici devono crederci e che le persone devono imparare a lavorare in un altro modo.
+
+## Quanto fidarsi dei 16 mesi?
+
+Abbastanza per fare una prova, non abbastanza per metterli a bilancio.
+
+È un solo cliente, senza nome, e il video non dice come erano stati stimati i 24 mesi né cos'altro sia cambiato.
+McKinsey inoltre vende questo lavoro: ad aprile 2026 ha [annunciato un'alleanza commerciale](https://blog.alicetechnologies.com/news/mckinsey-and-alice-collaborate-to-transform-capital-project-delivery-with-generative-scheduling) con ALICE Technologies, che produce software di pianificazione.
+I due parlano di programmi accelerati fino al 20% con più di 35 clienti.
+«Fino al» indica un tetto, e un terzo in meno su un data center lo supera di molto.
+Ho cercato uno studio indipendente che misuri l'effetto su progetti veri e non l'ho trovato.
+
+## Dove va il tempo?
+
+<Phases />
+
+Nelle opere italiane la fase più lunga è la progettazione, con una mediana di circa 2,1 anni.
+Le attese tra un passaggio e l'altro, distribuite tra le fasi, hanno una mediana di 1,9 anni, poco meno del 40% del totale.
+
+Faccio un calcolo mio, che non è una previsione.
+Se si accorciasse di un terzo solo il cantiere, come nel caso McKinsey, su 1,5 anni si risparmierebbero circa sei mesi, più o meno il 10% di 4,9 anni.
+Una strada pubblica non è un data center e le mediane non si sommano con precisione, ma l'ordine di grandezza serve: il resto del calendario rimane dov'era.
+
+I data center mostrano la stessa cosa da un altro lato.
+Secondo [BCG](https://www.bcg.com/press/30november2026-data-center-italia-puo-triplicare-entro-il-2030-12-24-mesi-per-agire), in Italia un impianto grande, da 60-100 megawatt, richiede nel caso migliore 3-4 anni tra autorizzazioni, collegamento alla rete e costruzione.
+Le richieste di connessione alla rete sono arrivate a 95,9 gigawatt a fine luglio 2026, e solo circa il 2% si traduce in capacità funzionante.
+Anche BCG è una società di consulenza, e questi sono numeri suoi.
+
+## Cosa farei prima di comprare qualcosa
+
+1. Prendi l'ultimo progetto chiuso e scrivi la data in cui ogni fase è iniziata e finita.
+2. Segna le settimane in cui non si poteva lavorare perché mancava qualcosa: un disegno, una firma, un permesso, una consegna.
+3. Se il ritardo è soprattutto in cantiere e nasce dall'ordine dei lavori, prova un software di pianificazione su un progetto e stabilisci prima con cosa lo confronterai.
+4. Se è nei documenti e nelle approvazioni, parti da lì: trovare l'ultima versione di un file, sapere chi deve firmare, vedere cosa è ancora aperto.
+
+Nel secondo caso l'AI può aiutare lo stesso, con un lavoro meno spettacolare.
+Può leggere i documenti, tenere la lista dei punti aperti e avvisare quando una decisione è in ritardo.
+La decisione resta a una persona.
+
+## Quello che ancora non so
+
+Non so quanto tempo faccia risparmiare la pianificazione con l'AI in un cantiere italiano, perché non ho trovato misure.
+Non ho trovato neppure un dato recente che divida per fasi la durata dei progetti industriali privati.
+Se l'hai misurato su uno dei tuoi, scrivimi.
